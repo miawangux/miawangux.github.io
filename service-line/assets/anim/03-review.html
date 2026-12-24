@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03 · Review and CAP, step by step</title>
+<!-- Card animation for the case study. Redrawn from the designs; brand, names and figures are fictional demo data. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2F3447;--ink2:#7C8196;--ink3:#A9AEBB;--line:#ECEEF2;--teal:#11A39A;--tealBg:#E5F6F4;--amber:#D9962B;--red:#E0484B;--nav:#43485F}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans","Helvetica Neue",-apple-system,Arial,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:960px;height:620px;transform-origin:0 0;background:#F6F8F7;border-radius:20px;overflow:hidden}
+  #win{position:absolute;left:44px;top:40px;width:872px;height:620px;border-radius:16px;background:#F4F5F8;overflow:hidden;box-shadow:0 24px 60px rgba(25,35,50,.14),0 0 0 1px rgba(25,35,50,.06)}
+  /* nav */
+  #nav{position:absolute;left:0;top:0;width:148px;height:100%;background:var(--nav)}
+  #nav .lg{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px}
+  #nav .lg i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97)}
+  #nav .lg b{font-size:14px;color:#fff;font-weight:600;letter-spacing:.01em}
+  #nav .it{position:absolute;left:12px;width:124px;height:26px;border-radius:6px;display:flex;align-items:center;gap:8px;padding-left:10px}
+  #nav .it i{width:10px;height:10px;border-radius:3px;background:#8A8FA6}
+  #nav .it u{display:block;height:6px;border-radius:3px;background:#70758C}
+  #nav .it.on{background:#575C72} #nav .it.on i{background:#2FD3C9} #nav .it.on u{background:#2FD3C9}
+  /* top bar */
+  #top{position:absolute;left:148px;right:0;top:0;height:40px;background:#fff;display:flex;align-items:center;padding:0 18px;font-size:11px;color:var(--ink3)}
+  #top b{color:var(--teal);font-weight:400;margin-left:5px}
+  #top .av{margin-left:auto;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E9B48A,#B7795A)}
+  /* title + tabs */
+  #ttl{position:absolute;left:168px;top:56px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  #ttl span{font-size:10px;font-weight:500;padding:3px 7px;border-radius:3px;background:#E8F0FD;color:#3A6FD8}
+  #tabs{position:absolute;left:168px;top:94px;display:flex;gap:22px;font-size:12px;color:var(--ink2);white-space:nowrap}
+  #tabs .on{color:var(--ink);font-weight:500;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:1px;background:var(--teal)}
+  .card{position:absolute;background:#fff;border-radius:8px}
+  .h{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .lb{font-size:10px;font-weight:600;color:var(--ink);margin-top:9px}
+  .v{font-size:10.5px;color:var(--ink2);margin-top:2px}
+  .tag{display:inline-flex;align-items:center;height:17px;padding:0 7px;border-radius:3px;font-size:10px;font-weight:500;white-space:nowrap}
+  .pass{background:#E9F7F1;color:#2B9C6B} .fail{background:#FDECEC;color:var(--red)} .oth{background:#F1F2F6;color:#6B7083} .pend{background:#FFF4DE;color:#B7791F}
+  /* result variants */
+  #res{left:168px;top:128px;width:444px;height:292px;overflow:hidden}
+  .var{position:absolute;left:18px;right:18px;top:6px;bottom:0;opacity:0}
+  .ti{position:relative;padding:12px 0 11px 12px;border-bottom:1px solid var(--line)}
+  .ti:before{content:"";position:absolute;left:0;top:14px;width:3px;height:16px;border-radius:2px;background:var(--teal)}
+  .ti b{display:block;font-size:13px;font-weight:500;padding-right:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ti small{display:block;font-size:10px;color:var(--ink2);margin-top:4px}
+  .ti .tag{position:absolute;right:0;top:12px}
+  .st{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:11px 0 9px;border-bottom:1px solid var(--line)}
+  .st:before{content:"";width:3px;height:15px;border-radius:2px;background:var(--teal)}
+  .st .tag{margin-left:auto}
+  .rw{display:flex;align-items:center;font-size:11px;color:var(--ink);height:26px;padding-left:12px;border-bottom:1px solid #F3F4F7}
+  .rw .tag{margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+  th{background:#F3F4F7;text-align:left;font-weight:600;padding:6px 8px} td{padding:6px 8px;border-bottom:1px solid #F3F4F7}
+  .pills{display:flex;gap:8px;margin:10px 0 4px}
+  .pills span{height:20px;padding:0 10px;border-radius:10px;font-size:10px;font-weight:500;display:inline-flex;align-items:center}
+  .cl{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;padding:10px 0;border-bottom:1px solid var(--line)}
+  .cl:before{content:"";width:3px;height:15px;border-radius:2px;background:var(--teal)}
+  .cl i{font-style:normal;color:var(--ink3);width:10px} .cl em{margin-left:auto;font-style:normal;color:var(--ink3);font-size:10px}
+  /* right column + communication */
+  #r1{left:624px;top:128px;width:228px;height:98px;padding:14px 16px}
+  #r2{left:624px;top:238px;width:228px;height:182px;padding:14px 16px}
+  #comm{left:168px;top:432px;width:444px;height:220px;padding:14px 18px}
+  #r3{left:624px;top:432px;width:228px;height:220px;padding:14px 16px}
+  #sr{font-size:20px;font-weight:700;margin-top:4px;color:var(--red);white-space:nowrap}
+  .cv{flex:none;margin-left:5px;position:relative;top:.5px}
+  .btn{position:absolute;right:14px;top:10px;height:24px;line-height:1;gap:0;padding:0 10px;border-radius:4px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:500;display:flex;align-items:center}
+  .msg{display:flex;gap:8px;margin-top:12px}
+  .msg i{flex:none;width:20px;height:20px;border-radius:50%;background:#DDE4F3}
+  .msg u{display:block;height:6px;border-radius:3px;background:#ECEEF2;margin-top:3px}
+  /* callouts */
+  .box{position:absolute;border:2px dashed;border-radius:12px;opacity:0;pointer-events:none}
+  .box b{position:absolute;right:8px;bottom:8px;padding:4px 11px;border-radius:7px;box-shadow:0 4px 12px rgba(25,35,50,.15);font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;font-family:"Outfit","Noto Sans SC","PingFang SC",sans-serif}
+  .box.t{border-color:var(--teal);background:rgba(17,163,154,.05)} .box.t b{background:var(--teal)}
+  .box.a{border-color:var(--amber);background:rgba(217,150,43,.05)} .box.a b{background:var(--amber)}
+
+  #res{height:196px}
+  #hist{left:168px;top:336px;width:444px;height:320px;padding:14px 18px}
+  .he{position:relative;padding:0 0 0 20px;height:38px;opacity:0}
+  .he:before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+  .he:after{content:"";position:absolute;left:4px;top:16px;height:24px;width:1px;background:#DDE0E7}
+  .he:last-child:after{display:none}
+  .he b{font-size:12px;font-weight:600} .he span{font-size:10.5px;color:var(--ink2);margin-left:8px}
+  .he small{display:block;font-size:10.5px;color:var(--teal);margin-top:1px}
+  #r1{height:84px} #at{left:624px;top:224px;width:228px;height:132px;padding:14px 16px}
+  #r2{top:368px;height:280px}
+  .gl{font-size:10px;color:var(--ink2);margin-top:7px}
+  .f{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--teal);margin-top:3px;opacity:0;border-radius:3px}
+  .f:before{content:"";width:12px;height:12px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%237C8196' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M4 1.8h5.2L12.5 5v8.7a.6.6 0 01-.6.6H4a.6.6 0 01-.6-.6V2.4a.6.6 0 01.6-.6z'/%3E%3Cpath d='M9 1.8V5.2h3.4M5.6 8.2h4.8M5.6 10.6h3.2'/%3E%3C/svg%3E") center/12px no-repeat}
+  #stt{font-size:17px;font-weight:700;margin-top:2px;transform-origin:left center;white-space:nowrap}
+  #who{margin-top:12px;height:30px;border-radius:8px;background:#F4F5F8;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:10.5px;color:var(--ink2)}
+  #who i{width:16px;height:16px;border-radius:50%}
+  #who b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage"><div id="win">
+  <div id="nav"><div class="lg"><i></i><b>Connect</b></div></div>
+  <div id="top">Track Service &nbsp;/&nbsp; Testing &nbsp;/<b>Testing TPI0551461</b><span class="av"></span></div>
+  <div id="ttl">Testing TPI0551461<span>3rd Parties</span></div>
+  <div id="tabs"><span>Booking Information</span><span>Service Information</span><span>Sample Information</span><span class="on">Testing Result Summary</span></div>
+  <div class="card" id="res"><div class="var" style="opacity:1">
+    <div class="ti"><span class="tag pass">✓ Pass</span><b>Client Acceptable Safety Agency Labeling</b><small>Woven fabric samples received in good condition</small></div>
+    <div class="ti"><span class="tag pass">✓ Pass</span><b>EPS Efficiency - Labeling (DOE 10 CFR 429.12)</b><small>Woven fabric samples received in good condition</small></div>
+    <div class="ti" style="border:0"><span class="tag fail">Fail</span><b>Fabric Count Of Woven Fabric (ASTM D3775)</b><small>Woven fabric</small></div></div></div>
+  <div class="card" id="hist"><div class="h" style="margin-bottom:14px">Review History</div><div id="hl"></div></div>
+  <div class="card" id="r1"><div class="h">Service Result</div><div id="sr">Fail</div></div>
+  <div class="card" id="at"><div class="h">Corrective Action Plan Attachment</div>
+    <div class="gl">by Reviewer</div><div class="f" id="f1">CAP_Template.pdf</div>
+    <div class="gl">by CAP Recipient</div><div class="f" id="f2">CAP_Completed.pdf</div><div class="f" id="f3">CAP_Completed_Updated.pdf</div></div>
+  <div class="card" id="r2"><div class="h">Review</div><span class="btn" id="rb">Review <svg class="cv" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5l3 3 3-3"/></svg></span>
+    <div class="lb" style="margin-top:14px">Review Status</div><div id="stt"></div>
+    <div class="lb">Reviewer</div><div class="v">Alex Morgan (Client A)</div><div class="lb">CAP Recipient</div><div class="v">Sam Lee (Factory B)</div>
+    <div id="who"><i id="wi"></i><span>Waiting on <b id="wn"></b></span></div></div>
+</div></div>
+<script>
+const NAV_ON=2;
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a)), out=p=>1-Math.pow(1-p,3), ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lerp=(a,b,p)=>a+(b-a)*p;
+const nav=$('#nav');[70,56,62,48,66,52,60].forEach((w,i)=>{const d=document.createElement('div');d.className='it'+(i===NAV_ON?' on':'');d.style.top=(64+i*32)+'px';d.innerHTML=`<i></i><u style="width:${w}px"></u>`;nav.appendChild(d);});
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/960})`;};addEventListener('resize',fit);fit();
+
+const A='Alex Morgan · Client A', S='Sam Lee · Factory B';
+const ST=[[0,'Review in Progress','#2F7BEA',null,null,null,'Client A'],
+ [1.5,'CAP Requested','#2F7BEA','CAP requested',A,'CAP_Template.pdf','Factory B'],
+ [3.5,'CAP Submitted','#2F7BEA','CAP submitted',S,'CAP_Completed.pdf','Client A'],
+ [5.5,'CAP Needs Edit','#D9962B','CAP returned for edit',A,'“Please add the completion date for item 3.”','Factory B'],
+ [7.2,'CAP Submitted','#2F7BEA','CAP resubmitted',S,'CAP_Completed_Updated.pdf','Client A'],
+ [8.8,'CAP Approved','#1E9E5A','CAP approved',A,'Re-test: Not Requested','']];
+const H=ST.slice(1);
+$('#hl').innerHTML=H.map(h=>`<div class="he"><b>${h[3]}</b><span>${h[4]}</span><small>${h[5]}</small></div>`).join('');
+const hes=[...$('#hl').children];
+const D=11.2;
+function render(t){
+  let k=0;ST.forEach((s,i)=>{if(t>=s[0])k=i;});const s=ST[k];
+  const el=$('#stt');el.textContent=s[1];el.style.color=s[2];el.style.transform=`scale(${1+0.14*(k?1-seg(t,s[0],s[0]+0.4):0)})`;
+  $('#rb').innerHTML=k===5?'Restart Review':'Review <svg class="cv" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5l3 3 3-3"/></svg>';$('#rb').style.background=k===5?'#fff':'';$('#rb').style.color=k===5?'var(--teal)':'';$('#rb').style.boxShadow=k===5?'inset 0 0 0 1px var(--teal)':'';
+  $('#who').style.opacity=k===5?0:1;$('#wn').textContent=s[6];$('#wi').style.background=s[6]==='Client A'?'linear-gradient(135deg,#E9B48A,#B7795A)':'linear-gradient(135deg,#9DB8E8,#5B78B5)';
+  hes.forEach((h,i)=>{const a=H[i][0];const p=out(seg(t,a,a+0.4));h.style.opacity=p;h.style.transform=`translateY(${(1-p)*8}px)`;});
+  [['#f1',1.5],['#f2',3.5],['#f3',7.2]].forEach(([id,a])=>{const p=out(seg(t,a,a+0.35));const f=$(id);f.style.opacity=p;const g=t>=a&&t<a+1.2?0.5+0.5*Math.sin((t-a)*8):0;f.style.background=`rgba(17,163,154,${0.14*g})`;});
+}
+const t0=performance.now();
+(function loop(now){render(((now-t0)/1000)%D);requestAnimationFrame(loop);})(t0);
+window.renderAt=render;
+</script>
+</body>
+</html>

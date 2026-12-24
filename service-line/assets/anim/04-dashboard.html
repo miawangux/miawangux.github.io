@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>04 · Orders feed the dashboard</title>
+<!-- Card animation for the case study. Redrawn from the designs; brand, names and figures are fictional demo data. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2F3447;--ink2:#7C8196;--ink3:#A9AEBB;--line:#ECEEF2;--teal:#11A39A;--tealBg:#E5F6F4;--amber:#D9962B;--red:#E0484B;--nav:#43485F}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans","Helvetica Neue",-apple-system,Arial,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:960px;height:620px;transform-origin:0 0;background:#F6F8F7;border-radius:20px;overflow:hidden}
+  #win{position:absolute;left:44px;top:40px;width:872px;height:620px;border-radius:16px;background:#F4F5F8;overflow:hidden;box-shadow:0 24px 60px rgba(25,35,50,.14),0 0 0 1px rgba(25,35,50,.06)}
+  /* nav */
+  #nav{position:absolute;left:0;top:0;width:148px;height:100%;background:var(--nav)}
+  #nav .lg{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px}
+  #nav .lg i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97)}
+  #nav .lg b{font-size:14px;color:#fff;font-weight:600;letter-spacing:.01em}
+  #nav .it{position:absolute;left:12px;width:124px;height:26px;border-radius:6px;display:flex;align-items:center;gap:8px;padding-left:10px}
+  #nav .it i{width:10px;height:10px;border-radius:3px;background:#8A8FA6}
+  #nav .it u{display:block;height:6px;border-radius:3px;background:#70758C}
+  #nav .it.on{background:#575C72} #nav .it.on i{background:#2FD3C9} #nav .it.on u{background:#2FD3C9}
+  /* top bar */
+  #top{position:absolute;left:148px;right:0;top:0;height:40px;background:#fff;display:flex;align-items:center;padding:0 18px;font-size:11px;color:var(--ink3)}
+  #top b{color:var(--teal);font-weight:400;margin-left:5px}
+  #top .av{margin-left:auto;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E9B48A,#B7795A)}
+  /* title + tabs */
+  #ttl{position:absolute;left:168px;top:56px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  #ttl span{font-size:10px;font-weight:500;padding:3px 7px;border-radius:3px;background:#E8F0FD;color:#3A6FD8}
+  #tabs{position:absolute;left:168px;top:94px;display:flex;gap:22px;font-size:12px;color:var(--ink2);white-space:nowrap}
+  #tabs .on{color:var(--ink);font-weight:500;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:1px;background:var(--teal)}
+  .card{position:absolute;background:#fff;border-radius:8px}
+  .h{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .lb{font-size:10px;font-weight:600;color:var(--ink);margin-top:9px}
+  .v{font-size:10.5px;color:var(--ink2);margin-top:2px}
+  .tag{display:inline-flex;align-items:center;height:17px;padding:0 7px;border-radius:3px;font-size:10px;font-weight:500;white-space:nowrap}
+  .pass{background:#E9F7F1;color:#2B9C6B} .fail{background:#FDECEC;color:var(--red)} .oth{background:#F1F2F6;color:#6B7083} .pend{background:#FFF4DE;color:#B7791F}
+  /* result variants */
+  #res{left:168px;top:128px;width:444px;height:292px;overflow:hidden}
+  .var{position:absolute;left:18px;right:18px;top:6px;bottom:0;opacity:0}
+  .ti{position:relative;padding:12px 0 11px 12px;border-bottom:1px solid var(--line)}
+  .ti:before{content:"";position:absolute;left:0;top:14px;width:3px;height:16px;border-radius:2px;background:var(--teal)}
+  .ti b{display:block;font-size:13px;font-weight:500;padding-right:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ti small{display:block;font-size:10px;color:var(--ink2);margin-top:4px}
+  .ti .tag{position:absolute;right:0;top:12px}
+  .st{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:11px 0 9px;border-bottom:1px solid var(--line)}
+  .st:before{content:"";width:3px;height:15px;border-radius:2px;background:var(--teal)}
+  .st .tag{margin-left:auto}
+  .rw{display:flex;align-items:center;font-size:11px;color:var(--ink);height:26px;padding-left:12px;border-bottom:1px solid #F3F4F7}
+  .rw .tag{margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+  th{background:#F3F4F7;text-align:left;font-weight:600;padding:6px 8px} td{padding:6px 8px;border-bottom:1px solid #F3F4F7}
+  .pills{display:flex;gap:8px;margin:10px 0 4px}
+  .pills span{height:20px;padding:0 10px;border-radius:10px;font-size:10px;font-weight:500;display:inline-flex;align-items:center}
+  .cl{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;padding:10px 0;border-bottom:1px solid var(--line)}
+  .cl:before{content:"";width:3px;height:15px;border-radius:2px;background:var(--teal)}
+  .cl i{font-style:normal;color:var(--ink3);width:10px} .cl em{margin-left:auto;font-style:normal;color:var(--ink3);font-size:10px}
+  /* right column + communication */
+  #r1{left:624px;top:128px;width:228px;height:98px;padding:14px 16px}
+  #r2{left:624px;top:238px;width:228px;height:182px;padding:14px 16px}
+  #comm{left:168px;top:432px;width:444px;height:220px;padding:14px 18px}
+  #r3{left:624px;top:432px;width:228px;height:220px;padding:14px 16px}
+  #sr{font-size:20px;font-weight:700;margin-top:4px;color:var(--red);white-space:nowrap}
+  .cv{flex:none;margin-left:5px;position:relative;top:.5px}
+  .btn{position:absolute;right:14px;top:10px;height:24px;line-height:1;gap:0;padding:0 10px;border-radius:4px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:500;display:flex;align-items:center}
+  .msg{display:flex;gap:8px;margin-top:12px}
+  .msg i{flex:none;width:20px;height:20px;border-radius:50%;background:#DDE4F3}
+  .msg u{display:block;height:6px;border-radius:3px;background:#ECEEF2;margin-top:3px}
+  /* callouts */
+  .box{position:absolute;border:2px dashed;border-radius:12px;opacity:0;pointer-events:none}
+  .box b{position:absolute;right:8px;bottom:8px;padding:4px 11px;border-radius:7px;box-shadow:0 4px 12px rgba(25,35,50,.15);font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;font-family:"Outfit","Noto Sans SC","PingFang SC",sans-serif}
+  .box.t{border-color:var(--teal);background:rgba(17,163,154,.05)} .box.t b{background:var(--teal)}
+  .box.a{border-color:var(--amber);background:rgba(217,150,43,.05)} .box.a b{background:var(--amber)}
+
+  .k{position:absolute;top:92px;width:162px;height:64px;background:#fff;border-radius:8px;padding:11px 14px}
+  .k small{display:block;font-size:10px;color:var(--ink2)} .k b{display:block;font-size:20px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  #c1{left:168px;top:168px;width:424px;height:480px;padding:14px 18px;z-index:0}
+  #c2{left:604px;top:168px;width:248px;height:480px;padding:14px 18px}
+  #chip{position:absolute;right:16px;top:11px;height:22px;padding:0 10px;border-radius:11px;font-size:10px;display:flex;align-items:center;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .cr{position:relative;height:50px;margin-top:8px}
+  .cr b{font-size:11px;font-weight:600;display:block}
+  .cr .bar{display:flex;gap:2px;height:12px;margin-top:6px}
+  .cr .bar i{display:block;height:100%;border-radius:2px}
+  .cr .sel{position:absolute;left:-8px;right:-8px;top:-7px;bottom:12px;border-radius:8px;background:var(--tealBg);border:1px solid #B5E7E5;opacity:0;z-index:-1}
+  #dn{position:absolute;left:34px;top:52px;width:180px;height:180px}
+  #dt{position:absolute;left:34px;top:52px;width:180px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #dt b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums} #dt small{font-size:10px;color:var(--ink2);margin-top:2px}
+  .lg2{position:absolute;left:18px;right:18px;top:250px;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:10.5px;color:var(--ink2)}
+  .lg2 span{display:flex;align-items:center;gap:6px} .lg2 i{width:8px;height:8px;border-radius:2px}
+  .dot{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(17,163,154,.6);opacity:0;z-index:5}
+</style>
+</head>
+<body>
+<div id="stage"><div id="win">
+  <div id="nav"><div class="lg"><i></i><b>Connect</b></div></div>
+  <div id="top">Foresight &nbsp;/<b>Audit Analytics</b><span class="av"></span></div>
+  <div id="ttl">Audit Analytics<span style="background:var(--tealBg);color:#0C8C84">Foresight</span></div>
+  <div id="ks"></div>
+  <div class="card" id="c1"><div class="h">Audit Performance By Country</div><div id="chip">All countries</div><div id="crs" style="margin-top:14px"></div></div>
+  <div class="card" id="c2"><div class="h">Overall Audit Result</div><svg id="dn" viewBox="0 0 180 180"></svg><div id="dt"><b id="pct"></b><small>Green</small></div>
+    <div class="lg2"><span><i style="background:#0BB5B0"></i>Green</span><span><i style="background:#FFC600"></i>Yellow</span><span><i style="background:#F5AA63"></i>Orange</span><span><i style="background:#EE8B88"></i>Red</span></div></div>
+</div><div id="dots"></div></div>
+<script>
+const NAV_ON=5;
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a)), out=p=>1-Math.pow(1-p,3), ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lerp=(a,b,p)=>a+(b-a)*p;
+const nav=$('#nav');[70,56,62,48,66,52,60].forEach((w,i)=>{const d=document.createElement('div');d.className='it'+(i===NAV_ON?' on':'');d.style.top=(64+i*32)+'px';d.innerHTML=`<i></i><u style="width:${w}px"></u>`;nav.appendChild(d);});
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/960})`;};addEventListener('resize',fit);fit();
+
+const C=['#0BB5B0','#FFC600','#F5AA63','#EE8B88'];
+const K=[['Audit Reports',19906,2188],['Suppliers',1239,136],['Open CAP',429,47],['Overdue CAP',181,20]];
+$('#ks').innerHTML=K.map((k,i)=>`<div class="k" style="left:${168+i*174}px"><small>${k[0]}</small><b id="k${i}"></b></div>`).join('');
+const CT=[['Vietnam',[185,30,30,30]],['Indonesia',[137,45,45,48]],['India',[33,45,45,148]],['United States',[122,68,48,37]],['Thailand',[62,145,32,32]],['Italy',[33,50,141,48]],['China',[155,40,40,40]]];
+$('#crs').innerHTML=CT.map(([n,v])=>`<div class="cr"><div class="sel"></div><b>${n}</b><div class="bar">${v.map((w,i)=>`<i style="background:${C[i]}" data-w="${w}"></i>`).join('')}</div></div>`).join('');
+const rows=[...document.querySelectorAll('.cr')];
+const dots=[];for(let i=0;i<18;i++){const d=document.createElement('div');d.className='dot';$('#dots').appendChild(d);dots.push({el:d,y0:150+((i*53)%380),k:i%4,dl:(i*0.06)});}
+function ring(vals,r,w,sweep){const L=2*Math.PI*r;let acc=0,s='';vals.forEach((v,i)=>{const len=Math.max(0,Math.min(L*v/100,L*sweep-acc));if(len>0)s+=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${C[i]}" stroke-width="${w}" stroke-dasharray="${Math.max(0,len-2)} ${L}" stroke-dashoffset="${-acc}" transform="rotate(-90 90 90)"/>`;acc+=L*v/100;});return s;}
+const DA=[68,12,12,8], DB=[61.5,18,13,7.5];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const D=10;
+function render(t){
+  const grow=out(seg(t,0.4,1.8)), f=ease(seg(t,5.0,5.8))*(1-seg(t,9.5,9.9));
+  K.forEach((k,i)=>{$('#k'+i).textContent=fmt(lerp(k[1],k[2],f)*grow);});
+  rows.forEach((r,i)=>{const g=out(seg(t,0.6+i*0.08,1.6+i*0.08));const us=CT[i][0]==='United States';
+    r.querySelectorAll('.bar i').forEach(b=>b.style.width=(b.dataset.w*g*1.3)+'px');
+    r.style.opacity=us?1:1-0.6*f;r.querySelector('.sel').style.opacity=us?f:0;});
+  const ch=$('#chip');const on=f>0.5;ch.textContent=on?'United States ✕':'All countries';ch.style.background=on?'var(--tealBg)':'';ch.style.color=on?'#0C8C84':'';ch.style.borderColor=on?'#B5E7E5':'';
+  const vals=DA.map((v,i)=>lerp(v,DB[i],f));$('#dn').innerHTML=ring(vals,78,14,out(seg(t,0.8,2.0)));
+  $('#pct').textContent=(lerp(68,61.5,f)*grow).toFixed(1)+'%';
+  dots.forEach(d=>{const p=ease(seg(t,0.1+d.dl,1.0+d.dl));const x=lerp(-20,44+168+d.k*174+60,p),y=lerp(d.y0,40+92+30,p)-Math.sin(p*Math.PI)*40;
+    d.el.style.opacity=p>0&&p<1?1:0;d.el.style.transform=`translate(${x}px,${y}px) scale(${1-0.4*p})`;});
+}
+const t0=performance.now();
+(function loop(now){render(((now-t0)/1000)%D);requestAnimationFrame(loop);})(t0);
+window.renderAt=render;
+</script>
+</body>
+</html>

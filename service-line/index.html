@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One platform for TIC quality services · Quality Connect | Mia Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1f1d;
+    --ink-2:#4a524e;
+    --ink-3:#7b8580;
+    --line:#e3ebe7;
+    --bg:#ffffff;
+    --tint:#eff6f3;      /* 浅卡片 */
+    --tint-2:#d6e8e0;    /* 深一点的卡片 / 数据区 */
+    --tint-3:#bcd9cc;
+    --brand:#0e7c66;     /* Quality Connect 绿 */
+    --brand-ink:#0a5a4a;
+    --red:#c8453a;       /* 语义红，只用于 Fail / Reject */
+    --amber:#d99a2b;
+    --r-lg:28px;
+    --r-md:20px;
+    --r-sm:14px;
+    --font: "Outfit","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:40px}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* ---------- 悬浮导航 ---------- */
+  .nav{position:fixed;top:16px;left:24px;right:24px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;background:rgba(239,246,243,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;border:1px solid rgba(14,124,102,.08)}
+  .nav .logo{font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+  .nav ul{display:flex;gap:4px;list-style:none}
+  .nav ul a{display:block;padding:7px 16px;border-radius:999px;font-size:14px;text-decoration:none;color:var(--ink-2)}
+  .nav ul a.on{background:var(--ink);color:#fff}
+  .nav .cta{padding:8px 18px;border-radius:999px;background:var(--brand);color:#fff;font-size:14px;text-decoration:none;font-weight:500}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* ---------- 小部件 ---------- */
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:13px;font-weight:500;line-height:1.4}
+  .pill.dark{background:var(--tint-2)}
+  .pill.back{background:var(--tint-2);color:var(--ink);text-decoration:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{padding:5px 12px;border-radius:999px;background:var(--tint);font-size:13px;color:var(--ink-2)}
+
+  /* ---------- Hero ---------- */
+  .hero-bg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;background:linear-gradient(#F6F8F7,#fff 80%)}
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:#E4E8E6}
+  .top-in{max-width:1280px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .top .mark{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .top .mark i{font-style:normal;color:var(--brand)}
+  .top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .top nav a{color:var(--ink-2);text-decoration:none;transition:color .15s}
+  .top nav a:hover,.top nav a.on{color:var(--ink)}
+  .top nav a.lang{font-size:13px;color:var(--ink-3);border:1px solid #E4E8E6;border-radius:999px;padding:4px 12px}
+  @media (max-width:640px){.top-in{padding:0 20px;height:60px}.top nav{gap:16px;font-size:14px}.top nav a.lang{display:none}}
+  .hero{padding:56px 0 56px;text-align:center}
+  .hero .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;border:1px solid #E4E8E6;font-size:14px;color:var(--ink-2)}
+  .hero .badge b{padding:3px 10px;border-radius:999px;background:#EEF1F0;color:var(--ink);font-weight:500;font-size:13px}
+  .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:26px 0 22px}
+  .hero .lede{font-size:19px;line-height:1.75;color:var(--ink-2);max-width:860px;margin:0 auto 30px}
+  .hero .lede b{color:var(--ink);font-weight:500}
+  .cta{display:flex;justify-content:center;gap:12px;margin-bottom:56px}
+  .cta a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:500;text-decoration:none}
+  .cta .b1{background:var(--brand);color:#fff}
+  .cta .b2{background:#fff;color:var(--ink);border:1px solid #DDE2E0}
+  .hero-shot{max-width:1120px;margin:0 auto;padding:10px;border-radius:24px;background:#fff;border:1px solid #E4E8E6;box-shadow:0 30px 80px rgba(20,30,28,.10)}
+  .reel-box{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#F4F5F8}
+  .reel-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F4F5F8}
+  .reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .3s}
+  .reel-play{all:unset;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;background:linear-gradient(rgba(27,31,29,0) 40%,rgba(27,31,29,.10));transition:opacity .3s}
+  .reel-play span{width:84px;height:84px;border-radius:50%;background:rgba(27,31,29,.88);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(20,30,28,.30);transition:transform .2s}
+  .reel-play span svg{margin-left:4px}
+  .reel-play:hover span{transform:scale(1.07)}
+  .reel-play em{font-style:normal;font-size:14px;font-weight:500;color:#fff;background:rgba(27,31,29,.78);padding:5px 14px;border-radius:999px}
+  .reel-play:focus-visible span{outline:3px solid var(--brand);outline-offset:3px}
+  .reel-box.playing .reel-poster,.reel-box.playing .reel-play{opacity:0;pointer-events:none}
+  .lines{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px;margin-top:52px;color:var(--ink-2);font-size:17px;font-weight:500}
+  .lines span{display:inline-flex;align-items:center;gap:9px}
+  .lines svg{color:var(--ink-3)}
+
+  /* ---------- 图片占位 ---------- */
+  .fig{border-radius:var(--r-lg);background:var(--tint);border:1.5px dashed var(--tint-3);display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--brand-ink);font-size:15px;line-height:1.6;position:relative}
+  .fig::before{content:"FIGURE";position:absolute;top:18px;left:22px;font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:500}
+  .fig.hero-fig{aspect-ratio:16/8.4;margin-top:16px}
+  .fig.wide{aspect-ratio:16/8}
+  .fig.mid{aspect-ratio:16/9}
+  .fig.short{aspect-ratio:16/6}
+  figure{margin:36px 0}
+  figcaption{font-size:14px;color:var(--ink-3);margin-top:12px}
+
+  /* ---------- 项目信息卡 ---------- */
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E4E8E6;border-bottom:1px solid #E4E8E6;padding:26px 0;margin:28px 0 88px}
+  .meta div{padding:0 26px;border-left:1px solid #E4E8E6}
+  .meta div:first-child{border-left:none;padding-left:0}
+  .meta dt{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .meta dd{font-size:16px;line-height:1.6}
+
+  /* ---------- Problem / Solution ---------- */
+  .prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-bottom:110px}
+  .prob h2,.did h2{font-size:32px;line-height:1.35;font-weight:500;letter-spacing:-.02em;margin:16px 0 18px}
+  .prob dl{display:grid;gap:0;border-top:1px solid #E4E8E6;margin-top:26px}
+  .prob dl>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #E4E8E6}
+  .prob dt{font-size:16px;font-weight:500;color:var(--ink)}
+  .prob dd{font-size:16px;line-height:1.7;color:var(--ink-2)}
+  .prob .pi svg{display:block;width:100%;height:auto}
+  .did{margin-bottom:110px}
+  .did h2{margin-bottom:30px;font-size:32px;line-height:1.4;max-width:1040px}
+  .did.pq h2{margin-bottom:12px}
+  .pq-intro{font-size:18px;color:var(--ink-2);margin-bottom:30px;max-width:960px}
+  .did.pq li button{grid-template-columns:84px 1fr;padding:16px 4px 16px 0}
+  .did.pq li .n{letter-spacing:0;font-size:13px;padding-top:4px}
+  .did.pq li b{font-size:18px;line-height:1.45}
+  .did.pq li .d{font-size:15px}
+  .did.pq li .d i{font-style:normal;font-size:12px;font-weight:500;color:var(--brand-ink);background:var(--tint);border-radius:4px;padding:1px 7px;margin-right:8px}
+  .did li.grp{padding:22px 0 8px;font-size:13px;color:var(--ink-3);letter-spacing:.04em;border-bottom:1px solid #E4E8E6}
+  .did-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:center}
+  .did-stage{border-radius:20px;overflow:hidden;background:#F6F8F7}
+  .did-stage iframe{display:block;width:100%;aspect-ratio:960/620;border:0}
+  .did ol{list-style:none;display:grid;gap:0;border-top:1px solid #E4E8E6}
+  .did li{border-bottom:1px solid #E4E8E6}
+  .did li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr;width:100%;padding:20px 4px 20px 0;cursor:pointer}
+  .did li button{position:relative;padding-left:22px}
+  .did.pq li button{padding-left:22px}
+  .did li button::before{content:"";position:absolute;left:2px;top:30px;width:7px;height:7px;border-right:1.8px solid #A9B1AD;border-bottom:1.8px solid #A9B1AD;transform:rotate(-45deg);transition:transform .25s ease,border-color .2s}
+  .did.pq li button::before{top:24px}
+  .did li button:hover::before{border-color:var(--ink-2)}
+  .did li.on button::before{transform:rotate(45deg) translate(-2px,-2px);border-color:var(--brand)}
+  .did li button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+  .did li .n{font-size:14px;color:var(--ink-3);letter-spacing:.06em;padding-top:5px}
+  .did li b{font-size:21px;font-weight:500;color:var(--ink-3);line-height:1.4;transition:color .2s}
+  .did li button:hover b{color:var(--ink-2)}
+  .did li .d{grid-column:2;color:var(--ink-2);font-size:16px;line-height:1.7;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
+  .did li.on b,.did li.on .n{color:var(--ink)}
+  .did li.on .d{max-height:200px;opacity:1;margin-top:8px}
+
+  /* ---------- Impact 大卡 ---------- */
+  .impact{margin-bottom:110px}
+  .impact h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 34px;max-width:1040px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E4E8E6;border-bottom:1px solid #E4E8E6;margin-bottom:28px}
+  .stats>div{padding:30px 28px 30px;border-left:1px solid #E4E8E6}
+  .stats>div:first-child{border-left:none;padding-left:0}
+  .stats b{display:block;font-size:68px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--ink)}
+  .stats b i{font-style:normal;font-size:34px;letter-spacing:0;margin-left:2px;color:var(--brand)}
+  .stats span{display:block;font-size:15px;line-height:1.6;color:var(--ink-2);margin-top:14px;text-wrap:balance}
+  .impact .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .impact .cell{background:#F6F8F7;border-radius:var(--r-md);padding:26px 28px 28px}
+  .impact .ch{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .impact .av{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:#fff}
+  .impact .av svg{display:block;width:100%;height:100%}
+  .impact .ch small{font-size:15px;font-weight:500;color:var(--ink)}
+  .impact blockquote{position:relative;font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);padding-left:22px;margin-bottom:6px}
+  .impact blockquote::before{content:"“";position:absolute;left:0;top:-2px;font-size:30px;line-height:1.2;color:var(--brand)}
+  .impact .cell .big{font-size:20px;font-weight:500;line-height:1.5;color:var(--ink)}
+  .impact .cell p{font-size:15px;line-height:1.75;color:var(--ink-2);margin-top:12px}
+
+  /* ---------- 正文 + 目录 ---------- */
+  .body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start}
+  .toc{position:sticky;top:40px;font-size:14px}
+  .toc p{color:var(--ink-3);margin-bottom:10px;font-size:13px}
+  .toc ol{list-style:none;border-left:1px solid var(--line)}
+  .toc a{display:block;padding:5px 0 5px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);line-height:1.5}
+  .toc a.on{color:var(--ink);border-left-color:var(--brand);font-weight:500}
+
+  .sec{padding-bottom:96px}
+  .sec > .pill{margin-bottom:18px}
+  .sec h2{font-size:clamp(32px,3.4vw,44px);line-height:1.2;font-weight:500;letter-spacing:-.03em;margin-bottom:24px}
+  .sec h3{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin:48px 0 14px}
+  .sec p{color:var(--ink-2);margin-bottom:16px}
+  .sec p b, .sec li b{color:var(--ink);font-weight:500}
+  .sec ul.dots{list-style:none;margin:8px 0 18px}
+  .sec ul.dots li{position:relative;padding-left:22px;color:var(--ink-2);margin-bottom:10px}
+  .sec ul.dots li::before{content:"";position:absolute;left:4px;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+  /* 卡片网格 */
+  .grid{display:grid;gap:16px;margin:28px 0}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--tint);border-radius:var(--r-md);padding:24px 24px 26px}
+  .card .k{font-size:12px;letter-spacing:.12em;color:var(--brand);font-weight:600;text-transform:uppercase;margin-bottom:8px}
+  .card h4{font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.35;margin-bottom:10px}
+  .card p{font-size:15px;line-height:1.7;margin-bottom:0}
+  .card .q{margin-top:14px;padding:10px 14px;border-radius:12px;background:#fff;font-size:14px;color:var(--ink);line-height:1.55}
+
+  /* 流程链 */
+  .chain{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .chain span{background:var(--tint);padding:10px 18px;border-radius:999px;font-size:15px}
+  .chain span.hl{background:var(--brand);color:#fff}
+  .chain i{font-style:normal;color:var(--ink-3)}
+
+  /* 大引言 */
+  .quote{text-align:center;padding:56px 24px 60px}
+  .quote .mark{font-size:54px;line-height:1;color:var(--brand);font-weight:500}
+  .quote blockquote{font-size:clamp(28px,3.2vw,40px);line-height:1.3;font-weight:500;letter-spacing:-.025em;margin:6px auto 14px}
+  .quote cite{font-style:normal;font-size:14px;color:var(--ink-3)}
+
+  /* 平台全景图 */
+  .platform{background:var(--tint);border-radius:var(--r-lg);padding:32px;margin:32px 0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:18px;align-items:center}
+  .platform .col{display:grid;gap:10px}
+  .platform .src{background:#fff;border-radius:var(--r-sm);padding:14px 16px;font-size:15px;line-height:1.45}
+  .platform .src small{display:block;color:var(--ink-3);font-size:12.5px}
+  .platform .arrow{color:var(--brand);font-size:26px}
+  .platform .hub{background:var(--brand);color:#fff;border-radius:var(--r-md);padding:24px}
+  .platform .hub b{display:block;font-size:22px;font-weight:500;margin-bottom:12px;letter-spacing:-.01em}
+  .platform .hub span{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px;margin:0 6px 6px 0}
+  .platform .fs{background:var(--tint-2);border-radius:var(--r-md);padding:24px}
+  .platform .fs b{display:block;font-size:20px;font-weight:500;margin-bottom:6px}
+  .platform .fs p{font-size:14px;margin:0;line-height:1.6}
+  .platform .label{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+
+  /* 表格 → 服务卡 */
+  .svc .card{background:var(--tint)}
+  .svc .card .k{color:var(--brand)}
+
+  /* 取舍卡 (Question → Decision) */
+  .decide{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+  .decide .card{padding:22px 24px}
+  .decide .ask{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .decide .ans{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:500;margin-bottom:10px}
+
+  /* 审核动作 */
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .actions span{padding:9px 18px;border-radius:999px;font-size:15px;font-weight:500;border:1.5px solid var(--line);background:#fff}
+  .actions .ok{border-color:var(--brand);color:var(--brand)}
+  .actions .no{border-color:var(--red);color:var(--red)}
+  .actions .cap{border-color:var(--amber);color:#9a6a12}
+
+  /* CAP 流程图 */
+  .flow{background:var(--tint);border-radius:var(--r-lg);padding:32px;margin:32px 0}
+  .flow ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:f}
+  .flow li{counter-increment:f;background:#fff;border-radius:14px;padding:14px 14px 16px;font-size:14px;line-height:1.45;position:relative}
+  .flow li::before{content:counter(f);display:block;font-size:12px;color:var(--ink-3);margin-bottom:8px}
+  .flow li .who{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-bottom:8px;font-weight:600}
+  .flow li .who.rv{background:var(--brand);color:#fff}
+  .flow li .who.fc{background:var(--tint-2);color:var(--brand-ink)}
+  .flow li.opt{border:1.5px dashed var(--tint-3);background:transparent}
+  .flow .ends{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--tint-3)}
+  .flow .ends b{font-size:13px;color:var(--ink-3);font-weight:400;margin-right:6px;align-self:center}
+  .flow .end{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;background:#fff}
+  .flow .end.g{color:var(--brand)} .flow .end.x{color:var(--red)} .flow .end.n{color:var(--ink-2)}
+  .flow .note{font-size:13px;color:var(--ink-3);margin-top:12px}
+
+  /* 结尾 */
+  .next{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#F6F8F7;border-radius:var(--r-lg);overflow:hidden;text-decoration:none;margin:24px 0 90px}
+  .next .t{padding:44px}
+  .next .t h3{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:16px 0 12px}
+  .next .t p{color:var(--ink-2)}
+  .next .t .go{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
+  .next .fig{border-radius:0;border:none;background:var(--tint-3);min-height:300px}
+  .contact{text-align:center;padding:80px 24px 100px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+  .contact p{color:var(--ink-2);margin-bottom:26px}
+  .contact a.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
+  footer{padding:24px 40px 40px;font-size:13px;color:var(--ink-3);text-align:center}
+
+  .shot{display:block;width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--line);background:#F4F5F8}
+  .hero-img{display:block;width:100%;height:auto;border-radius:var(--r-lg);margin-top:16px}
+  .hero-stack{position:relative;margin-top:16px;aspect-ratio:16/8.2}
+  .hero-stack img{position:absolute;border-radius:16px;box-shadow:0 24px 60px rgba(20,40,32,.16);border:1px solid var(--line)}
+  .hero-stack .hs1{left:0;top:0;width:56%;opacity:.95}
+  .hero-stack .hs3{right:0;top:0;width:56%;opacity:.95}
+  .hero-stack .hs2{left:15%;top:10%;width:70%;z-index:2}
+  .nimg{background:#ECEFEE;display:flex;align-items:center;justify-content:center;padding:28px;min-height:300px}
+  .nimg img{width:100%;border-radius:12px;box-shadow:0 14px 40px rgba(20,40,32,.14)}
+  .deep{margin-bottom:110px}
+  .deep h2{font-size:36px;line-height:1.3;font-weight:500;letter-spacing:-.02em;margin:16px 0 18px}
+  .dd-intro{color:var(--ink-2);font-size:18px;margin-bottom:24px;max-width:900px}
+  .dd-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:72px}
+  .dd-q div{border:1px solid #E4E8E6;border-radius:var(--r-md);padding:22px 24px 24px;font-size:18px;line-height:1.6;color:var(--ink)}
+  .dd-q small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:8px}
+  .dd-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:72px}
+  .dd-row.rev .dd-stage{order:2}
+  .dd-row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+  .dd-stage{border-radius:20px;overflow:hidden;background:#F6F8F7}
+  .dd-stage iframe{display:block;width:100%;aspect-ratio:960/620;border:0}
+  .dd-text small{display:block;font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:6px}
+  .dd-text h3{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin-bottom:10px}
+  .dd-text p{color:var(--ink-2);font-size:16px;line-height:1.75;margin-bottom:12px}
+  .dd-text p+small{margin-top:28px}
+  .dd-text .rule{border-top:1px solid #E4E8E6;padding-top:14px;margin-top:20px;color:var(--ink)}
+  .who{margin-bottom:110px}
+  .who h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 30px}
+  .who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .who-art{background:#F6F8F7;border-radius:20px;margin-bottom:22px;overflow:hidden}
+  .who-art svg{display:block;width:100%;height:auto}
+  .who-grid small{display:block;font-size:13px;color:var(--ink-3);letter-spacing:.04em}
+  .who-grid h3{font-size:24px;font-weight:500;margin:2px 0 12px}
+  .who-grid ul{list-style:none;display:grid;gap:8px}
+  .who-grid li{position:relative;padding-left:16px;color:var(--ink-2);font-size:16px;line-height:1.65}
+  .who-grid li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#C5CCC9}
+  .who-grid li b{color:var(--ink);font-weight:500}
+  body{overflow-x:clip}
+  .flowx{position:relative;padding:96px 0 88px;margin-bottom:110px}
+  .flowx::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#F3F5F4;z-index:-1}
+  .flowx h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 14px;max-width:1040px}
+  .flowx .pill{background:#fff}
+  .fx-intro{font-size:18px;color:var(--ink-2);margin-bottom:12px;max-width:960px}
+  .fx-hint{font-size:14px;color:var(--ink-3);margin:20px 0 28px}
+  .fx-stage iframe{display:block;width:100%;aspect-ratio:1200/830;border:0}
+  .fx-rules{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px;border-top:1px solid #DDE2E0;padding-top:22px}
+  .fx-rules li{font-size:16px;line-height:1.6;color:var(--ink);position:relative;padding-left:18px}
+  .fx-rules li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .canvas{margin-bottom:110px}
+  .canvas h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 26px}
+  .cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .cv-grid figure{margin:0}
+  .cv-grid img{display:block;width:100%;height:210px;object-fit:cover;object-position:left top;border-radius:14px;border:1px solid #E4E8E6;background:#3a3a3a}
+  .cv-grid figcaption{font-size:13px;color:var(--ink-3);margin-top:8px}
+  @media (max-width:1200px){
+    .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fx-rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .platform{grid-template-columns:minmax(0,1fr)}
+    .platform .arrow{transform:rotate(90deg);justify-self:center}
+    .platform .label{display:none}
+    .flow ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:960px){
+    .body{grid-template-columns:1fr}
+    .toc{display:none}
+    .who-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .prob,.did-grid,.decide,.next,.dd-row,.dd-row.rev,.dd-q{grid-template-columns:1fr}
+    .dd-row.rev .dd-stage{order:0}
+    .meta,.g4{grid-template-columns:repeat(2,1fr)}
+    .meta div:nth-child(3){border-left:none}
+    .meta div{margin-bottom:16px}
+    .g3,.impact .cells{grid-template-columns:1fr}
+    .platform{grid-template-columns:1fr}
+    .platform .arrow{transform:rotate(90deg);justify-self:center}
+    .nav ul{display:none}
+    .wrap{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+
+
+
+<header class="top"><div class="top-in">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a class="on" href="../#book">Work</a>
+    <a href="#" data-todo="resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="zh.html">中文</a>
+  </nav>
+</div></header>
+<div class="hero-bg"></div>
+<main class="wrap">
+
+  
+  <header class="hero">
+    <span class="badge"><b>Case study</b>Quality Connect · Service Line</span>
+    <h1>One platform for TIC quality services</h1>
+    <p class="lede"><b>Testing</b>, <b>inspection</b>, <b>audit</b> and <b>certification</b>, plus reports from other providers, brought into one place. Retailers book, track and review every quality order and follow up on corrective actions on one platform, and the data flows into Foresight to monitor the whole supply chain.</p>
+    <div class="cta"><a class="b1" href="#reel" id="reelCta">▶ Watch showreel</a><a class="b2" href="#who">Read the case ↓</a></div>
+    <div class="hero-shot" id="reel">
+      <div class="reel-box">
+        <video id="reelV" src="assets/showreel.mp4" preload="none" playsinline controls></video>
+        <img class="reel-poster" id="reelP" src="assets/figs/fig-heroscreen.jpg" alt="Quality Connect · Track Service">
+        <button class="reel-play" id="reelB" type="button" aria-label="Play showreel"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><em>Showreel · 45s</em></button>
+      </div>
+    </div>
+  </header>
+
+  
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Lead designer<br>All modules</dd></div>
+    <div><dt>Scope</dt><dd>Testing · Inspection · Audit · Certification<br>Third-party report upload</dd></div>
+    <div><dt>Timeline</dt><dd>2023 – early 2026</dd></div>
+    <div><dt>Platform</dt><dd>Web · B2B<br>Live</dd></div>
+  </dl>
+
+  
+  <section class="who" id="who">
+    <span class="pill">Stakeholders</span>
+    <h2>Quality work involves three groups of people</h2>
+    <div class="who-grid">
+      <div class="who-card"><div class="who-art"><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retailer looking at a dashboard"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M87 104 C82 64,154 64,149 104 L152 140 C140 146,135 132,135 120 L101 120 C101 132,96 146,84 140 Z" fill="#3B2F2A"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#1F2A37"/><path d="M105 152 L118 180 L131 152 Z" fill="#fff"/><path d="M105 152 L114 190 M131 152 L122 190" stroke="#3A4656" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M91 100 C94 70,144 68,145 100 C132 86,114 84,91 100 Z" fill="#3B2F2A"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(3 292 110)"><rect x="212" y="44" width="160" height="132" rx="13" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><rect x="226" y="58" width="60" height="34" rx="7" fill="#F6F8F7"/><text x="234" y="80" font-size="13" font-weight="600" fill="#1b1f1d" font-family="Outfit,sans-serif">1,239</text>
+<rect x="298" y="58" width="60" height="34" rx="7" fill="#F6F8F7"/><text x="306" y="80" font-size="13" font-weight="600" fill="#1b1f1d" font-family="Outfit,sans-serif">98%</text>
+<path d="M226 160 L226 142 C242 134,252 146,268 138 S292 116,308 122 S326 110,338 112 L338 160 Z" fill="#DDF3EE"/><path d="M226 142 C242 134,252 146,268 138 S292 116,308 122 S326 110,338 112" fill="none" stroke="#0e7c66" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+        <small>Group 1</small><h3>Retailers</h3>
+        <ul><li>Track the status and data of every quality order</li><li>Analyse data across the whole supply chain</li></ul></div>
+      <div class="who-card"><div class="who-art"><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Platform team issuing a test report"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="140" y="186" width="20" height="14" rx="3" fill="none" stroke="#D3D9D6" stroke-width="1.5"/><path d="M145 186 v-5 M151 186 v-7" stroke="#0e7c66" stroke-width="2" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(-3 292 110)"><rect x="212" y="44" width="160" height="132" rx="13" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><rect x="226" y="58" width="60" height="16" rx="8" fill="#EEF1F0"/><text x="256" y="69.5" font-size="9.5" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Test report</text>
+<rect x="226" y="88" width="132" height="6" rx="3" fill="#E7EBE9"/><rect x="226" y="102" width="104" height="6" rx="3" fill="#E7EBE9"/><rect x="226" y="116" width="120" height="6" rx="3" fill="#E7EBE9"/>
+<rect x="226" y="142" width="50" height="20" rx="6" fill="#DDF3EE"/><text x="251" y="156" font-size="10.5" font-weight="600" fill="#0e7c66" text-anchor="middle" font-family="Outfit,sans-serif">✓ Pass</text></g></svg></div>
+        <small>Group 2</small><h3>Platform team</h3>
+        <ul><li><b>Platform admins</b>: help retailers manage TIC data across their supply chain</li><li><b>Service delivery teams</b>: lab technicians, inspectors and others</li></ul></div>
+      <div class="who-card"><div class="who-art"><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vendor checking corrective actions and peer comparison"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(3 292 110)"><rect x="212" y="44" width="160" height="132" rx="13" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><text x="226" y="68" font-size="10.5" font-weight="600" fill="#1b1f1d" font-family="Outfit,sans-serif">You vs. peers</text>
+<rect x="226" y="80" width="120" height="8" rx="4" fill="#0e7c66"/><rect x="226" y="92" width="92" height="8" rx="4" fill="#D3D9D6"/>
+<rect x="226" y="110" width="80" height="8" rx="4" fill="#0e7c66"/><rect x="226" y="122" width="106" height="8" rx="4" fill="#D3D9D6"/>
+<circle cx="231" cy="154" r="4.5" fill="#D9962B"/><text x="241" y="158" font-size="10.5" font-weight="600" fill="#1b1f1d" font-family="Outfit,sans-serif">CAP requested</text></g></svg></div>
+        <small>Group 3</small><h3>Vendors &amp; factories</h3>
+        <ul><li>Read the reports on their own products</li><li>See the corrective actions requested by retailers</li><li>Compare their data with similar vendors</li></ul></div>
+    </div>
+  </section>
+
+  <section class="prob">
+    <div class="pt">
+      <span class="pill">The Problem</span>
+      <h2>Reading one report meant logging in to several systems. Everything else ran on email and manual work</h2>
+      <dl>
+        <div><dt>Retailers</dt><dd>Each service line had its own platform with a separate login. Many gave up and asked platform staff for the report instead. To see the overall picture, they had to ask staff to build it in a third-party reporting tool.</dd></div>
+        <div><dt>Platform team</dt><dd>Review and corrective-action results lived in email and had to be entered back into the system one by one. Staff also looked up reports and built visual reports for clients.</dd></div>
+        <div><dt>Vendors &amp; factories</dt><dd>They could not log in to the old system, so reports and corrective-action requests went back and forth by email.</dd></div>
+      </dl>
+    </div>
+    <div class="pi"><svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reports scattered across emails and files, hard to find in the old system">
+  <rect width="560" height="420" rx="28" fill="#F6F8F7"/>
+  <g transform="translate(36 40) rotate(-9)"><rect width="104" height="128" rx="10" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><rect x="14" y="16" width="46" height="14" rx="7" fill="#EEF1F0"/><text x="37" y="26.5" font-size="9" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Lab A</text><rect x="14" y="44" width="76" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="58" width="60" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="72" width="70" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="98" width="34" height="14" rx="4" fill="#F3D9D6"/></g><g transform="translate(420 30) rotate(8)"><rect width="104" height="128" rx="10" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><rect x="14" y="16" width="46" height="14" rx="7" fill="#EEF1F0"/><text x="37" y="26.5" font-size="9" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Lab B</text><rect x="14" y="44" width="76" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="58" width="60" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="72" width="70" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="98" width="34" height="14" rx="4" fill="#F3D9D6"/></g><g transform="translate(30 262) rotate(7)"><rect width="104" height="128" rx="10" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><rect x="14" y="16" width="46" height="14" rx="7" fill="#EEF1F0"/><text x="37" y="26.5" font-size="9" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Audit</text><rect x="14" y="44" width="76" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="58" width="60" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="72" width="70" height="6" rx="3" fill="#E7EBE9"/><rect x="14" y="98" width="34" height="14" rx="4" fill="#F3D9D6"/></g>
+  <g transform="translate(446 214) rotate(-8)"><rect width="76" height="54" rx="9" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><path d="M8 12l30 21 30-21" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(432 306) rotate(6)"><rect width="76" height="54" rx="9" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><path d="M8 12l30 21 30-21" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <circle cx="512" cy="216" r="13" fill="#C8453A"/><text x="512" y="220.5" font-size="12" font-weight="600" fill="#fff" text-anchor="middle" font-family="Outfit,sans-serif">12</text>
+  <path d="M150 110 C 180 130, 176 150, 196 166" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <path d="M424 120 C 400 136, 396 150, 376 164" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <path d="M140 310 C 170 300, 180 290, 198 276" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <path d="M440 300 C 414 296, 398 288, 378 274" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <g transform="translate(168 118)">
+    <rect width="224" height="190" rx="16" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/>
+    <path d="M0 16a16 16 0 0116-16h192a16 16 0 0116 16v18H0z" fill="#EEF1F0"/>
+    <circle cx="18" cy="17" r="4" fill="#D3D9D6"/><circle cx="32" cy="17" r="4" fill="#D3D9D6"/>
+    <text x="206" y="21.5" font-size="11" fill="#7B8580" text-anchor="end" font-family="Outfit,sans-serif">System 1.0</text>
+    <rect x="18" y="50" width="188" height="30" rx="8" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/>
+    <circle cx="36" cy="64" r="5.5" fill="none" stroke="#7B8580" stroke-width="1.6"/><path d="M40 68.5l4 4" stroke="#7B8580" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="54" y="69" font-size="11" fill="#1b1f1d" font-family="Outfit,sans-serif">Report No. 8524…</text>
+    <rect x="18" y="96" width="188" height="8" rx="4" fill="#EEF1F0"/><rect x="18" y="114" width="150" height="8" rx="4" fill="#EEF1F0"/><rect x="18" y="132" width="170" height="8" rx="4" fill="#EEF1F0"/>
+    <text x="112" y="168" font-size="12" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">No results found</text>
+  </g>
+</svg></div>
+  </section>
+
+  <section class="did">
+    <span class="pill">What I Did</span>
+    <h2>I restructured the business architecture around the commercial goals, brought the booking and tracking systems of several service lines into one platform, and turned the data into a visual analytics system</h2>
+    <div class="did-grid">
+      <div class="did-stage"><iframe id="didFrame" src="assets/anim/01-structure-en.html" title="Design animation" loading="lazy"></iframe></div>
+      <ol>
+        <li class="on"><button type="button" data-anim="assets/anim/01-structure-en.html" aria-expanded="true"><span class="n">01</span><b>Business architecture</b><span class="d">I broke every service line down end to end and compared them to define a shared structure: list, detail, review and corrective action are shared, and only the results area is designed per service line.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/02-tracking.html" aria-expanded="false"><span class="n">02</span><b>Booking and tracking in one place</b><span class="d">Booking and tracking for several service lines live on one platform, and reports from other providers can be uploaded too. Filters and views were redesigned so users find the order they need quickly.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/03-review.html" aria-expanded="false"><span class="n">03</span><b>Review and corrective action</b><span class="d">Retailers and factories go back and forth, and every step has a status, a notification and a record.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/04-dashboard.html" aria-expanded="false"><span class="n">04</span><b>Data visualisation</b><span class="d">All order data flows into Foresight and becomes dashboards: retailers monitor the whole supply chain, and vendors and factories compare themselves with similar vendors.</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  
+
+  
+  <section class="flowx" id="flow">
+    <span class="pill">Deep dive · Flow &amp; roles</span>
+    <h2>Multi-role permissions: every role shares one page template, and actions are assigned by step in the flow</h2>
+    <p class="fx-intro">Every step shows clearly who acts next and what the status is. On the same order, each role sees only the actions that are theirs.</p>
+    <p class="fx-intro">It also reduces the cost of designing and maintaining components. There is no separate set of pages per role: there is one template, and only the action area changes by role and step. Adding a role or a step later means adding one rule, and the pages stay consistent across roles.</p>
+    <p class="fx-hint">Click any step in the flow to see how the two views change.</p>
+    <div class="fx-stage"><iframe src="assets/anim/r1-roles-en.html" title="Review and corrective action: the flow and two role views" loading="lazy"></iframe></div>
+  </section>
+
+  <section class="did pq" id="filter">
+    <span class="pill">Deep dive · Filter</span>
+    <h2>Redesigning the filter, starting from three problems users raised</h2>
+    <p class="pq-intro">A platform admin often looks after several retail clients at once. Each client has its own custom fields, which adds up to hundreds of filter options.</p>
+    <div class="did-grid">
+      <div class="did-stage"><iframe src="assets/anim/f1-transfer.html" title="Filter design animation" loading="lazy"></iframe></div>
+      <ol>
+        <li class="on"><button type="button" data-anim="assets/anim/f1-transfer.html" aria-expanded="true"><span class="n">Problem 1</span><b>Different clients have fields with the same name, and users cannot tell which one they picked</b><span class="d"><i>Solution</i>Every field gets a “type” that says whether it is a standard field or belongs to a specific client. Fields with the same name sit together and are still easy to tell apart.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/f1b-many.html" aria-expanded="false"><span class="n">Problem 2</span><b>Too many filter fields, and loading them takes a long time</b><span class="d"><i>Solution</i>A transfer box separates selected from available fields. The left side can be narrowed by type and is paginated, so only the current page is loaded.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/f2-columns.html" aria-expanded="false"><span class="n">Problem 3</span><b>When same-name fields from two clients are both selected, how should the table show them?</b><span class="d"><i>Solution</i>I first checked with the internal operations team: they work on one client at a time and never hit this. So it applies to external users only, and the table shows two separate columns.</span></button></li>
+        <li class="grp">Enhancements after launch</li>
+        <li><button type="button" data-anim="assets/anim/f3-program.html" aria-expanded="false"><span class="n">Added</span><b>Program Client as a default filter</b><span class="d">Once a program client is selected, the other filters, the fields in the dialog and the list show only what belongs to that client.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/f4-columns.html" aria-expanded="false"><span class="n">Added</span><b>Manage columns</b><span class="d">Drag to reorder in the dialog, and the table columns follow after saving. Order No. and Report No. are always shown.</span></button></li>
+        <li><button type="button" data-anim="assets/anim/f5-view.html" aria-expanded="false"><span class="n">Added</span><b>Saved views</b><span class="d">Save a frequently used set of filters and columns as a private or public view. Switching views switches the filters and the list together.</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="impact">
+    <span class="pill">Impact</span>
+    <h2>The platform is live, and all three groups now get their work done in one place</h2>
+    <div class="stats">
+      <div><b>8</b><span>separate order systems brought into one platform</span></div>
+      <div><b>150<i>%</i></b><span>productivity gain after moving paper and Excel work online</span></div>
+      <div><b>5</b><span>service lines on one framework with a consistent experience</span></div>
+      <div><b>82<i>%</i></b><span>component reuse, with 40% less design-to-front-end alignment time</span></div>
+    </div>
+    <div class="cells">
+      <div class="cell"><div class="ch"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cil1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cil1)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-31 104 C-36 64,36 64,31 104 L34 140 C22 146,17 132,17 120 L-17 120 C-17 132,-22 146,-34 140 Z" fill="#3B2F2A"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#1F2A37"/><path d="M-13 152 L0 180 L13 152 Z" fill="#fff"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M-27 100 C-24 70,26 68,27 100 C14 86,-4 84,-27 100 Z" fill="#3B2F2A"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><small>Retailers</small></div>
+        <blockquote>Finding a report is much faster</blockquote><blockquote>Tracking everything on one platform is really convenient</blockquote>
+        <p>Every order is tracked in one place, and the data is right there in the dashboards.</p></div>
+      <div class="cell"><div class="ch"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cil2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cil2)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M-14 153 L0 184 L14 153 Z" fill="#0e7c66"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M-27 98 C-31 64,31 62,27 98 C22 82,-16 78,-27 98 Z" fill="#2B2F3A"/><circle cx="-10" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="10" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M-2.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><small>Platform team</small></div>
+        <div class="big">No more entering email results by hand</div>
+        <p>Review and corrective action happen on the platform. Clients find reports and dashboards themselves, so staff no longer look up reports or build them.</p></div>
+      <div class="cell"><div class="ch"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cil3"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cil3)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#5E7A70"/><path d="M-13 152 L0 172 L13 152 Z" fill="#EEF1F0"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M-30 92 C-30 58,30 58,30 92 Z" fill="#E9B44C"/><rect x="-37" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M0 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><small>Vendors &amp; factories</small></div>
+        <div class="big">They can log in themselves now</div>
+        <p>They read their own reports and corrective-action requests, and see how they compare with similar vendors.</p></div>
+    </div>
+  </section>
+
+  <section class="canvas">
+    <span class="pill">Design files</span>
+    <h2>Working files (selected)</h2>
+    <div class="cv-grid">
+      <figure><img src="assets/canvas/shot-testing.jpg" alt="Testing · Review & CAP Figma file thumbnail" loading="lazy"><figcaption>Testing · Review & CAP</figcaption></figure>
+      <figure><img src="assets/canvas/shot-audit.jpg" alt="Audit · CAP Figma file thumbnail" loading="lazy"><figcaption>Audit · CAP</figcaption></figure>
+      <figure><img src="assets/canvas/shot-saq.jpg" alt="Self-assessment · CAP Figma file thumbnail" loading="lazy"><figcaption>Self-assessment · CAP</figcaption></figure>
+      <figure><img src="assets/canvas/shot-training.jpg" alt="Training Figma file thumbnail" loading="lazy"><figcaption>Training</figcaption></figure>
+    </div>
+  </section>
+
+  
+  
+
+</main>
+
+<section class="contact" id="contact">
+  <h2>Interested in working together?</h2>
+  <p>Feel free to reach out about a project or a role.</p>
+  <a class="btn" href="mailto:Miawang1111@outlook.com">Miawang1111@outlook.com</a>
+</section>
+<footer>© 2026 Mia Wang</footer>
+
+<script>
+  // 目录高亮当前章节
+  const links=[...document.querySelectorAll('.toc a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)); } });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>s&&io.observe(s));
+
+  // What I Did / Filter: click an item to show its animation on the left
+  document.querySelectorAll('.did').forEach(sec=>{const f=sec.querySelector('.did-stage iframe');
+    sec.querySelectorAll('li button').forEach(b=>b.addEventListener('click',()=>{
+      sec.querySelectorAll('li').forEach(li=>{const bt=li.querySelector('button');if(!bt)return;const on=li.contains(b);li.classList.toggle('on',on);bt.setAttribute('aria-expanded',on);});
+      if(f.getAttribute('src')!==b.dataset.anim)f.setAttribute('src',b.dataset.anim);
+    }));});
+
+  // hero: the cover is the poster; play the showreel in place
+  (function(){const box=document.querySelector('.reel-box'),v=document.getElementById('reelV');if(!box)return;
+    const play=()=>{box.classList.add('playing');v.play();};
+    document.getElementById('reelB').addEventListener('click',play);
+    document.getElementById('reelCta').addEventListener('click',e=>{e.preventDefault();box.scrollIntoView({behavior:'smooth',block:'center'});play();});
+    v.addEventListener('ended',()=>{box.classList.remove('playing');v.currentTime=0;});})();
+
+  (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Review &amp; CAP · one report, three parties, two views</title>
+<!-- Interactive widget for the case study. Redrawn from the Testing review flow chart and the TPI designs; names are fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4;--blue:#2F7BEA;--amber:#D9962B;--green:#1E9E5A;--red:#E0484B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:830px;transform-origin:0 0}
+  .card{position:absolute;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05)}
+  /* ---------- swimlanes ---------- */
+  #lanes{left:0;top:0;width:1200px;height:318px}
+  .lane{position:absolute;left:0;width:1200px;height:90px}
+  .lane+.lane{border-top:1px dashed var(--line)}
+  .who{position:absolute;left:24px;top:22px;display:flex;align-items:center;gap:12px}
+  
+  .who b{display:block;font-size:15px;font-weight:600}
+  .who small{display:block;font-size:12px;color:var(--ink3);margin-top:1px}
+  #wires{position:absolute;left:0;top:0;width:1200px;height:318px;pointer-events:none}
+  .node{position:absolute;width:136px;height:44px;margin:-22px 0 0 -68px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s;white-space:nowrap}
+  .node em{font-style:normal;width:18px;height:18px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:10.5px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .node:hover{border-color:var(--ink3)}
+  .node.done{border-color:var(--teal);color:var(--ink)} .node.done em{background:var(--teal);color:#fff}
+  .node.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.06)} .node.on em{background:#5FE0DA;color:var(--ink)}
+  #admin{position:absolute;left:372px;top:141px;width:806px;height:36px;border-radius:18px;border:1.5px dashed #C5CCC9;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink2);background:rgba(246,248,247,.7)}
+  /* ---------- two role panels ---------- */
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  .who .av{width:44px;height:44px}
+  .panel{top:338px;width:590px;height:492px;padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px}
+  .ph b{display:block;font-size:17px;font-weight:600}
+  .ph small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+  .turn{margin-left:auto;height:28px;padding:0 12px;border-radius:14px;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .turn.me{background:var(--ink);color:#fff} .turn.wait{background:#EEF1F0;color:var(--ink3)}
+  .turn.me:before{content:"";width:7px;height:7px;border-radius:50%;background:#5FE0DA}
+  /* a whole page, drawn small */
+  .win{position:relative;height:400px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:58px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:34px;height:8px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 7px #575C72}
+  .nv u.lg{position:absolute;left:17px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:58px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)}
+  .usr .av{width:20px;height:20px}
+  .tt{position:absolute;left:76px;top:52px;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .tt span{font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;background:#E8F0FD;color:#3A6FD8}
+  .tabs{position:absolute;left:72px;top:74px;display:flex;gap:14px;font-size:9.5px;color:var(--ink3);white-space:nowrap}
+  .tabs .on{color:var(--ink);font-weight:500;box-shadow:0 8px 0 -6px var(--teal)}
+  .lf{position:absolute;left:76px;top:96px;width:252px;background:#fff;border-radius:10px;padding:6px 16px}
+  .ti{position:relative;padding:17px 0 16px 12px;border-bottom:1px solid #ECEEF2}
+  .ti:last-child{border:0}
+  .ti:before{content:"";position:absolute;left:0;top:17px;width:3px;height:16px;border-radius:2px;background:var(--teal)}
+  .ti b{display:block;font-size:12.5px;font-weight:500;padding-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ti small{display:block;font-size:8.5px;color:var(--ink3);margin-top:2px}
+  .tg{position:absolute;right:0;top:16px;font-size:10px;font-weight:500;padding:2px 6px;border-radius:3px}
+  .pass{background:#E9F7F1;color:#2B9C6B} .fail{background:#FDECEC;color:var(--red)} .oth{background:#F1F2F6;color:#6B7083}
+  .cm{position:absolute;left:72px;top:308px;width:262px;height:140px;background:#fff;border-radius:8px;padding:10px 12px}
+  .cm b{font-size:10.5px;font-weight:600}
+  .msg{display:flex;align-items:center;gap:7px;margin-top:9px}
+  .msg i{width:14px;height:14px;border-radius:50%;background:#DDE4F3}
+  .msg u{display:block;height:5px;border-radius:3px;background:#ECEEF2}
+  .rt{position:absolute;left:340px;top:52px;width:200px}
+  .rc{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  .rc h5{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+  .rc.act.hot{box-shadow:0 0 0 2px var(--teal),0 8px 20px rgba(17,163,154,.18)}
+  .sr{font-size:19px;font-weight:700;color:var(--red);margin-top:3px}
+  .lb{font-size:9px;font-weight:600;color:var(--ink);margin-top:8px}
+  .st{font-size:18px;font-weight:700;margin:3px 0 12px;white-space:nowrap}
+  .gl{font-size:9px;color:var(--ink3);margin-top:6px}
+  .f{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--tealDk);margin-top:8px;border-radius:3px;white-space:nowrap;overflow:hidden}
+  .f:before{content:"";width:11px;height:11px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237C8196' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M4 1.8h5.2L12.5 5v8.7a.6.6 0 01-.6.6H4a.6.6 0 01-.6-.6V2.4a.6.6 0 01.6-.6z'/%3E%3Cpath d='M9 1.8V5.2h3.4M5.6 8.2h4.8M5.6 10.6h3.2'/%3E%3C/svg%3E") center/11px no-repeat}
+  .f.new{animation:pop .9s ease}
+  @keyframes pop{0%{background-color:rgba(17,163,154,.25)}100%{background-color:transparent}}
+  .b{height:30px;border-radius:6px;border:1.2px solid #D3D9D6;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:500;color:var(--ink);margin-bottom:6px}
+  .b.p{background:var(--teal);border-color:var(--teal);color:#fff}
+  .b.r{border-color:#F2B8B9;color:var(--red)}
+  .b.g{border-color:var(--teal);color:var(--tealDk)}
+  .none{font-size:12px;color:var(--ink2);line-height:1.5}
+  .f em{font-style:normal;font-size:9.5px;color:var(--ink3);background:#F1F3F2;border-radius:3px;padding:1px 5px;flex:none}
+  .rmk{margin-top:8px;background:#FFF7E8;border:1px solid #F4D9A6;border-radius:6px;padding:8px 10px;font-size:10.5px;color:#7A5A1E;line-height:1.45}
+  .swap{animation:fade .35s ease}
+  @keyframes fade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="card" id="lanes">
+    <div class="lane" style="top:24px"><div class="who"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cl1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cl1)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-31 104 C-36 64,36 64,31 104 L34 140 C22 146,17 132,17 120 L-17 120 C-17 132,-22 146,-34 140 Z" fill="#3B2F2A"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#1F2A37"/><path d="M-13 152 L0 180 L13 152 Z" fill="#fff"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M-27 100 C-24 70,26 68,27 100 C14 86,-4 84,-27 100 Z" fill="#3B2F2A"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><div><b>零售商</b><small>审核人 Reviewer</small></div></div></div>
+    <div class="lane" style="top:114px"><div class="who"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cl2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cl2)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M-14 153 L0 184 L14 153 Z" fill="#0e7c66"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M-27 98 C-31 64,31 62,27 98 C22 82,-16 78,-27 98 Z" fill="#2B2F3A"/><circle cx="-10" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="10" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M-2.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><div><b>平台方</b><small>实验室 · 管理员</small></div></div></div>
+    <div class="lane" style="top:204px"><div class="who"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cl3"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cl3)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#5E7A70"/><path d="M-13 152 L0 172 L13 152 Z" fill="#EEF1F0"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M-30 92 C-30 58,30 58,30 92 Z" fill="#E9B44C"/><rect x="-37" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M0 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></i><div><b>供应商和工厂</b><small>整改接收人 CAP Recipient</small></div></div></div>
+    <svg id="wires" viewBox="0 0 1200 318"></svg>
+    <div id="admin">平台管理员可以代零售商操作、跟进进度</div>
+    <div id="nodes"></div>
+  </div>
+  <div class="card panel" id="pA" style="left:0"></div>
+  <div class="card panel" id="pB" style="left:610px"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+// step: [label, lane(0 retailer,1 platform,2 factory), x]
+const LY=[69,159,249];
+const STEPS=[['出报告',1,268],['要求整改',0,440],['提交整改计划',2,610],['退回修改',0,780],['重新提交',2,950],['通过',0,1112]];
+const STATUS=[['Review in Progress','var(--blue)'],['CAP Requested','var(--blue)'],['CAP Submitted','var(--blue)'],['CAP Needs Edit','var(--amber)'],['CAP Submitted','var(--blue)'],['CAP Approved','var(--green)']];
+const REMARK='Please add the completion date for item 3.';
+// who has to act at each step (after it happened): 0 reviewer, 2 factory, -1 nobody
+const TURN=[0,2,0,2,0,-1];
+const ACT_A=[[['Approve',''],['Reject','r'],['Request CAP','p'],['In Progress','']],null,[['Approve CAP','p'],['Reject CAP','r'],['Return for Edit','']],null,[['Approve CAP','p'],['Reject CAP','r'],['Return for Edit','']],[['Restart Review','g']]];
+const NOTE_A=['','Waiting for the factory.','','Waiting for the factory.','',''];
+const ACT_B=[null,[['Submit CAP','p']],null,[['Submit CAP','p']],null,null];
+const NOTE_B=['Nothing to do yet.','','Waiting for the reviewer.','','Waiting for the reviewer.','CAP approved.'];
+// nodes + wires
+$('#nodes').innerHTML=STEPS.map(([n,l,x],i)=>`<div class="node" data-i="${i}" style="left:${x}px;top:${LY[l]}px"><em>${i+1}</em>${n}</div>`).join('');
+const MAIL=(x,y)=>`<g transform="translate(${x-11} ${y-8})"><rect width="22" height="16" rx="4" fill="#fff" stroke="#C5CCC9" stroke-width="1.3"/><path d="M3 4l8 5.5L19 4" fill="none" stroke="#C5CCC9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+let w='';for(let i=0;i<STEPS.length-1;i++){const [,l1,x1]=STEPS[i],[,l2,x2]=STEPS[i+1];const y1=LY[l1],y2=LY[l2],mx=(x1+x2)/2;
+  w+=`<path id="w${i}" d="M${x1+68} ${y1} H${mx-10} Q${mx} ${y1} ${mx} ${y1+(y2>y1?10:-10)} V${y2+(y2>y1?-10:10)} Q${mx} ${y2} ${mx+10} ${y2} H${x2-70}" fill="none" stroke="#D3D9D6" stroke-width="1.6"/><path id="a${i}" d="M${x2-76} ${y2-4.5} L${x2-69} ${y2} L${x2-76} ${y2+4.5}" fill="none" stroke="#D3D9D6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`+MAIL(mx,(y1+y2)/2);}
+$('#wires').innerHTML=w;
+const AVA=`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cpa"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cpa)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-31 104 C-36 64,36 64,31 104 L34 140 C22 146,17 132,17 120 L-17 120 C-17 132,-22 146,-34 140 Z" fill="#3B2F2A"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#1F2A37"/><path d="M-13 152 L0 180 L13 152 Z" fill="#fff"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M-27 100 C-24 70,26 68,27 100 C14 86,-4 84,-27 100 Z" fill="#3B2F2A"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg>`, AVB=`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cpb"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cpb)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><path d="M-62 222 C-62 172,-32 152,0 152 C32 152,62 172,62 222 Z" fill="#5E7A70"/><path d="M-13 152 L0 172 L13 152 Z" fill="#EEF1F0"/><rect x="-10" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="0" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M-30 92 C-30 58,30 58,30 92 Z" fill="#E9B44C"/><rect x="-37" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M0 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="-10" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="10" cy="106" r="2.2" fill="#2B2F3A"/><path d="M-7 118 Q0 124 7 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg>`;
+const AVA2=AVA.replace(/cpa/g,'cta'), AVB2=AVB.replace(/cpb/g,'ctb');
+const ITEMS=[['Safety Agency Labeling','pass','✓ Pass'],['EPS Efficiency - Labeling','pass','✓ Pass'],['Fabric Count Of Woven Fabric','fail','Fail']];
+function files(k,fresh){let h='';
+  if(k>=1)h+=`<div class="f${fresh&&k===1?' new':''}">CAP_Template.pdf</div>`;
+  if(k>=2)h+=`<div class="f${fresh&&(k===2||k===4)?' new':''}">${k>=4?'CAP_Completed_Updated.pdf':'CAP_Completed.pdf'}</div>`;
+  return h;}
+function panel(el,role,k,fresh){
+  const A=role==='A', me=TURN[k]===(A?0:2), [st,col]=STATUS[k];
+  const list=A?ACT_A[k]:ACT_B[k], note=A?NOTE_A[k]:NOTE_B[k];
+  const rm=k===3?`<div class="rmk"><b>${A?'Your remark':'Reviewer’s remark'}:</b> ${REMARK}</div>`:'';
+  const fl=files(k,fresh);
+  el.innerHTML=`<div class="ph"><i class="av">${A?AVA:AVB}</i>
+      <div><b>${A?'审核人看到的页面':'工厂看到的页面'}</b><small>${A?'否定性的决定只有审核人能做；平台管理员可以代为操作':'工厂一方只有“提交”，没有通过、驳回、退回'}</small></div>
+      <span class="turn ${me?'me':'wait'}">${me?'当前操作方':(k===5?'流程结束':'等待对方')}</span></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u>${[0,1,2,3,4,5].map(i=>`<u class="${i===2?'on':''}"></u>`).join('')}</div>
+      <div class="tp">Track Service / <b>Testing</b><span class="usr"><i class="av">${A?AVA2:AVB2}</i>${A?'Client A · Alex Morgan':'Factory B · Sam Lee'}</span></div>
+      <div class="tt">Testing TPI0551461<span>3rd Parties</span></div>
+      <div class="lf">${ITEMS.map(([n,c,t])=>`<div class="ti"><span class="tg ${c}">${t}</span><b>${n}</b></div>`).join('')}</div>
+      <div class="rt${fresh?' swap':''}">
+        <div class="rc"><h5>Service Result</h5><div class="sr">Fail</div></div>
+        ${fl?`<div class="rc"><h5>CAP Attachment</h5>${fl}</div>`:''}
+        <div class="rc act${me?' hot':''}"><h5>Review Status</h5><div class="st" style="color:${col}">${st}</div>
+          ${list?list.map(([t,c])=>`<div class="b ${c}">${t}</div>`).join(''):`<div class="none">${note}</div>`}${rm}</div>
+      </div>
+    </div>`;
+}
+let cur=-1, auto=true, timer=null;
+function go(k,fresh=true){cur=k;
+  document.querySelectorAll('.node').forEach((n,i)=>n.className='node'+(i===k?' on':(i<k?' done':'')));
+  for(let i=0;i<STEPS.length-1;i++){const c=i<k?'#11A39A':'#D3D9D6';$('#w'+i).setAttribute('stroke',c);$('#a'+i).setAttribute('stroke',c);}
+  panel($('#pA'),'A',k,fresh);panel($('#pB'),'B',k,fresh);}
+function tick(){if(auto)go((cur+1)%STEPS.length);}
+document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{go(+n.dataset.i);auto=false;clearTimeout(timer);timer=setTimeout(()=>auto=true,9000);}));
+go(0,false);setInterval(tick,2800);
+window.goStep=k=>{auto=false;go(k,false);};
+</script>
+</body>
+</html>
