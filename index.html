@@ -140,13 +140,13 @@
   .tag span:last-child { opacity: .5; }
 
   /* ── about page ── */
-  .about .face { padding: 2.4em 1.7em 1.6em; }
+  .about .face { padding: 2.4em 1.7em 1.6em; justify-content: flex-start; }
   .about h2 { margin: 0 0 1.2em; font-size: 2.15em; letter-spacing: -.03em; }
-  .about dl { margin: 0; font-size: 1.1em; line-height: 1.4; }
-  .about dt { font-weight: 600; padding-top: .9em; border-top: 1px solid rgba(0,0,0,.12); }
-  .about dd { margin: .15em 0 .9em; opacity: .68; }
-  .about .links { margin-top: auto; display: grid; gap: .5em; font-size: 1.2em; font-weight: 600; }
-  .about .links a::after { content: " ↗"; color: var(--accent); }
+  .about .links { display: grid; font-size: 1.2em; font-weight: 600; }
+  .about .links a { display: flex; justify-content: space-between; padding: 1em 0; border-top: 1px solid rgba(0,0,0,.12); }
+  .about .links a:last-child { border-bottom: 1px solid rgba(0,0,0,.12); }
+  .about .links a::after { content: "↗"; color: var(--accent); }
+  .about .links a:hover { color: var(--accent); }
 
   /* no-JS and small screens: a plain horizontal strip */
   .book.flat { position: static; width: auto; height: auto; margin: 96px 24px; display: flex; gap: 16px; overflow-x: auto; --h: 520px; font-size: 13px; }
@@ -259,16 +259,11 @@
     <article class="leaf about" id="about">
       <div class="face">
         <h2>About</h2>
-        <dl>
-          <dt>AlphaESS</dt><dd>AI product designer</dd>
-          <dt>Bureau Veritas</dt><dd>UX &amp; UI designer</dd>
-          <dt>QingCloud</dt><dd>UX &amp; UI designer</dd>
-        </dl>
-        <div class="links" id="contact">
+        <nav class="links" id="contact" aria-label="About links">
           <a href="#">Resume</a>
           <a href="#">LinkedIn</a>
-          <a href="#">Email</a>
-        </div>
+          <a href="#">Contact me</a>
+        </nav>
       </div>
       <div class="back"></div>
     </article>
