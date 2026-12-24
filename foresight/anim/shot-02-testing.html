@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight · Shot 02 · Testing dashboard</title>
+<link rel="stylesheet" href="stage.css">
+<style>
+  .page{width:1324px}
+  #hdr{left:0;top:0;width:1324px;height:88px}
+  #hdr .h{position:absolute;left:24px;top:28px;font-size:24px}
+  #tabs{position:absolute;right:28px;top:34px;display:flex;gap:30px;font-size:15px;color:var(--ink2)}
+  #tabs .on{color:var(--teal);font-weight:600;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--teal)}
+
+  .kpi{top:116px;width:306px;height:203px;overflow:hidden}
+  .kpi .t{position:absolute;left:33px;top:50px;font-size:15px;font-weight:600;color:var(--ink)}
+  .kpi .v{position:absolute;left:33px;top:76px;font-size:30px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .kpi .l{position:absolute;left:35px;top:122px;font-size:11px;color:var(--ink2)}
+  .kpi .d{position:absolute;left:35px;top:144px;font-size:15px;font-weight:600}
+  .kpi svg.ic{position:absolute;right:-6px;top:30px}
+
+  #chart{left:0;top:339px;width:1324px;height:617px}
+  #chart .h{position:absolute;left:20px;top:24px;font-size:20px}
+  .mw{position:absolute;right:24px;top:26px;font-size:14px;color:var(--teal)}
+  #ctabs{position:absolute;left:20px;top:80px;display:flex;gap:24px;font-size:15px;color:var(--ink2)}
+  #ctabs .on{color:var(--teal);font-weight:600;border-bottom:2px solid var(--teal);padding-bottom:6px}
+  .sub{position:absolute;font-size:14px;font-weight:600;color:var(--ink)}
+  #tm{position:absolute;left:20px;top:188px;width:608px;height:405px}
+  .blk{position:absolute;border-radius:2px;color:#fff;padding:14px 16px;transform-origin:0 0;overflow:hidden}
+  .blk .n{font-size:11px;font-weight:600;opacity:.95;text-transform:none}
+  .blk .c{font-size:15px;font-weight:600;margin-top:6px}
+  #area{position:absolute;left:662px;top:148px;width:642px;height:449px}
+  #ctabs span{position:relative}
+  #ctabs .on{border-bottom:0!important}
+  #uline{position:absolute;top:110px;height:2px;background:var(--teal)}
+  #tip{position:absolute;background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgba(20,30,60,.2);font-size:13px;color:var(--ink2);opacity:0;white-space:nowrap;z-index:4}
+  #tip b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="stageWrap"><div id="stage">
+  <div class="page" id="page">
+    <div class="card" id="hdr">
+      <div class="h">Testing Performance</div>
+      <div id="tabs"><span>Summary</span><span>Commercial Acceptance</span><span>Speed</span><span>Failure &amp; Result</span><span class="on">Divisional Performance</span><span>Lab Performance</span></div>
+    </div>
+    <div id="kpis"></div>
+    <div class="card" id="chart">
+      <div class="h">How Is The Testing Performance?</div>
+      <div class="mw">+ Manage Widget</div>
+      <div id="ctabs"><span id="tDiv">By Division</span><span>By Product Line</span><span>By Program</span><span id="tSTR">By Sample Test Result</span></div><div id="uline"></div><div id="tip"></div>
+      <div class="sub" id="tmTitle" style="left:20px;top:148px">Testing Performance By Sample Test Result</div>
+      <div id="tm"></div>
+      <div class="sub" id="arTitle" style="left:662px;top:148px">Monthly Sample Test Result Ranked By Total Count</div>
+      <svg id="area" viewBox="0 0 642 449"></svg>
+    </div>
+  </div>
+  <div class="caption" id="cap">One dashboard for <em>supply-chain quality</em></div>
+  <div class="caption" id="cap2">Switch the lens, <em>keep the context</em></div>
+  <svg class="cursor" id="cur" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+<script src="stage.js"></script>
+<script>
+const kpiData=[
+  {t:'Testing Report',v:41090,f:n=>fmt(n),l:'vs. Last period: 49,588',d:'↘ 8,498  Decrease',c:'var(--teal)'},
+  {t:'Fail %',v:14.2,f:n=>n.toFixed(1)+'%',l:'vs. Last period: 15.7%',d:'↘ 1.5% Decrease',c:'var(--teal)'},
+  {t:'Express Service %',v:27.0,f:n=>n.toFixed(1)+'%',l:'vs. Last period: 20.2%',d:'↗ 6.8% Increase',c:'var(--pink)'},
+  {t:'Hold %',v:31.1,f:n=>n.toFixed(1)+'%',l:'vs. Last period: 29.5%',d:'↗ 1.6% Increase',c:'var(--pink)'}];
+const icon=`<svg class="ic" width="120" height="150" viewBox="0 0 120 150"><rect x="6" y="6" width="108" height="138" rx="14" fill="none" stroke="#EEF1F8" stroke-width="10"/><path d="M28 40l10 10 18-18M28 78l10 10 18-18" stroke="#EEF1F8" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M70 45h34M70 83h34M70 120h34M30 112l16 16M46 112l-16 16" stroke="#EEF1F8" stroke-width="10" stroke-linecap="round"/></svg>`;
+const kpiEls=kpiData.map((k,i)=>{const d=document.createElement('div');d.className='card kpi';d.style.left=(i*339)+'px';
+  d.innerHTML=`${icon}<div class="t">${k.t}</div><div class="v">${k.f(0)}</div><div class="l">${k.l}</div><div class="d" style="color:${k.c}">${k.d}</div>`;
+  $('#kpis').appendChild(d);return d;});
+
+const blocks=[ // x,y,w,h,color,label,count
+  [0,0,252,405,'#3F7FD6','NOT APPLICABLE','149,669'],[259,0,185,183,'#5A93DD','Pass','194,074'],
+  [259,189,185,116,'#5A93DD','Data','13,047'],[259,311,185,94,'#84AEE6','Fail','10,982'],
+  [450,0,158,104,'#9BBEEC','Inconsistent','9,018'],[450,110,158,80,'#B0CFF2','NOT TESTED','7,102'],
+  [450,196,79,145,'#BDD2F0'],[536,196,72,98,'#BDD2F0'],[536,300,72,53,'#BDD2F0'],[536,359,72,22,'#BDD2F0'],[536,387,72,18,'#BDD2F0'],[450,347,79,58,'#BDD2F0']];
+const blocksB=[
+  [0,0,300,240,'#3F7FD6','Hardlines','168,402'],[306,0,302,240,'#5A93DD','Softlines','121,880'],
+  [0,246,200,159,'#5A93DD','Toys','64,210'],[206,246,150,159,'#84AEE6','Electrical','38,950'],
+  [362,246,130,100,'#9BBEEC','Health &amp; Beauty','22,431'],[362,352,130,53,'#B0CFF2','Food Contact','9,870'],
+  [498,246,110,60,'#BDD2F0'],[498,312,52,46,'#BDD2F0'],[556,312,52,46,'#BDD2F0'],[498,364,34,41,'#BDD2F0'],[538,364,34,41,'#BDD2F0'],[578,364,30,41,'#BDD2F0']];
+const blkEls=blocks.map(([x,y,w,h,c,n,v])=>{const d=document.createElement('div');d.className='blk';
+  Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:c});
+  if(n)d.innerHTML=`<div class="n">${n}</div><div class="c">${v}</div>`;$('#tm').appendChild(d);return d;});
+
+// stacked area chart
+const L=[[15,16,16,14,9,11,9,3,7,4,11,9],[24,26,19,23,18,24,26,24,29,31,31,30],[35,34,36,34,36,37,36,35,37,47,56,56],
+  [48,40,47,41,44,51,65,54,55,60,65,62],[51,46,54,48,50,57,72,61,68,72,78,75],[60,59,66,69,69,76,81,85,96,94,97,97]];
+const cols=['#DCEBFA','#C5E0F5','#ADD6EC','#8DCBE0','#45B8BE','#00A6A6'];
+const X=i=>106+i*46, Y=v=>382-v*3.2;
+let svg='';
+[0,20,40,60,80,100].forEach(v=>{svg+=`<line x1="96" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF1F5"/><text x="84" y="${Y(v)+4}" font-size="11" fill="#7C8196" text-anchor="end">${v?v+',000':'0'}</text>`});
+for(let i=0;i<12;i++)svg+=`<text x="${X(i)}" y="420" font-size="11" fill="#7C8196" text-anchor="middle">${i+1}</text>`;
+const LB=[[22,20,24,21,25,27,24,26,28,30,29,31],[34,33,37,35,40,41,39,42,44,47,46,49],[45,44,48,47,52,54,52,57,58,61,62,64],
+  [53,55,57,58,61,66,63,69,70,73,75,77],[58,61,62,65,67,72,71,76,78,80,83,85],[62,66,68,71,73,78,79,83,86,88,92,94]];
+const colsB=['#DDE7FB','#C3D5F6','#A4C0F0','#83A8E8','#5F8EDF','#3F7FD6'];
+svg+=`<text x="${X(5.5)}" y="442" font-size="11" fill="#7C8196" text-anchor="middle">Month</text><clipPath id="rv"><rect id="rvr" x="96" y="40" width="0" height="360"/></clipPath><clipPath id="rv2"><rect id="rvr2" x="96" y="40" width="0" height="360"/></clipPath>`;
+const layers=(D,cs)=>{let g='';for(let k=D.length-1;k>=0;k--){const top=D[k].map((v,i)=>`${X(i)},${Y(v)}`).join(' ');g+=`<polygon points="${X(0)},${Y(0)} ${top} ${X(11)},${Y(0)}" fill="${cs[k]}"/>`;}return g;};
+svg+=`<g id="gA" clip-path="url(#rv)">${layers(L,cols)}</g><g id="gB" clip-path="url(#rv2)">${layers(LB,colsB)}</g>`;
+$('#area').innerHTML=svg;
+const chrome=buildChrome($('#page'),{top:-121,active:'Testing Analytics',crumb:'Testing Analytics'});
+const tabX=el=>[el.offsetLeft,el.offsetWidth];
+
+const page=$('#page'), cur=$('#cur');
+function setBlocks(p,swap){blkEls.forEach((el,i)=>{const A=blocks[i],B=blocksB[i];
+  ['left','top','width','height'].forEach((k,j)=>el.style[k]=lerp(A[j],B[j],p)+'px');
+  el.style.background=p<0.5?A[4]:B[4];
+  const want=swap?B:A;const html=want[5]?`<div class="n">${want[5]}</div><div class="c">${want[6]}</div>`:'';
+  if(el._h!==html){el.innerHTML=html;el._h=html;}});}
+initShot(5.7,t=>{
+  // camera: full app (nav + top bar) → push into the charts
+  const cp=ease(seg(t,0.9,2.3));
+  const sA=1920/1640, s=lerp(sA,1.3,cp);
+  const x=Math.max(lerp(300*sA,960-662*1.3,cp),1920-1340*s), y=lerp(121*sA,540-700*1.3,cp);  // never show past the page's right edge
+  page.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  chrome.pin(y,s);
+  const toScreen=(px,py)=>[x+px*s,y+py*s];
+
+  kpiEls.forEach((el,i)=>{const p=out(seg(t,0.15+i*0.08,1.45+i*0.08));
+    el.querySelector('.v').textContent=kpiData[i].f(kpiData[i].v*p);
+    const a=out(seg(t,0.05+i*0.06,0.55+i*0.06));el.style.opacity=a;el.style.transform=`translateY(${(1-a)*16}px)`;});
+  // treemap pops in, then re-lays out when "By Division" is clicked
+  const sw=ease(seg(t,3.85,4.6));
+  setBlocks(sw,sw>=0.5);
+  blkEls.forEach((el,i)=>{const p=back(seg(t,0.55+i*0.05,1.15+i*0.05));el.style.transform=`scale(${p})`;el.style.opacity=clamp(p*1.5);});
+  $('#rvr').setAttribute('width',ease(seg(t,0.7,2.0))*530);
+  $('#gA').style.opacity=1-seg(t,3.85,4.15);
+  $('#rvr2').setAttribute('width',ease(seg(t,3.95,4.9))*530);
+  const div=sw>=0.5;
+  $('#tmTitle').textContent=div?'Testing Performance By Division':'Testing Performance By Sample Test Result';
+  $('#arTitle').textContent=div?'Monthly Division Result Ranked By Total Count':'Monthly Sample Test Result Ranked By Total Count';
+  // tab underline slides from "By Sample Test Result" to "By Division"
+  const [ax,aw]=tabX($('#tSTR')),[bx,bw]=tabX($('#tDiv'));const up=ease(seg(t,3.85,4.25));
+  $('#uline').style.left=(20+lerp(ax,bx,up))+'px';$('#uline').style.width=lerp(aw,bw,up)+'px';
+  $('#tSTR').style.color=up<0.5?'var(--teal)':'';$('#tSTR').style.fontWeight=up<0.5?600:400;
+  $('#tDiv').style.color=up>=0.5?'var(--teal)':'';$('#tDiv').style.fontWeight=up>=0.5?600:400;
+
+  // cursor: hover "Pass" (tooltip) → click "By Division"
+  const pass=[20+259+120,188+80], tab=[20+bx+bw/2,92];
+  const k1=ease(seg(t,2.2,2.9)), k2=ease(seg(t,3.25,3.8));
+  let cx=lerp(lerp(1500,pass[0],1),tab[0],k2), cy=lerp(pass[1],tab[1],k2);
+  if(t<2.9){cx=lerp(900,pass[0],k1);cy=lerp(760,pass[1],k1);}
+  const [scx,scy]=toScreen(cx,cy+339);
+  const press=t>3.82&&t<3.95?0.82:1;
+  cur.style.transform=`translate(${scx-5}px,${scy-3}px) scale(${press})`;
+  cur.style.opacity=Math.min(seg(t,2.1,2.35),1-seg(t,5.0,5.4));
+  const tp=out(seg(t,2.9,3.15))*(1-seg(t,3.25,3.4));
+  const tip=$('#tip');tip.innerHTML='<b>Pass</b>194,074 reports &nbsp;·&nbsp; 41.2% of total';
+  tip.style.left=(pass[0]+18)+'px';tip.style.top=(pass[1]-12)+'px';tip.style.opacity=tp;
+  tip.style.transform=`translateY(${(1-tp)*6}px)`;
+  // the hovered block lifts a little
+  blkEls[1].style.boxShadow=tp>0.05?`0 0 0 3px rgba(255,255,255,.9),0 8px 20px rgba(30,60,120,${.3*tp})`:'';
+  blkEls[1].style.zIndex=tp>0.05?3:1;
+
+  const c=out(seg(t,0.45,0.9))*(1-seg(t,3.5,3.8));$('#cap').style.opacity=c;$('#cap').style.transform=`translateX(-50%) translateY(${(1-c)*14}px)`;
+  const c2=out(seg(t,4.0,4.4));$('#cap2').style.opacity=c2;$('#cap2').style.transform=`translateX(-50%) translateY(${(1-c2)*14}px)`;
+});
+</script>
+</body>
+</html>

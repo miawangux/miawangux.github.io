@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight · Shot 03 · Map linkage</title>
+<link rel="stylesheet" href="stage.css">
+<style>
+  :root{
+    --bg:#EEF1F5; --card:#fff; --ink:#4A4F63; --ink2:#7C8196; --line:#E7EAF0;
+    --teal:#0BB5B0; --yellow:#FFC600; --orange:#F5AA63; --red:#EE8B88;
+    --blue:#7FA5E5; --blueSel:#3D6FDF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0d1117;height:100%}
+  body{display:flex;align-items:center;justify-content:center;font-family:"Noto Sans","Helvetica Neue",-apple-system,Arial,sans-serif;color:var(--ink)}
+  #stageWrap{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);transform-origin:center center;flex:none}
+  .page{position:absolute;left:0;top:0;width:1324px;transform-origin:0 0}
+  .card{position:absolute;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 24px rgba(20,30,60,.05)}
+  .h{font-size:18px;font-weight:600;color:var(--ink)}
+  .sub{font-size:13px;color:var(--ink2)}
+
+  /* header */
+  #hdr{left:0;top:-112px;width:1324px;height:88px}
+  #hdr .h{position:absolute;left:24px;top:28px;font-size:24px}
+  #tabs{position:absolute;right:28px;top:34px;display:flex;gap:36px;font-size:15px;color:var(--ink2)}
+  #tabs .on{color:var(--teal);font-weight:600;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--teal)}
+
+  /* map card */
+  #mapCard{left:0;top:0;width:988px;height:488px}
+  #mapCard .h{position:absolute;left:20px;top:26px}
+  #chipWrap{position:absolute;right:20px;top:20px;height:34px}
+  .chip{position:absolute;right:0;top:0;white-space:nowrap;height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:17px;font-size:13px}
+  #chipAll{color:var(--ink2);border:1px solid var(--line)}
+  #chipCn{background:#E3F6F5;color:#078F8B;font-weight:600;border:1px solid #B5E7E5}
+  #map{position:absolute;left:20px;top:76px;width:948px;height:392px;overflow:hidden;border-radius:6px;background:#DDE5EE}
+  #map img{position:absolute;display:block}
+  #baseMap{left:-190px;top:0;width:1282px;height:446px}
+  #countries{left:5px;top:3px;width:943px;height:336px}
+    #selShape{position:absolute;left:5px;top:3px;width:303px;height:229px;background:var(--blueSel);
+    -webkit-mask:url(../assets/map/usa.png) center/100% 100% no-repeat;mask:url(../assets/map/usa.png) center/100% 100% no-repeat;opacity:0}
+  .mk{position:absolute;width:12px;height:10px}
+  .tools{position:absolute;right:12px;top:10px;display:flex;flex-direction:column;gap:22px}
+  .tools div{width:36px;height:36px;background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;color:#888;font-size:18px}
+  .legend{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:4px;padding:10px 14px;display:flex;gap:28px;font-size:11px;color:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .legend span{display:flex;align-items:center;gap:8px}
+  #tip{position:absolute;left:330px;top:128px;width:210px;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,30,60,.18);opacity:0;font-size:12px;color:var(--ink2)}
+  #tip b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+  #tip .row{display:flex;justify-content:space-between;margin-top:3px}
+  #tip .up{color:#E0605C;font-weight:600}
+  #ripple{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--blueSel);opacity:0;transform:translate(-50%,-50%)}
+
+  /* country panel */
+  #ctyCard{left:1008px;top:0;width:316px;height:488px}
+  #ctyCard .h{position:absolute;left:24px;top:26px}
+  #ctyList{position:absolute;left:20px;top:76px;width:276px}
+  .cty{position:relative;height:52px;padding:2px 0 0 0}
+  .cty .nm{font-size:13px;font-weight:600;color:var(--ink);height:18px}
+  .cty .bar{display:flex;height:12px;gap:2px;margin-top:4px}
+  .cty .bar i{display:block;height:100%}
+  .cty .sel{position:absolute;left:-10px;right:-10px;top:-6px;bottom:2px;border-radius:8px;background:#E3F6F5;border:1px solid #B5E7E5;opacity:0;z-index:-1}
+  .legend2{position:absolute;left:24px;bottom:22px;display:flex;gap:22px;font-size:11px;color:var(--ink2)}
+  .legend2 span{display:flex;align-items:center;gap:7px}
+  .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  /* distribution */
+  #distCard{left:0;top:516px;width:1324px;height:469px}
+  #distCard .h{position:absolute;left:20px;top:30px}
+  .colh{position:absolute;font-size:14px;font-weight:600;color:var(--ink)}
+  .drow{position:absolute;left:20px;width:836px;height:20px}
+  .drow .lb{position:absolute;right:586px;top:0;font-size:14px;color:var(--ink);white-space:nowrap}
+  .drow .bar{position:absolute;left:290px;top:2px;width:546px;height:16px;display:flex}
+  .drow .bar i{display:block;height:100%}
+  .axis{position:absolute;left:310px;top:381px;width:546px;font-size:10px;color:#AAB0BD}
+  .axis span{position:absolute;transform:translateX(-50%)}
+  #donut{position:absolute;left:940px;top:120px;width:236px;height:236px}
+  #donutTxt{position:absolute;left:940px;top:120px;width:236px;height:236px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #donutTxt .big{font-size:30px;font-weight:600;color:var(--ink)}
+  #donutTxt .s1{font-size:12px;color:var(--ink2);margin-top:6px}
+  #donutTxt .s2{font-size:10px;color:#9AA0AE;margin-top:4px}
+
+  /* table */
+  #tblCard{left:0;top:1013px;width:1324px;height:500px}
+  .ttabs{position:absolute;left:20px;top:40px;display:flex;gap:40px;font-size:16px;color:var(--ink2)}
+  .ttabs .on{color:var(--teal);font-weight:600;border-bottom:2px solid var(--teal);padding-bottom:4px}
+  .search{position:absolute;left:823px;top:32px;width:350px;height:44px;border-radius:8px;background:#F4F6F8;font-size:14px;color:#A3A8B5;display:flex;align-items:center;padding-left:48px}
+  .dl{position:absolute;right:32px;top:46px;font-size:14px;color:var(--teal)}
+  .thead,.trow{position:absolute;left:20px;width:1272px;height:50px;display:grid;grid-template-columns:225px 262px 247px 270px 268px;align-items:center;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .thead{top:92px;font-size:13px;color:#A3A8B5;letter-spacing:.02em}
+  .trow > div:first-child, .thead > div:first-child{padding-left:20px;border-right:1px solid var(--line);height:100%;display:flex;align-items:center;gap:10px}
+  .trow > div:not(:first-child), .thead > div:not(:first-child){padding-left:20px}
+  .cb{width:14px;height:14px;border:1.5px solid #B9BECB;border-radius:3px;display:inline-block}
+  .hash{color:#B9BECB}
+
+  /* overlay */
+  #cursor{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;opacity:0;z-index:20}
+  #caption{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:rgba(23,30,44,.92);color:#fff;font-size:30px;font-weight:600;letter-spacing:.01em;padding:18px 34px;border-radius:40px;opacity:0;z-index:21;white-space:nowrap}
+  #caption em{font-style:normal;color:#5FE0DA}
+
+  #ui{position:fixed;left:16px;bottom:14px;display:flex;gap:10px;align-items:center;font:12px -apple-system,sans-serif;color:#9aa3b2;z-index:99}
+  #ui button{background:#222a36;color:#dfe6ee;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+  #ui input{width:280px}
+  body.rec #ui{display:none}
+</style>
+</head>
+<body>
+<div id="stageWrap"><div id="stage">
+  <div class="page" id="page">
+    <div class="card" id="hdr">
+      <div class="h">Audit Analytics</div>
+      <div id="tabs"><span>Overview</span><span>Clause Analysis &amp; CAPA</span><span class="on">Factory Country</span></div>
+    </div>
+
+    <div class="card" id="mapCard">
+      <div class="h">What Is The Change In Audit Reports Per Region?</div>
+      <div id="chipWrap">
+        <div class="chip" id="chipAll">Country / Region: All ▾</div>
+        <div class="chip" id="chipCn">Country / Region: United States&nbsp;&nbsp;✕</div>
+      </div>
+      <div id="map">
+        <img id="baseMap" src="../assets/map/base-map.png" alt="">
+        <img id="countries" src="../assets/map/countries.png" alt="">
+        <div id="selShape"></div>
+        <div id="markers"></div>
+        <div id="ripple"></div>
+        <div class="tools"><div>⤢</div><div style="margin-top:0">+</div></div>
+        <div class="legend">
+          <span><svg width="12" height="10"><polygon points="6,0 12,10 0,10" fill="#EE8B88"/></svg>Increased</span>
+          <span><svg width="12" height="10"><polygon points="0,0 12,0 6,10" fill="#0BB5B0"/></svg>Decreased</span>
+        </div>
+      </div>
+      <div id="tip">
+        <b>United States</b>
+        <div class="row"><span>Audit reports</span><span style="color:#4A4F63;font-weight:600">2,186</span></div>
+        <div class="row"><span>vs. last period</span><span style="color:#0A9E97;font-weight:600">▼ 5.2%</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="ctyCard">
+      <div class="h">Audit Performance By Country</div>
+      <div id="ctyList"></div>
+      <div class="legend2">
+        <span><i class="sw" style="background:var(--teal)"></i>Green</span>
+        <span><i class="sw" style="background:var(--yellow)"></i>Yellow</span>
+        <span><i class="sw" style="background:var(--orange)"></i>Orange</span>
+        <span><i class="sw" style="background:var(--red)"></i>Red</span>
+      </div>
+    </div>
+
+    <div class="card" id="distCard">
+      <div class="h">Report Result Distribution By Service Type</div>
+      <div class="colh" style="left:186px;top:82px">Service Type</div>
+      <div class="colh" style="left:311px;top:82px">Audit Result</div>
+      <div class="colh" style="left:918px;top:82px">Overall Audit Result Distribution</div>
+      <div id="dRows"></div>
+      <div class="axis"><span style="left:0">0</span><span style="left:20%">20%</span><span style="left:40%">40%</span><span style="left:60%">60%</span><span style="left:80%">80%</span><span style="left:100%">100%</span></div>
+      <svg id="donut" viewBox="0 0 236 236"></svg>
+      <div id="donutTxt"><div class="big" id="dPct">68.0%</div><div class="s1">Green %</div><div class="s2">vs. Last period: 43.0%</div></div>
+      <div class="legend2" style="left:533px;bottom:30px">
+        <span><i class="sw" style="background:var(--teal)"></i>Green</span>
+        <span><i class="sw" style="background:var(--yellow)"></i>Yellow</span>
+        <span><i class="sw" style="background:var(--orange)"></i>Orange</span>
+        <span><i class="sw" style="background:var(--red)"></i>Red</span>
+      </div>
+    </div>
+
+    <div class="card" id="tblCard">
+      <div class="ttabs"><span class="on">Vendor Performance</span><span>Factory Performance</span></div>
+      <div class="search">Search for company</div>
+      <div class="dl">⤓ Download</div>
+      <div class="thead"><div><i class="cb"></i><span class="hash">#</span>COMPANY NAME</div><div>NO. OF NC CLAUSE</div><div>NO. OF HIGH RISK CLAUSE</div><div>NO. OF MEDIUM RISK CLAUSE</div><div>NO. OF CRITICAL RISK CLAUSE</div></div>
+      <div id="tRows"></div>
+    </div>
+  </div>
+
+  <svg id="cursor" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div id="caption">Click a country, <em>everything follows</em></div>
+</div></div>
+
+
+<script src="stage.js"></script>
+<script>
+const C=['var(--teal)','var(--yellow)','var(--orange)','var(--red)'];
+
+/* ---------- data (demo data from the design file; client names removed) ---------- */
+const countries=[
+  ['Vietnam',[185,30,30,30]],['Indonesia',[137,45,45,48]],['India',[33,45,45,148]],
+  ['United States',[122,68,48,37]],['Thailand',[62,145,32,32]],['Italy',[33,50,141,48]],['China',[155,40,40,40]]];
+const dist=[
+  ['Annual Social Audit',[34,7,42,17],[61,18,15,6]],
+  ['Social Follow-Up Audit',[20,43,32.5,4.5],[44,31,19,6]],
+  ['ICS Initial Audit',[33,11,34,22],[55,22,16,7]],
+  ['ICS Re-Audit',[23,37,12,28],[47,27,16,10]],
+  ['BSCI Full Audit',[40,34,21.5,4.5],[66,19,11,4]],
+  ['BSCI Short Re-Audit',[67.6,13.2,14.5,4.7],[78,11,8,3]]];
+const donutA={cur:[68,12,12,8],last:[43,25,22,10]}, donutB={cur:[61.5,18,13,7.5],last:[43,25,22,10]};
+const tA=[['Ace Vendor Solutions',173,28,36,20],['Bravo Supply Co.',62,20,29,20],['Clever Source Inc.',57,19,29,34],['Delta Vendor Group',49,17,24,12],['Fusion Vendor Partners',47,15,26,12],['Innovate Supply Co.',45,12,17,17]];
+const tB=[['Bravo Supply Co.',38,9,13,6],['Delta Vendor Group',27,7,10,4],['Ace Vendor Solutions',21,5,8,3],['Fusion Vendor Partners',16,4,6,2],['Innovate Supply Co.',11,2,4,1],['Clever Source Inc.',7,1,2,1]];
+const up=[[162,110],[555,168],[606,288],[172,216],[203,244],[208,253],[215,258],[259,243],[698,231],[751,242],[723,284],[796,199],[802,243],[795,253],[801,263],[797,275],[826,308],[850,245]];
+const down=[[194,195],[584,235],[724,250],[844,235],[564,255],[604,325],[631,375],[598,334]];
+const inSel=([x,y])=>x>=180&&x<=320&&y>=130&&y<=205;
+
+/* ---------- build DOM ---------- */
+const mk=$('#markers');
+const markerEls=[];
+for(const [list,isUp] of [[up,1],[down,0]]) for(const p of list){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('class','mk');s.setAttribute('viewBox','0 0 12 10');
+  s.innerHTML=isUp?'<polygon points="6,0 12,10 0,10" fill="#EE8B88"/>':'<polygon points="0,0 12,0 6,10" fill="#0BB5B0"/>';
+  s.style.left=p[0]+'px';s.style.top=p[1]+'px';mk.appendChild(s);markerEls.push([s,inSel(p)]);
+}
+const cl=$('#ctyList');
+const ctyEls=countries.map(([n,v])=>{
+  const d=document.createElement('div');d.className='cty';
+  d.innerHTML=`<div class="sel"></div><div class="nm">${n}</div><div class="bar">${v.map((w,i)=>`<i style="width:${w-2}px;background:${C[i]}"></i>`).join('')}</div>`;
+  cl.appendChild(d);return d;});
+const dr=$('#dRows');
+const distEls=dist.map(([n],k)=>{
+  const d=document.createElement('div');d.className='drow';d.style.top=(128+k*40)+'px';
+  d.innerHTML=`<div class="lb">${n}</div><div class="bar">${C.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+  dr.appendChild(d);return [...d.querySelectorAll('.bar i')];});
+const tr=$('#tRows');
+function rowEl(r,k){const d=document.createElement('div');d.className='trow';d.style.top=(142+k*50)+'px';
+  d.innerHTML=`<div><i class="cb"></i><span class="hash">#</span>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div>${r[3]}</div><div>${r[4]}</div>`;
+  d.style.background=k===1?'#F6F9FB':'transparent';tr.appendChild(d);return d;}
+const rowsA=tA.map(rowEl), rowsB=tB.map(rowEl);
+
+/* donut */
+const dn=$('#donut');
+function arcs(vals,r,w){let acc=0;const L=2*Math.PI*r;return vals.map((v,i)=>{const len=L*v/100;const gap=vals.length>1?2:0;
+  const s=`<circle cx="118" cy="118" r="${r}" fill="none" stroke="${['#0BB5B0','#FFC600','#F5AA63','#EE8B88'][i]}" stroke-width="${w}" stroke-dasharray="${Math.max(0,len-gap)} ${L}" stroke-dashoffset="${-acc}" transform="rotate(-90 118 118)"/>`;acc+=len;return s;}).join('');}
+
+/* ---------- camera ---------- */
+const camA={s:1.3,x:(1920-1324*1.3)/2,y:70+112*1.3};
+// the app always fills the frame width (1640px page → 1920px); two stops on the way down
+const SW=1920/1640;
+const camB={s:SW,x:300*SW,y:520-750*SW};   // distribution card
+const camC={s:SW,x:300*SW,y:920-1513*SW};  // vendor table
+const page=$('#page'), cur=$('#cursor');
+const chrome=buildChrome(page,{top:-233,active:'Audit Analytics',crumb:'Audit Analytics'});
+const target={x:255,y:258}; // United States in page coords
+
+function render(T){
+  // camera: whole app (nav + top bar) → push to the map → glide down to the linked sections
+  const sW=SW, w=ease(seg(T,0.6,1.6)), cp=ease(seg(T,3.2,4.6)), cq=ease(seg(T,4.95,6.15));
+  let s=lerp(sW,camA.s,w), cx=lerp(300*sW,camA.x,w), cy=lerp(233*sW,camA.y,w);
+  s=lerp(s,camB.s,cp); cx=lerp(cx,camB.x,cp); cy=lerp(cy,camB.y,cp);
+  cy=lerp(cy,camC.y,cq);
+  cx=Math.max(cx,1920-1340*s);   // never show past the page's right edge
+  page.style.transform=`translate(${cx}px,${cy}px) scale(${s})`;
+  chrome.pin(cy,s);
+  const t=T-1.0;
+
+  // cursor: enter → travel to China → click → leave with the camera
+  const ep=out(seg(t,0.25,1.35));
+  const sx=cx+target.x*s, sy=cy+target.y*s;
+  const px=lerp(1700,sx,ep), py=lerp(1000,sy,ep)+Math.sin(ep*Math.PI)*-40;
+  const press=t>1.42&&t<1.58?0.82:1;
+  cur.style.transform=`translate(${px-5}px,${py-3}px) scale(${press})`;
+  cur.style.opacity=Math.min(seg(t,0.15,0.45),1-seg(t,2.3,2.7));
+
+  // click ripple
+  const rp=seg(t,1.45,2.1);
+  const rip=$('#ripple');rip.style.left=(235)+'px';rip.style.top=(182)+'px';
+  rip.style.opacity=rp>0&&rp<1?(1-rp)*.9:0;rip.style.width=rip.style.height=(20+rp*120)+'px';
+
+  // selection on the map
+  const sp=out(seg(t,1.5,1.95));
+  $('#countries').style.opacity=1-0.6*sp;
+  $('#selShape').style.opacity=sp;
+  $('#selShape').style.filter=`drop-shadow(0 0 ${6*sp}px rgba(46,98,217,.55))`;
+  markerEls.forEach(([el,cn])=>{el.style.opacity=cn?1:1-0.82*sp;});
+  const tp=out(seg(t,1.75,2.15));
+  $('#tip').style.opacity=tp;$('#tip').style.transform=`translateY(${(1-tp)*8}px)`;
+  $('#chipAll').style.opacity=1-sp;$('#chipCn').style.opacity=sp;$('#chipCn').style.transform=`scale(${0.9+0.1*sp})`;
+
+  // country panel: China highlighted, others dimmed
+  ctyEls.forEach((el,i)=>{const isCn=countries[i][0]==='United States';
+    el.style.opacity=isCn?1:1-0.65*sp; el.querySelector('.sel').style.opacity=isCn?sp:0;});
+
+  // distribution bars morph (staggered)
+  distEls.forEach((bars,k)=>{const p=ease(seg(t,2.9+k*0.07,3.7+k*0.07));
+    bars.forEach((b,i)=>b.style.width=(lerp(dist[k][1][i],dist[k][2][i],p)/100*546-(i<3?2:0))+'px');
+    bars.forEach((b,i)=>b.style.marginRight=i<3?'2px':'0');});
+  // donut
+  const dp=ease(seg(t,3.05,3.95));
+  const curV=donutA.cur.map((v,i)=>lerp(v,donutB.cur[i],dp));
+  dn.innerHTML=arcs(curV,108,12)+arcs(donutA.last,92,10);
+  $('#dPct').textContent=lerp(68,61.5,dp).toFixed(1)+'%';
+
+  // table rows swap (staggered)
+  rowsA.forEach((el,k)=>{const p=ease(seg(t,4.85+k*0.06,5.3+k*0.06));el.style.opacity=1-p;el.style.transform=`translateY(${-p*10}px)`;});
+  rowsB.forEach((el,k)=>{const p=ease(seg(t,4.95+k*0.06,5.45+k*0.06));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*10}px)`;});
+
+  // caption
+  const cap=out(seg(t,1.9,2.35));
+  $('#caption').style.opacity=cap;$('#caption').style.transform=`translateX(-50%) translateY(${(1-cap)*14}px)`;
+
+  // ending: open the top supplier (leads into the supplier detail page)
+  if(T>=6.4){
+    const row=[150,1013+142+25];             // "Bravo Supply Co." in page coords
+    const k=ease(seg(T,6.45,7.15));
+    const px=lerp(1500,cx+row[0]*s,k), py=lerp(1000,cy+row[1]*s,k);
+    const press=T>7.25&&T<7.37?0.82:1;
+    cur.style.transform=`translate(${px-5}px,${py-3}px) scale(${press})`;
+    cur.style.opacity=seg(T,6.4,6.6);
+    const hov=seg(T,7.0,7.15);
+    rowsB[0].style.background=`rgba(11,181,176,${0.10*hov})`;
+    const nm=rowsB[0].children[0];nm.style.color=hov>0.5?'#078F8B':'';nm.style.textDecoration=hov>0.5?'underline':'';
+  } else { rowsB[0].style.background='transparent'; const nm=rowsB[0].children[0];nm.style.color='';nm.style.textDecoration=''; }
+}
+
+initShot(7.8,render);
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight · Shot 05 · Clause analysis</title>
+<link rel="stylesheet" href="stage.css">
+<style>
+  .page{width:1324px}
+  #hdr{left:0;top:0;width:1324px;height:88px}
+  #hdr .h{position:absolute;left:24px;top:28px;font-size:24px}
+  #tabs{position:absolute;right:28px;top:34px;display:flex;gap:36px;font-size:15px;color:var(--ink2)}
+  #tabs .on{color:var(--teal);font-weight:600;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--teal)}
+  #kpi{left:0;top:116px;width:1324px;height:260px}
+  #kpi .h{position:absolute;left:20px;top:34px;font-size:18px}
+  #kpi .mk{position:absolute;right:20px;top:36px;font-size:14px;color:var(--teal)}
+  .k{position:absolute;top:100px;width:230px}
+  .k .t{font-size:14px;font-weight:600;color:var(--ink)}
+  .k .v{font-size:28px;font-weight:600;color:var(--ink);margin-top:10px;font-variant-numeric:tabular-nums}
+  .k .l{font-size:11px;color:var(--ink2);margin-top:8px}
+  .k .d{font-size:14px;font-weight:600;margin-top:6px}
+  .ksep{position:absolute;top:118px;width:1px;height:80px;background:var(--line)}
+  #cf{left:0;top:404px;width:1324px;height:440px}
+  #cf .h{position:absolute;left:20px;top:40px;font-size:20px}
+  #ctabs{position:absolute;right:36px;top:40px;display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+  #ul{position:absolute;top:66px;height:2px;background:var(--teal)}
+  #donut{position:absolute;left:85px;top:95px;width:240px;height:240px}
+  #dTxt{position:absolute;left:85px;top:95px;width:240px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #dTxt .big{font-size:30px;font-weight:600;color:var(--ink)}
+  #dTxt .s1{font-size:13px;color:var(--ink2);margin-top:6px}
+  #dTxt .s2{font-size:10px;color:#9AA0AE;margin-top:4px}
+  .lead{position:absolute;font-size:10px;color:var(--ink2);border-bottom:1px solid #C9CDD6;padding:0 0 3px 30px}
+  .lgd{position:absolute;left:62px;top:382px;display:flex;gap:26px;font-size:11px;color:var(--ink2)}
+  .lgd span{display:flex;align-items:center;gap:7px}
+  .colh{position:absolute;font-size:14px;font-weight:600;color:var(--ink)}
+  .row{position:absolute;left:0;width:1324px;height:26px}
+  .row .lb{position:absolute;right:629px;top:4px;font-size:13px;color:var(--ink);white-space:nowrap}
+  .bars{position:absolute;left:730px;top:0;height:26px;display:flex}
+  .bars i{display:block;height:100%;margin-right:2px}
+  .ax{position:absolute;left:730px;top:402px;width:532px;font-size:10px;color:#AAB0BD}
+  .ax span{position:absolute;transform:translateX(-50%)}
+  #tip{position:absolute;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 10px 30px rgba(20,30,60,.2);display:flex;gap:22px;opacity:0;z-index:4}
+  #tip div{font-size:11px;color:var(--ink2)}
+  #tip b{display:block;font-size:17px;color:var(--ink);margin-top:4px}
+  #tip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+  #formula{position:absolute;left:84px;top:-62px;background:rgba(23,30,44,.94);color:#fff;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:14px;opacity:0;z-index:5;white-space:nowrap}
+  #formula .fr{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600}
+  #formula .fr span:first-child{border-bottom:1.5px solid #fff;padding-bottom:3px;margin-bottom:3px}
+  #formula em{font-style:normal;color:#5FE0DA}
+  #fline{position:absolute;left:205px;width:2px;background:rgba(23,30,44,.6);opacity:0;z-index:5}
+</style>
+</head>
+<body>
+<div id="stageWrap"><div id="stage">
+  <div class="page" id="page">
+    <div class="card" id="hdr"><div class="h">Audit Analytics</div>
+      <div id="tabs"><span>Overview</span><span class="on">Clause Analysis &amp; CAPA</span><span>Factory Country</span></div></div>
+    <div class="card" id="kpi"><div class="h">KPI Board</div><div class="mk">+ Manage KPI</div><div id="ks"></div></div>
+    <div class="card" id="cf">
+      <div class="h">Clause Failure Overview</div>
+      <div id="ctabs"><span id="tRisk">Risk Level</span><span id="tNC">Non-Conformance Clause Rating</span></div><div id="ul"></div>
+      <svg id="donut" viewBox="0 0 240 240"></svg>
+      <div id="dTxt"><div class="big" id="pct">5.7%</div><div class="s1" id="pl">Fail Percentage</div><div class="s2" id="pv">vs. Last period: 6.5%</div></div>
+      <div class="lead" style="left:290px;top:118px;width:100px;text-align:right">Current Period</div>
+      <div class="lead" style="left:290px;top:156px;width:100px;text-align:right">Last Period</div>
+      <div class="lgd" id="lgd"></div>
+      <div class="colh" style="right:629px;top:112px">Clause</div>
+      <div class="colh" id="ctitle" style="left:730px;top:112px">Failure Rate By Risk Level</div>
+      <div id="rows"></div>
+      <div class="ax" id="ax"></div>
+      <div id="tip"></div>
+      <div id="fline"></div>
+      <div id="formula"><em>NC Clause %</em> = <span class="fr"><span>No. of NC Clause</span><span>No. of All Clause</span></span></div>
+    </div>
+  </div>
+  <div class="caption" id="cap">From totals to <em>the failing clause</em></div>
+  <svg class="cursor" id="cur" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+<script src="stage.js"></script>
+<script>
+const page=$('#page'), cur=$('#cur');
+const chrome=buildChrome(page,{top:-121,active:'Audit Analytics',crumb:'Audit Analytics'});
+
+/* KPI board (demo data from the design file) */
+const K=[['No. Of Clause',19908,'vs. Last period: 17,982','↗ 1,926 Increase','var(--pink)'],['No. Of NC Clause',1239,'vs. Last period: 1,012','↗ 227 Increase','var(--pink)'],
+  ['No. Of NC Red',429,'vs. Last period: 561','↘ 132 Decrease','var(--teal)'],['No. Of NC Yellow',181,'vs. Last period: 108','↗ 73 Increase','var(--pink)'],['No. Of NC Orange',204,'vs. Last period: 194','↘ 10 Decrease','var(--teal)']];
+const kEls=K.map((k,i)=>{const d=document.createElement('div');d.className='k';d.style.left=(20+i*270)+'px';
+  d.innerHTML=`<div class="t">${k[0]}</div><div class="v">0</div><div class="l">${k[2]}</div><div class="d" style="color:${k[4]}">${k[3]}</div>`;$('#ks').appendChild(d);
+  if(i){const s=document.createElement('div');s.className='ksep';s.style.left=(i*270)+'px';$('#ks').appendChild(s);}return d;});
+
+/* clause rows: risk level (scale 0–50%) and NC rating (scale 0–100%) */
+const names=['Failure To Provide Legally Mandated Benefits','Excessive Overtime','Overtime In Excess Of Law Or Code','Missing Fire Safety Training','No Or Missing Machine Guards'];
+const risk=[[20.6,11,9.6,2.8],[18,10,6,4.6],[14,11,10,2.7],[4,5.3,10,15.4],[24.3,3,3.3,2.7]];
+const nc=[[41,22,19,5,13],[22.5,22,14,13,28.5],[17,22,28,21,12],[41,13,28,5,13],[15.5,13.5,11,5.5,54.5]];
+const RC=['#0BB5B0','#6A9AE0','#FFC600','#EE8B88'], NCC=['#E1E3EC','#FFC600','#F5AA63','#FFF1CF','#EE8B88'];
+const rowEls=names.map((n,k)=>{const d=document.createElement('div');d.className='row';d.style.top=(143+k*55)+'px';
+  d.innerHTML=`<div class="lb">${n}</div><div class="bars a">${RC.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="bars b">${NCC.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+  $('#rows').appendChild(d);return {a:[...d.querySelectorAll('.a i')],b:[...d.querySelectorAll('.b i')],ba:d.querySelector('.a'),bb:d.querySelector('.b')};});
+const axA=['0','10%','20%','30%','40%','50%'], axB=['0','20%','40%','60%','80%','100%'];
+const setAx=a=>{$('#ax').innerHTML=a.map((v,i)=>`<span style="left:${i*20}%">${v}</span>`).join('');};
+
+/* donut: two rings, two modes */
+const D={risk:{cur:[62,29,1.5,7.5],last:[58,31,2,9],col:RC},nc:{cur:[25,14,20,15,26],last:[22,15,22,16,25],col:NCC}};
+function ring(vals,cols,r,w,sweep){const L=2*Math.PI*r;let acc=0,s='';vals.forEach((v,i)=>{const len=Math.max(0,Math.min(L*v/100,L*sweep-acc));
+  if(len>0)s+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="${w}" stroke-dasharray="${Math.max(0,len-2)} ${L}" stroke-dashoffset="${-acc}" transform="rotate(-90 120 120)"/>`;acc+=L*v/100;});return s;}
+const lgA=[['Low','#0BB5B0'],['Medium','#6A9AE0'],['High','#FFC600'],['Critical','#EE8B88']], lgB=[['N/A','#E1E3EC'],['Yellow','#FFC600'],['Orange','#F5AA63'],['White','#FFE9A8'],['Red','#EE8B88']];
+const setLg=l=>{$('#lgd').innerHTML=l.map(([n,c])=>`<span><i class="sw" style="width:10px;height:10px;border-radius:2px;background:${c};display:inline-block"></i>${n}</span>`).join('');};
+
+initShot(6.2,t=>{
+  // camera: whole app → push to the clause card
+  const sW=1920/1640, w=ease(seg(t,1.0,2.5));
+  const s=lerp(sW,1.42,w), x=lerp(300*sW,960-662*1.42,w), y=lerp(121*sW,540-640*1.42,w);
+  page.style.transform=`translate(${x}px,${y}px) scale(${s})`;chrome.pin(y,s);
+  const toScreen=(px,py)=>[x+px*s,y+py*s];
+
+  kEls.forEach((el,i)=>{const p=out(seg(t,0.2+i*0.07,1.4+i*0.07));el.querySelector('.v').textContent=fmt(K[i][1]*p);});
+
+  const m=ease(seg(t,4.1,4.9));           // 0 = risk level, 1 = NC rating
+  const sweepA=ease(seg(t,1.5,2.4)), sweepB=ease(seg(t,4.1,4.9));
+  $('#donut').innerHTML=(m<1?`<g opacity="${1-m}">${ring(D.risk.cur,RC,110,12,sweepA)}${ring(D.risk.last,RC,92,10,sweepA)}</g>`:'')+
+                        (m>0?`<g>${ring(D.nc.cur,NCC.map((c,i)=>i===3?'#FFE9A8':c),110,12,sweepB)}${ring(D.nc.last,NCC.map((c,i)=>i===3?'#FFE9A8':c),92,10,sweepB)}</g>`:'');
+  $('#pct').textContent=lerp(5.7,20.2,m).toFixed(1)+'%';
+  $('#pl').textContent=m<0.5?'Fail Percentage':'NC Clause %';
+  $('#pv').textContent=m<0.5?'vs. Last period: 6.5%':'vs. Last period: 26.5%';
+  setLg(m<0.5?lgA:lgB);setAx(m<0.5?axA:axB);
+  $('#ctitle').textContent=m<0.5?'Failure Rate By Risk Level':'Non-Conformance Rating Distribution';
+  rowEls.forEach((r,k)=>{const g=out(seg(t,1.6+k*0.08,2.4+k*0.08));
+    r.a.forEach((el,i)=>el.style.width=(risk[k][i]*10.64*g)+'px');r.ba.style.opacity=1-m;
+    const gb=ease(seg(t,4.15+k*0.06,4.85+k*0.06));r.b.forEach((el,i)=>el.style.width=(nc[k][i]*5.32*gb-2)+'px');r.bb.style.opacity=m>0?1:0;});
+
+  // tabs + underline
+  const tr=$('#tRisk'),tn=$('#tNC');const u=ease(seg(t,4.05,4.4));
+  $('#ul').style.left=(1324-36-$('#ctabs').offsetWidth+lerp(tr.offsetLeft,tn.offsetLeft,u))+'px';$('#ul').style.width=lerp(tr.offsetWidth,tn.offsetWidth,u)+'px';
+  tr.style.color=u<0.5?'var(--teal)':'';tr.style.fontWeight=u<0.5?600:400;tn.style.color=u>=0.5?'var(--teal)':'';tn.style.fontWeight=u>=0.5?600:400;
+
+  // cursor: hover the first bar → click "Non-Conformance Clause Rating"
+  const bar=[840,156], tabP=[1324-36-$('#ctabs').offsetWidth+tn.offsetLeft+tn.offsetWidth/2,50];
+  const k1=ease(seg(t,2.4,3.0)), k2=ease(seg(t,3.5,4.0));
+  let cx=lerp(lerp(1100,bar[0],k1),tabP[0],k2), cy=lerp(lerp(420,bar[1],k1),tabP[1],k2);
+  const [sx,sy]=toScreen(cx,cy+404);
+  cur.style.transform=`translate(${sx-5}px,${sy-3}px) scale(${t>4.02&&t<4.14?0.82:1})`;
+  cur.style.opacity=Math.min(seg(t,2.3,2.55),1-seg(t,4.6,5.0));
+  const tp=out(seg(t,3.0,3.25))*(1-seg(t,3.45,3.6));
+  $('#tip').innerHTML=[['Low',120,'#0BB5B0'],['Medium',80,'#6A9AE0'],['High',12,'#FFC600'],['Critical',52,'#EE8B88']].map(([n,v,c])=>`<div><i style="background:${c}"></i>${n}<b>${v}</b></div>`).join('');
+  $('#tip').style.left='780px';$('#tip').style.top='176px';$('#tip').style.opacity=tp;$('#tip').style.transform=`translateY(${(1-tp)*6}px)`;
+
+  // formula callout explains the new metric
+  const f=out(seg(t,4.75,5.2));$('#formula').style.opacity=f;$('#formula').style.transform=`translateY(${(1-f)*10}px)`;
+  $('#fline').style.top='-10px';$('#fline').style.height=(f*112)+'px';$('#fline').style.opacity=f;
+
+  const c=out(seg(t,1.0,1.4));$('#cap').style.opacity=c;$('#cap').style.transform=`translateX(-50%) translateY(${(1-c)*14}px)`;
+});
+</script>
+</body>
+</html>

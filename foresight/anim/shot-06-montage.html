@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight · Shot 06 · Filters / Widgets</title>
+<link rel="stylesheet" href="stage.css">
+<style>
+  .scene{position:absolute;inset:0;opacity:0}
+  .bgimg{position:absolute;left:50%;top:50%;width:1500px;transform:translate(-50%,-50%);filter:blur(10px);opacity:.55}
+  .dim{position:absolute;inset:0;background:rgba(18,26,42,.28)}
+  .modal{position:absolute;left:50%;top:46%;background:#fff;border-radius:10px;box-shadow:0 30px 80px rgba(10,20,40,.28);transform-origin:center center}
+  .modal .ttl{position:absolute;left:20px;top:20px;font-size:22px;font-weight:600;color:var(--ink)}
+  .modal .x{position:absolute;right:22px;top:20px;font-size:22px;color:#666}
+  .lbl{position:absolute;left:20px;font-size:14px;font-weight:600;color:var(--ink)}
+  .inp{position:absolute;left:20px;height:32px;border:1px solid #C9CDD6;border-radius:3px;font-size:14px;color:#A3A8B5;display:flex;align-items:center;padding-left:12px}
+  .btn{position:absolute;height:32px;border-radius:4px;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:600}
+  .thd{position:absolute;left:20px;width:418px;height:38px;background:#F4F5FA;font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 46px}
+  .lrow{position:absolute;left:20px;width:418px;height:39px;border-bottom:1px solid #D9DCE3;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:14px;color:var(--ink)}
+  .lrow .ty{margin-left:auto;font-size:12px;color:var(--ink2)}
+  .panel{position:absolute;left:470px;top:64px;width:440px;border:1px solid #E1E4EA;border-radius:4px}
+  .panel .ph{position:absolute;left:10px;top:12px;font-size:15px;font-weight:600;color:var(--ink)}
+  .panel .ra{position:absolute;right:16px;top:14px;font-size:12px;color:#B3B8C4}
+  .empty{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:14px;font-weight:600;color:#666}
+  .empty .box{width:64px;height:48px;margin:0 auto 18px;border-radius:6px;background:linear-gradient(#C9CCD6,#A9AEBC)}
+  .sitem{position:absolute;left:10px;width:418px;height:40px;border-radius:6px;background:#F6F8FA;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:var(--ink)}
+  .sitem .ty{margin-left:auto;font-size:12px;color:var(--ink2)}
+  .sitem .rm{color:#A3A8B5;margin-left:14px}
+  .grip{color:#A3A8B5;letter-spacing:-2px;font-size:14px}
+  .count{position:absolute;right:16px;top:12px;font-size:13px;font-weight:600;color:var(--teal)}
+  #radarCard{position:absolute;left:50%;top:46%;width:876px;height:638px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(10,20,40,.12);transform-origin:center}
+  #radarCard .h{position:absolute;left:20px;top:30px;font-size:20px}
+  #pills{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:rgba(23,30,44,.92);border-radius:40px;padding:16px 30px;display:flex;gap:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.35);z-index:30;white-space:nowrap}
+  #pills span.dot{color:rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<div id="stageWrap"><div id="stage">
+
+  <!-- A · Manage Filter -->
+  <div class="scene" id="sA">
+    <img class="bgimg" src="../assets/cards/testing-charts.png" alt=""><div class="dim"></div>
+    <div class="modal" id="mA" style="width:930px;height:714px">
+      <div class="ttl">Manage Filter</div><div class="x">✕</div>
+      <div class="lbl" style="top:64px">Filter Type</div>
+      <div class="inp" style="top:88px;width:418px;color:var(--ink)">Select</div>
+      <div class="lbl" style="top:130px">Filter Name</div>
+      <div class="inp" style="top:154px;width:330px">⌕&nbsp;&nbsp;Input</div>
+      <div class="btn" style="left:362px;top:154px;width:76px;border:1px solid var(--teal);color:var(--teal);font-weight:500">Search</div>
+      <div class="thd" style="top:206px"><span>Filter Name</span><span>Filter Type</span></div>
+      <div id="rowsA"></div>
+      <div class="panel" style="height:578px"><div class="ph" id="selA">Selected(0)</div><div class="ra">Remove All</div>
+        <div class="empty" id="emptyA"><div class="box"></div>No Data</div><div id="selListA"></div></div>
+      <div class="btn" style="right:112px;bottom:22px;width:76px;border:1px solid #C9CDD6;color:var(--ink)">Cancel</div>
+      <div class="btn" id="saveA" style="right:30px;bottom:22px;width:62px;background:var(--teal);color:#fff">Save</div>
+      <svg class="cursor" id="curA" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- B · Manage Widget -->
+  <div class="scene" id="sB">
+    <img class="bgimg" src="../assets/cards/kpi-row.png" alt="" style="width:1700px"><div class="dim"></div>
+    <div class="modal" id="mB" style="width:930px;height:648px">
+      <div class="ttl">Manage Widget</div><div class="x">✕</div>
+      <div class="lbl" style="top:64px">Widget</div>
+      <div class="inp" style="top:88px;width:418px">⌕&nbsp;&nbsp;Input</div>
+      <div class="thd" style="top:136px;padding-left:38px"><span>Widget</span><span></span></div>
+      <div id="rowsB"></div>
+      <div class="panel" style="height:494px"><div class="ph" id="selB">Selected(3)</div><div class="count" id="cntB">3 / 5</div><div id="selListB"></div></div>
+      <div class="btn" style="right:112px;bottom:22px;width:76px;border:1px solid #C9CDD6;color:var(--ink)">Cancel</div>
+      <div class="btn" style="right:30px;bottom:22px;width:62px;background:var(--teal);color:#fff">Save</div>
+      <svg class="cursor" id="curB" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- C · Supplier benchmark radar -->
+  <div class="scene" id="sC" style="background:var(--bg)">
+    <div id="radarCard"><div class="h">How This Supplier Compares To The Rest Of Your Program?</div><svg id="radar" width="876" height="638" style="position:absolute;left:0;top:0"></svg></div>
+  </div>
+
+  <div id="pills"><span id="p0">Filters</span><span class="dot">·</span><span id="p1">Widgets</span></div>
+</div></div>
+<script src="stage.js"></script>
+<script>
+/* ---------- A ---------- */
+const filters=[['Approved Sample','Client A'],['Booking Form Received Date Status','Client A'],['Booking Form Revision Date','Client B'],['Combined Sampling Y N','Client B'],
+  ['Comment Pending Abortive Result','Client A'],['Confirmed Fty Insp Date','Standard'],['Department Number','Client A'],['Factory ID','Client A'],['Factory ID','Standard'],['Department Number','Standard']];
+const rowsA=filters.map(([n,ty],i)=>{const d=document.createElement('div');d.className='lrow';d.style.top=(244+i*39.5)+'px';
+  d.innerHTML=`<i class="cb"></i><span>${n}</span><span class="ty">${ty}</span>`;$('#rowsA').appendChild(d);return d;});
+const pickA=[2,5];
+const selA=pickA.map((r,k)=>{const d=document.createElement('div');d.className='sitem';d.style.top=(48+k*48)+'px';
+  d.innerHTML=`<span>${filters[r][0]}</span><span class="ty">${filters[r][1]}</span><span class="rm">✕</span>`;$('#selListA').appendChild(d);return d;});
+
+/* ---------- B ---------- */
+const widgets=['Program/promotion','Program','Licensee / OMS','Dummy #','Purchase Order Number','SKU','Quotation','Multi Ctry of Origin','Country of Destination','Appropriate Age Grade'];
+const rowsB=widgets.map((n,i)=>{const d=document.createElement('div');d.className='lrow';d.style.top=(174+i*39.5)+'px';
+  d.innerHTML=`<i class="cb${i===1?' on':''}"></i><span>${n}</span>`;$('#rowsB').appendChild(d);return d;});
+const selNames=['Division','Product Line','Program','SKU'];
+const selB=selNames.map(n=>{const d=document.createElement('div');d.className='sitem';
+  d.innerHTML=`<span class="grip">⋮⋮</span><span>${n}</span><span class="rm" style="margin-left:auto">✕</span>`;$('#selListB').appendChild(d);return d;});
+
+/* ---------- C ---------- */
+const axes=['Child Labor','Working Hour','Environmental Standards','Forced Labor','Freedom Of Association','Compensation','Harassment Or Abuse','Health And Safety Standards','Laws And Regulations','Monitoring And Compliance','Non-Discrimination','Global Operating Principles',"Subcontracting","Women's Rights"];
+const series=[
+  ['#FFC600','rgba(255,198,0,.10)',[0.5,0.85,0.75,0.75,0.4,0.35,0.3,0.75,0.45,0.4,0.75,0.75,0.85,0.75]],
+  ['#0BB5B0','rgba(11,181,176,.08)',[0.82,0.4,0.6,0.97,0.7,0.65,0.1,0.6,0.35,0.65,0.65,0.5,0.35,0.5]],
+  ['#5B8BE0','rgba(91,139,224,.08)',[0.5,0.7,0.55,0.5,0.85,0.8,0.65,0.4,0.5,0.4,0.4,0.85,0.35,0.3]]];
+const CX=403,CY=323,R=200,N=axes.length;
+const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [CX+Math.cos(a)*r,CY+Math.sin(a)*r];};
+function radar(ps){let s='';
+  [0.25,0.5,0.75,1].forEach(f=>s+=`<circle cx="${CX}" cy="${CY}" r="${R*f}" fill="${f===1?'#FBFCFD':'none'}" stroke="#EEF0F3"/>`);
+  for(let i=0;i<N;i++){const [x,y]=pt(i,R);s+=`<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="#EEF0F3"/>`;
+    const [lx,ly]=pt(i,R+26);const anc=Math.abs(lx-CX)<20?'middle':lx>CX?'start':'end';
+    s+=`<text x="${lx}" y="${ly+4}" font-size="13" fill="#4A4F63" text-anchor="${anc}">${axes[i]}</text>`;}
+  series.forEach(([c,f,v],k)=>{const p=ps[k];if(p<=0)return;const pts=v.map((r,i)=>pt(i,R*r*p).join(',')).join(' ');
+    s+=`<polygon points="${pts}" fill="${f}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" opacity="${clamp(p*2)}"/>`;});
+  const lg=[['Current Supplier Avg Section Score','#FFC600'],['Supplier Avg Section Score By Country','#0BB5B0'],['Supplier Avg Section Score By Global','#5B8BE0']];
+  let x=86;lg.forEach(([n,c])=>{s+=`<rect x="${x}" y="594" width="10" height="10" rx="2" fill="none" stroke="${c}" stroke-width="2"/><text x="${x+20}" y="603" font-size="11" font-weight="600" fill="#4A4F63">${n}</text>`;x+=n.length*6.1+42;});
+  $('#radar').innerHTML=s;}
+
+/* ---------- helpers ---------- */
+function cursor(el,t,keys){ // keys: [[time,x,y,press?],...]
+  let k=0;while(k<keys.length-1&&t>keys[k+1][0])k++;
+  const a=keys[k],b=keys[Math.min(k+1,keys.length-1)];
+  const p=b===a?1:ease(clamp((t-a[0])/(b[0]-a[0])));
+  const x=lerp(a[1],b[1],p),y=lerp(a[2],b[2],p);
+  const pressed=keys.some(q=>q[3]&&t>=q[0]&&t<q[0]+0.12);
+  el.style.transform=`translate(${x}px,${y}px) scale(${pressed?0.82:1})`;el.style.opacity=1;}
+function enter(sceneEl,modal,t,t0,t1,s){ // quick in/out with a punch
+  const vis=t>=t0&&t<t1;sceneEl.style.opacity=vis?1:0;if(!vis)return 0;
+  const p=out(seg(t,t0,t0+0.22));const q=seg(t,t1-0.12,t1);
+  modal.style.transform=`translate(-50%,-50%) scale(${s*lerp(0.94,1,p)*lerp(1,1.03,q)})`;
+  modal.style.opacity=p;return t-t0;}
+
+const SL=2.05, SP=1/1.25;
+initShot(2*SL,T=>{
+  const t=T; const loc=(t0)=> (t-t0)*SP;
+  // A: tick two filters, they land on the right, save
+  let a=enter($('#sA'),$('#mA'),t,0,SL,1.3)*SP;
+  if($('#sA').style.opacity==1){
+    cursor($('#curA'),a,[[0,700,640],[0.3,46,323,1],[0.55,46,441,1],[0.95,872,676,1],[1.4,872,676]]);
+    const on=[a>=0.32,a>=0.57];
+    rowsA.forEach((r,i)=>{const k=pickA.indexOf(i);r.querySelector('.cb').classList.toggle('on',k>=0&&on[k]);r.style.background=k>=0&&on[k]?'#F2FBFA':'';});
+    selA.forEach((el,k)=>{const p=out(seg(a,[0.32,0.57][k],[0.32,0.57][k]+0.22));el.style.opacity=p;el.style.transform=`translateX(${(1-p)*30}px)`;});
+    $('#emptyA').style.opacity=1-out(seg(a,0.32,0.45));
+    $('#selA').textContent=`Selected(${on.filter(Boolean).length})`;
+    $('#saveA').style.filter=a>=0.97&&a<1.15?'brightness(0.85)':'';
+  }
+  // B: drag "Program" to the top, add "SKU"
+  let b=enter($('#sB'),$('#mB'),t,SL,2*SL,1.4)*SP;
+  if($('#sB').style.opacity==1){
+    const dp=ease(seg(b,0.22,0.7));       // drag progress
+    const add=b>=0.98;
+    const order=dp<1?[0,1,2]:[2,0,1];
+    const slotY=i=>48+i*48;
+    selB.forEach((el,i)=>{el.style.boxShadow='';el.style.zIndex=1;el.style.background='#F6F8FA';
+      if(i===2){el.style.top=lerp(slotY(2),slotY(0),dp)+'px';if(dp>0&&dp<1){el.style.boxShadow='0 10px 24px rgba(20,30,60,.18)';el.style.zIndex=5;el.style.background='#fff';}}
+      else if(i<2){const shift=dp>0.35?ease(seg(dp,0.35,0.9)):0;el.style.top=(slotY(i)+shift*48)+'px';}
+      else{el.style.top=slotY(3)+'px';const p=out(seg(b,0.98,1.2));el.style.opacity=p;el.style.transform=`translateX(${(1-p)*30}px)`;}
+      if(i<3)el.style.opacity=1;});
+    rowsB[5].querySelector('.cb').classList.toggle('on',add);rowsB[5].style.background=add?'#F2FBFA':'';
+    $('#selB').textContent=`Selected(${add?4:3})`;$('#cntB').textContent=`${add?4:3} / 5`;
+    const gy=64+slotY(2)+20;
+    cursor($('#curB'),b,[[0,760,560],[0.2,500,gy,1],[0.7,500,64+slotY(0)+20],[0.95,46,174+5*39.5+12,1],[1.4,46,174+5*39.5+12]]);
+  }
+  // C: radar builds up, three layers stacked
+  const cIn=false; // benchmarks moved into the supplier detail shot
+  $('#sC').style.opacity=cIn?1:0;
+  if(cIn){const c=(t-2*SL)*SP;const p=out(seg(c,0,0.25));$('#radarCard').style.transform=`translate(-50%,-50%) scale(${1.3*lerp(0.94,1,p)})`;
+    radar([out(seg(c,0.1,0.55)),out(seg(c,0.3,0.75)),out(seg(c,0.5,0.95))]);}
+  // label pills
+  const cur=t<SL?0:t<2*SL?1:2;[0,1].forEach(i=>$('#p'+i).style.color=i===cur?'#5FE0DA':'rgba(255,255,255,.35)');
+  const pp=out(seg(t,0,0.25));$('#pills').style.opacity=pp;
+});
+</script>
+</body>
+</html>

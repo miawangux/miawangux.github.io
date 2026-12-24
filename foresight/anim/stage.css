@@ -1,0 +1,48 @@
+:root{
+  --bg:#EEF1F5; --card:#fff; --ink:#4A4F63; --ink2:#7C8196; --line:#E7EAF0;
+  --teal:#0BB5B0; --yellow:#FFC600; --orange:#F5AA63; --red:#EE8B88;
+  --blue:#7FA5E5; --blueSel:#3D6FDF; --pink:#F0447A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0d1117;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:"Noto Sans","Helvetica Neue",-apple-system,Arial,sans-serif;color:var(--ink)}
+#stageWrap{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);transform-origin:center center;flex:none}
+.page{position:absolute;left:0;top:0;transform-origin:0 0}
+.card{position:absolute;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 24px rgba(20,30,60,.05)}
+.h{font-size:18px;font-weight:600;color:var(--ink)}
+.cursor{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;opacity:0;z-index:20}
+.caption{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:rgba(23,30,44,.92);color:#fff;font-size:30px;font-weight:600;letter-spacing:.01em;padding:18px 34px;border-radius:40px;opacity:0;z-index:21;white-space:nowrap}
+.caption em{font-style:normal;color:#5FE0DA}
+.cb{width:16px;height:16px;border:1.5px solid #B9BECB;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.cb.on{background:var(--teal);border-color:var(--teal)}
+.cb.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#ui{position:fixed;left:16px;bottom:14px;display:flex;gap:10px;align-items:center;font:12px -apple-system,sans-serif;color:#9aa3b2;z-index:99}
+#ui button{background:#222a36;color:#dfe6ee;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+#ui input{width:280px}
+body.rec #ui{display:none}
+
+/* ---------- app chrome (left nav + top bar); brand is fictional ---------- */
+.nav{position:absolute;width:280px;background:#43485F;color:#E6E8EF;font-size:15px;overflow:hidden;z-index:2}
+.nav .logo{position:absolute;left:28px;top:30px;display:flex;align-items:center;gap:12px}
+.nav .logo .lmark{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#19C9B9,#0A9E97);display:flex;align-items:center;justify-content:center}
+.nav .logo .w1{font-size:13px;letter-spacing:.28em;color:#C9CCD8;font-weight:600}
+.nav .logo .w2{font-size:30px;font-weight:700;color:#fff;line-height:1;margin-top:2px}
+.nav .grp{position:absolute;left:12px;top:138px;width:256px;background:#555A71;border-radius:6px;padding:6px 0}
+.nav .it{height:52px;display:flex;align-items:center;gap:14px;padding-left:18px;color:#E6E8EF;font-weight:500}
+.nav .it svg{flex:none}
+.nav .grp .it{height:52px;font-weight:600;color:#fff}
+.nav .list{position:absolute;left:12px;top:356px;width:256px}
+.nav .it.open{color:#2FD3C9}
+.nav .nsub{height:54px;display:flex;align-items:center;padding-left:56px;color:#D9DCE6;font-size:14px}
+.nav .nsub.on{color:#2FD3C9;font-weight:600}
+.nav .nsub.on:before{content:"";width:5px;height:5px;border-radius:50%;background:#2FD3C9;margin:0 10px 0 -15px}
+.nav .chev{margin-left:auto;margin-right:18px;color:#C9CCD8;font-size:13px}
+.topbar{position:absolute;width:1360px;height:93px;background:#fff;z-index:1;display:flex;align-items:center;padding:0 28px;font-size:15px;color:#9AA0AE;border-bottom:1px solid #EEF0F4}
+.topbar .bc{display:flex;align-items:center;gap:14px}
+.topbar .bc b{color:var(--ink);font-weight:600}
+.topbar .rt{margin-left:auto;display:flex;align-items:center;gap:20px;color:var(--ink)}
+.topbar .badge{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#F5874F;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.topbar .sep{width:1px;height:16px;background:#DADDE4}
+.topbar .cl{width:38px;height:38px;border-radius:50%;background:#F1F2F7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.topbar .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#E9B48A,#B7795A)}

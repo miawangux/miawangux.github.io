@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight · Shot 04 · Supplier detail</title>
+<link rel="stylesheet" href="stage.css">
+<style>
+  .page{width:1324px}
+  #hdr{left:0;top:0;width:1324px;height:88px}
+  #hdr .h{position:absolute;left:24px;top:28px;font-size:24px}
+  #tabs{position:absolute;right:28px;top:34px;display:flex;gap:36px;font-size:15px;color:var(--ink2)}
+  #tabs .on{color:var(--teal);font-weight:600;position:relative}
+  #tabs .on:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--teal)}
+  #back{position:absolute;left:0;top:116px;width:1324px;height:48px;display:flex;align-items:center;font-size:14px;color:var(--ink);gap:22px}
+  #back .r{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:12px;color:var(--ink2)}
+  #back i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+
+  #co{left:0;top:192px;width:428px;height:638px;overflow:hidden}
+  #co .top{position:absolute;left:0;top:0;width:428px;height:160px;background:var(--teal)}
+  #co .av{position:absolute;left:22px;top:48px;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+  #co .nm{position:absolute;left:104px;top:52px;font-size:24px;font-weight:700;color:#fff}
+  #co .ad{position:absolute;left:104px;top:94px;font-size:11px;color:#E8FBFA}
+  #co .st{position:absolute;left:20px;top:214px;font-size:18px;font-weight:600;color:var(--ink)}
+  .tile{position:absolute;width:175px;height:150px;border-radius:12px;background:#F8F9FB;padding:24px 18px}
+  .tile .t{font-size:13px;font-weight:600;color:var(--ink);height:38px}
+  .tile .v{font-size:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tile .l{font-size:9px;color:var(--ink2);margin-top:8px}
+  .tile .d{font-size:13px;font-weight:600;margin-top:4px}
+
+  #rc{left:448px;top:192px;width:876px;height:638px}
+  #rc .h{position:absolute;left:20px;top:30px}
+
+  #sec{left:0;top:859px;width:1324px;height:506px}
+  #sec .h{position:absolute;left:20px;top:32px}
+  .colh{position:absolute;font-size:13px;font-weight:600;color:var(--ink)}
+  .srow{position:absolute;left:0;width:860px;height:20px}
+  .srow .lb{position:absolute;right:590px;top:-1px;font-size:13px;color:var(--ink);text-align:right;width:260px;line-height:1.3}
+  .srow .bar{position:absolute;left:310px;top:2px;width:546px;height:16px;display:flex}
+  .srow .bar i{display:block;height:100%;margin-right:2px}
+  .ov{position:absolute;left:916px;width:388px;height:52px;border-bottom:1px solid var(--line)}
+  .ov .dot{position:absolute;left:8px;top:12px;width:7px;height:7px;border-radius:50%}
+  .ov .n{position:absolute;left:26px;top:4px;font-size:13px;font-weight:600;color:var(--ink)}
+  .ov .vs{position:absolute;left:30px;top:24px;font-size:10px;color:var(--ink2)}
+  .ov .c{position:absolute;right:8px;top:4px;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+
+  #cap{left:0;top:1393px;width:428px;height:417px}
+  #cap .h, #capa .h, #ncc .h, #fac .h{position:absolute;left:20px;top:32px}
+  #capd{position:absolute;left:44px;top:96px;width:230px;height:230px}
+  #capT{position:absolute;left:44px;top:96px;width:230px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #capT .big{font-size:28px;font-weight:600;color:var(--ink)}
+  #capT .s1{font-size:12px;color:var(--ink2);margin-top:4px}
+  #capT .s2{font-size:9px;color:#9AA0AE;margin-top:4px}
+  .lead{position:absolute;font-size:9px;color:var(--ink2);border-bottom:1px solid #C9CDD6;padding:0 0 3px 24px;text-align:right}
+  .lgd{position:absolute;display:flex;gap:22px;font-size:10px;color:var(--ink2)}
+  .lgd span{display:flex;align-items:center;gap:6px}
+  .lgd i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  #capa{left:448px;top:1393px;width:876px;height:421px}
+  .crow{position:absolute;left:20px;width:836px;height:16px}
+  .crow .lb{position:absolute;left:0;top:-2px;font-size:13px;color:var(--ink);white-space:nowrap}
+  .crow .bar{position:absolute;left:290px;top:0;width:546px;height:16px;display:flex}
+  .crow .bar i{display:block;height:100%;margin-right:2px}
+  .ax{position:absolute;font-size:9px;color:#AAB0BD}
+  .ax span{position:absolute;transform:translateX(-50%)}
+
+  #ncc{left:0;top:1836px;width:1324px;height:439px}
+  #ncc .vb{position:absolute;right:20px;top:32px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2)}
+  #ncc .vb span{border:1px solid #C9CDD6;border-radius:3px;padding:6px 12px;width:255px;color:var(--ink);font-size:13px}
+  .nrow{position:absolute;left:0;width:1324px;height:28px}
+  .nrow .sel{position:absolute;left:12px;right:12px;top:-11px;bottom:-11px;border-radius:8px;background:#FDF0EF;opacity:0}
+  .nrow .lb{position:absolute;right:1049px;top:50%;transform:translateY(-50%);width:270px;text-align:right;font-size:12.5px;color:var(--ink);line-height:1.3}
+  .nrow .b{position:absolute;left:312px;top:0;height:28px;border-radius:0 4px 4px 0;background:#EF8C88}
+  .nrow .bv{position:absolute;top:50%;transform:translateY(-50%);line-height:1;font-size:12px;font-weight:600;color:var(--ink)}
+  .nrow .y{position:absolute;top:0;height:28px}
+  .nrow .yv{position:absolute;top:50%;transform:translateY(-50%);line-height:1;font-size:12px;font-weight:600;color:var(--ink)}
+
+  #fac{left:0;top:2303px;width:1324px;height:500px}
+  #fac .h{top:40px}
+  #fchip{position:absolute;left:290px;top:36px;height:30px;padding:0 14px;border-radius:15px;background:#FDF0EF;border:1px solid #F5C3C1;color:#C9524E;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:0;white-space:nowrap}
+  .search{position:absolute;left:823px;top:32px;width:350px;height:44px;border-radius:8px;background:#F4F6F8;font-size:14px;color:#A3A8B5;display:flex;align-items:center;padding-left:48px}
+  .dl{position:absolute;right:32px;top:46px;font-size:14px;color:var(--teal)}
+  .thead,.trow{position:absolute;left:20px;width:1270px;height:50px;display:grid;grid-template-columns:253px 260px 239px 258px 260px;align-items:center;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .thead{top:92px;font-size:13px;color:#A3A8B5}
+  .trow > div:first-child,.thead > div:first-child{padding-left:20px;border-right:1px solid var(--line);height:100%;display:flex;align-items:center;gap:10px}
+  .trow > div:not(:first-child),.thead > div:not(:first-child){padding-left:20px}
+  .hash{color:#B9BECB}
+  .trow .hit{color:#C9524E;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stageWrap"><div id="stage">
+  <div class="page" id="page">
+    <div class="card" id="hdr"><div class="h">Audit Analytics</div>
+      <div id="tabs"><span class="on">Overview</span><span>Clause Analysis &amp; CAPA</span><span>Factory Country</span></div></div>
+    <div id="back"><span style="font-size:16px">‹&nbsp; Back</span>
+      <div class="r"><span><i style="background:var(--yellow)"></i>Current Period &nbsp; 01/01/2022 - 12/31/2022</span><span><i style="background:#D5D8E0"></i>Last Period &nbsp; 01/01/2021 - 12/31/2021</span><span style="color:var(--ink)">Alert Settings</span><span style="color:var(--ink)">Filter ⌄</span></div></div>
+
+    <div class="card" id="co">
+      <div class="top" id="coTop"></div><div class="av">BS</div><div class="nm">Bravo Supply Co.</div>
+      <div class="ad">⌖&nbsp; 2118 Thornridge Cir. Syracuse, Connecticut 35624</div>
+      <div class="st">Statistics</div><div id="tiles"></div>
+    </div>
+    <div class="card" id="rc"><div class="h">How This Supplier Compares To The Rest Of Your Program?</div><svg id="radar" width="876" height="638" style="position:absolute;left:0;top:0"></svg></div>
+
+    <div class="card" id="sec"><div class="h">How Is The Audit Performance By Section</div>
+      <div class="colh" style="left:228px;top:92px">Section</div><div class="colh" style="left:310px;top:92px">Clause Rating By Section</div>
+      <div class="colh" style="left:916px;top:92px">Clause Rating Overview</div>
+      <div id="sRows"></div><div id="ovBar" style="position:absolute;left:916px;top:124px;width:388px;height:16px;display:flex"></div><div id="ovList"></div></div>
+
+    <div class="card" id="cap"><div class="h">How Many CAP Statuses Are Open?</div>
+      <svg id="capd" viewBox="0 0 230 230"></svg>
+      <div id="capT"><div class="big" id="capP">0.0%</div><div class="s1">CAPAs Open %</div><div class="s2">vs. Last period: 73.0%</div></div>
+      <div class="lead" style="left:270px;top:118px;width:110px">Current Period</div><div class="lead" style="left:270px;top:150px;width:110px">Last Period</div>
+      <div class="lgd" style="left:40px;top:370px"><span><i style="background:#0BB5B0"></i>CAP Submitted</span><span><i style="background:#FFC600"></i>CAP Needs Edit</span><span><i style="background:#6A9AE0"></i>CAP Requested</span></div></div>
+
+    <div class="card" id="capa"><div class="h">CAPAs With Open Status By Service Type</div><div id="cRows"></div>
+      <div class="ax" style="left:310px;top:358px;width:546px" id="cAx"></div>
+      <div class="lgd" style="left:276px;top:386px"><span><i style="background:#0BB5B0"></i>CAP Submitted</span><span><i style="background:#6A9AE0"></i>CAP Requested</span><span><i style="background:#FFC600"></i>CAP Needs Edit</span></div></div>
+
+    <div class="card" id="ncc"><div class="h">Non-Conformance Clause</div><div class="vb">View By: <span>Number of Clause &nbsp;⌄</span></div>
+      <div class="colh" style="left:97px;top:84px">Non-Conformance Clause</div><div class="colh" style="left:312px;top:84px">Number</div><div class="colh" style="left:905px;top:84px">YoY Comparison</div>
+      <div id="nRows"></div>
+      <div class="ax" style="left:312px;top:388px;width:450px" id="nAx"></div><div class="ax" style="left:903px;top:384px;width:362px" id="yAx"></div>
+      <div style="position:absolute;left:1173px;top:112px;width:1px;height:262px;background:#E7EAF0"></div></div>
+
+    <div class="card" id="fac"><div class="h">Related Factory Performance</div><div id="fchip">Clause: Excessive Overtime &nbsp;✕</div>
+      <div class="search">Search for company</div><div class="dl">⤓ Download</div>
+      <div class="thead"><div><i class="cb"></i><span class="hash">#</span>FACTORY NAME</div><div>NUMBER OF REPORT</div><div>NO. OF FAILED AUDIT</div><div>NO. OF OPEN CAPA</div><div>NO. OF NON-CONFORMANCE</div></div>
+      <div id="fRows"></div></div>
+  </div>
+  <div class="caption" id="cap1">From a region to <em>one supplier</em></div>
+  <div class="caption" id="cap2">Click a clause, <em>see the factories behind it</em></div>
+  <svg class="cursor" id="cur" viewBox="0 0 30 30"><path d="M5 3 L5 24 L10.5 18.5 L14.5 27 L18 25.4 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+<script src="stage.js"></script>
+<script>
+const page=$('#page'), cur=$('#cur');
+const chrome=buildChrome(page,{top:-121,active:'Audit Analytics',crumb:'Audit Analytics'});
+const pink='var(--pink)', teal='var(--teal)';
+
+/* statistics tiles (design demo data) */
+const T=[['No. Of Reports',356,'vs. Last period: 436','↘ 80 Decrease',teal],['No. Of Failed Audit',87,'vs. Last period: 167','↘ 80 Decrease',teal],
+  ['NO. Of Open CAPA',73,'vs. Last period: 61','↗ 20.1% Increase',pink],['NO. Of Non-Conformance',73,'vs. Last period: 61','↗ 20.1% Increase',pink]];
+const tiles=T.map((t,i)=>{const d=document.createElement('div');d.className='tile';d.style.left=(20+(i%2)*195)+'px';d.style.top=(250+Math.floor(i/2)*170)+'px';
+  d.innerHTML=`<div class="t">${t[0]}</div><div class="v">0</div><div class="l">${t[2]}</div><div class="d" style="color:${t[4]}">${t[3]}</div>`;$('#tiles').appendChild(d);return d;});
+
+/* radar */
+const axes=['Child Labor','Working Hour','Environmental Standards','Forced Labor','Freedom Of Association','Compensation','Harassment Or Abuse','Health And Safety Standards','Laws And Regulations','Monitoring And Compliance','Non-Discrimination','Global Operating Principles','Subcontracting',"Women's Rights"];
+const series=[['#FFC600','rgba(255,198,0,.10)',[0.5,0.85,0.75,0.75,0.4,0.35,0.3,0.75,0.45,0.4,0.75,0.75,0.85,0.75]],
+  ['#0BB5B0','rgba(11,181,176,.08)',[0.82,0.4,0.6,0.97,0.7,0.65,0.1,0.6,0.35,0.65,0.65,0.5,0.35,0.5]],
+  ['#5B8BE0','rgba(91,139,224,.08)',[0.5,0.7,0.55,0.5,0.85,0.8,0.65,0.4,0.5,0.4,0.4,0.85,0.35,0.3]]];
+const CX=430,CY=325,R=190,N=axes.length;const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [CX+Math.cos(a)*r,CY+Math.sin(a)*r];};
+function radar(ps){let s='';[0.25,0.5,0.75,1].forEach(f=>s+=`<circle cx="${CX}" cy="${CY}" r="${R*f}" fill="${f===1?'#FBFCFD':'none'}" stroke="#EEF0F3"/>`);
+  for(let i=0;i<N;i++){const [x,y]=pt(i,R);s+=`<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="#EEF0F3"/>`;const [lx,ly]=pt(i,R+24);
+    const anc=Math.abs(lx-CX)<20?'middle':lx>CX?'start':'end';s+=`<text x="${lx}" y="${ly+4}" font-size="12" fill="#4A4F63" text-anchor="${anc}">${axes[i]}</text>`;}
+  series.forEach(([c,f,v],k)=>{const p=ps[k];if(p<=0)return;s+=`<polygon points="${v.map((r,i)=>pt(i,R*r*p).join(',')).join(' ')}" fill="${f}" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" opacity="${clamp(p*2)}"/>`;});
+  let x=110;[['Current Supplier Avg Section Score','#FFC600'],['Supplier Avg Section Score By Country','#0BB5B0'],['Supplier Avg Section Score By Global','#5B8BE0']].forEach(([n,c])=>{s+=`<rect x="${x}" y="596" width="9" height="9" rx="2" fill="none" stroke="${c}" stroke-width="2"/><text x="${x+18}" y="604" font-size="10" font-weight="600" fill="#4A4F63">${n}</text>`;x+=n.length*5.8+40;});
+  $('#radar').innerHTML=s;}
+
+/* section performance */
+const RT=['#0BB5B0','#E1E3EC','#FFC600','#F5AA63','#FFF1CF','#EE8B88'];
+const secs=[['Health And Safety',[73,4,8,9,2,4]],['Management Systems And Code Implementation',[77,0,7,8,4,4]],['Forced Labour',[82,4,3,5,2,4]],['Freedom Of Association',[85,3,4,2,2,4]],
+  ['Discrimination',[80,3,3,8,2,4]],['Environment',[86,2,4,2,2,4]],['Living Wage',[86,2,3,3,2,4]]];
+const secEls=secs.map(([n,v],k)=>{const d=document.createElement('div');d.className='srow';d.style.top=(128+k*48)+'px';
+  d.innerHTML=`<div class="lb">${n}</div><div class="bar">${RT.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;$('#sRows').appendChild(d);return [...d.querySelectorAll('.bar i')];});
+$('#ovBar').innerHTML=[86,4,3,2,1,4].map((w,i)=>`<i style="display:block;height:100%;width:${w}%;background:${RT[i]};margin-right:2px"></i>`).join('');
+const ovs=[['Green',998,786,'#0BB5B0'],['N/A',61,81,'#B9BECB'],['Yellow',29,14,'#F2B600'],['Orange',17,13,'#F5AA63'],['White',8,9,'#F2D27A'],['Red',10,8,'#EE8B88']];
+const ovEls=ovs.map(([n,v,l,c],k)=>{const d=document.createElement('div');d.className='ov';d.style.top=(160+k*54)+'px';
+  d.innerHTML=`<i class="dot" style="background:${c}"></i><div class="n">${n}</div><div class="vs">Vs. Last Period: ${l}</div><div class="c" style="color:${c}">0</div>`;$('#ovList').appendChild(d);return d.querySelector('.c');});
+
+/* CAP */
+function ring(vals,cols,r,w,sweep){const L=2*Math.PI*r;let acc=0,s='';vals.forEach((v,i)=>{const len=Math.max(0,Math.min(L*v/100,L*sweep-acc));
+  if(len>0)s+=`<circle cx="115" cy="115" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="${w}" stroke-dasharray="${Math.max(0,len-2)} ${L}" stroke-dashoffset="${-acc}" transform="rotate(-90 115 115)"/>`;acc+=L*v/100;});return s;}
+const CC=['#0BB5B0','#FFC600','#6A9AE0'];
+const capaRows=[['Brc Gap Assessment-Follow-Up Audit',[48,35.5,16.5]],['Brc Gap Assessment-Initial Audit',[28.5,46.5,25]],['Brc Audit',[21.5,56.5,22]],['Cap Desktop Review Module',[3.5,47.5,49]],
+  ['Cap Evidence Collection',[77.5,4.5,18]],['Capa Validation & Closure (On-Site)',[16.5,81.5,2]],['Record For Existing Report',[9.5,8,82.5]]];
+const CCo=['#0BB5B0','#6A9AE0','#FFC600'];
+const capaEls=capaRows.map(([n,v],k)=>{const d=document.createElement('div');d.className='crow';d.style.top=(92+k*38)+'px';
+  d.innerHTML=`<div class="lb">${n}</div><div class="bar">${CCo.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;$('#cRows').appendChild(d);return [...d.querySelectorAll('.bar i')];});
+$('#cAx').innerHTML=[0,20,40,60,80,100].map((v,i)=>`<span style="left:${i*20}%">${v?v+'%':'0'}</span>`).join('');
+
+/* non-conformance clauses */
+const ncs=[['Clauses apply to both production areas and dormitories',87,-142],['Excessive Overtime',38,14],['Overtime In Excess Of Law Or Code',17,-37],['Failure To Provide Legally Mandated Benefits',8,8],['No Or Missing Machine Guards',4,2]];
+const ncEls=ncs.map(([n,v,y],k)=>{const d=document.createElement('div');d.className='nrow';d.style.top=(121+k*55)+'px';
+  d.innerHTML=`<div class="sel"></div><div class="lb">${n}</div><div class="b"></div><div class="bv">${v}</div><div class="y" style="background:${y<0?'#0BB5B0':'#EF8C88'};border-radius:${y<0?'4px 0 0 4px':'0 4px 4px 0'}"></div><div class="yv">${y>0?'+':''}${y}</div>`;
+  $('#nRows').appendChild(d);return d;});
+$('#nAx').innerHTML=[0,20,40,60,80,100].map((v,i)=>`<span style="left:${i*20}%">${v}</span>`).join('');
+$('#yAx').innerHTML=['80','40','20','0','20'].map((v,i)=>`<span style="left:${[0,25,50,74.6,100][i]}%">${v}</span>`).join('');
+
+/* related factories: all → filtered by the clicked clause */
+const fA=[['Silvermoor Manufacturing',309,50,30,209],['Ironforge Industries',298,49,20,761],['Bluestone Fabrication',291,45,10,209],['Goldfield Assembly',276,30,29,451],['Greenfield Mill',261,20,45,827],['Sunset Mill',261,10,16,186]];
+const fB=[['Ironforge Industries',298,49,20,17],['Greenfield Mill',261,20,45,13],['Bluestone Fabrication',291,45,10,8]];
+const frow=(r,k,hit)=>{const d=document.createElement('div');d.className='trow';d.style.top=(142+k*50)+'px';d.style.background=k===1?'#F6F9FB':'transparent';
+  d.innerHTML=`<div><i class="cb"></i><span class="hash">${k+1}</span>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div>${r[3]}</div><div${hit?' class="hit"':''}>${r[4]}</div>`;$('#fRows').appendChild(d);return d;};
+const fAEls=fA.map((r,k)=>frow(r,k)), fBEls=fB.map((r,k)=>frow(r,k,1));
+
+const SW=1920/1640;
+initShot(9.5,t=>{
+  // camera: top of the detail page → sections & CAP → clauses & factories (always full width)
+  const P=lerp(lerp(-121,850,ease(seg(t,1.8,3.4))),1820,ease(seg(t,4.1,5.6)));
+  const s=SW, x=300*SW, y=-P*SW;
+  page.style.transform=`translate(${x}px,${y}px) scale(${s})`;chrome.pin(y,s);
+
+  // supplier card + stats + radar
+  const c=out(seg(t,0,0.5));$('#co').style.transform=`translateX(${(1-c)*-30}px)`;$('#co').style.opacity=c;
+  tiles.forEach((el,i)=>{const p=out(seg(t,0.25+i*0.08,1.35+i*0.08));el.querySelector('.v').textContent=fmt(T[i][1]*p);});
+  const r=out(seg(t,0.05,0.5));$('#rc').style.opacity=r;
+  radar([out(seg(t,0.5,1.1)),out(seg(t,0.8,1.4)),out(seg(t,1.1,1.7))]);
+
+  // sections + rating overview
+  secEls.forEach((bars,k)=>{const p=ease(seg(t,2.5+k*0.06,3.3+k*0.06));bars.forEach((b,i)=>b.style.width=Math.max(0,secs[k][1][i]*5.46*p-2)+'px');});
+  ovEls.forEach((el,k)=>el.textContent=fmt(ovs[k][1]*out(seg(t,2.6,3.5))));
+  // CAP donut + CAPA bars
+  const dp=ease(seg(t,3.0,3.9));
+  $('#capd').innerHTML=ring([70,22,8],CC,108,12,dp)+ring([60,26,14],CC,90,10,dp);
+  $('#capP').textContent=(84*dp).toFixed(1)+'%';
+  capaEls.forEach((bars,k)=>{const p=ease(seg(t,3.1+k*0.05,3.9+k*0.05));bars.forEach((b,i)=>b.style.width=Math.max(0,capaRows[k][1][i]*5.46*p-2)+'px');});
+
+  // clauses: bars grow, then one gets clicked
+  const pick=1, sel=out(seg(t,6.4,6.7));
+  ncEls.forEach((el,k)=>{const p=ease(seg(t,4.9+k*0.06,5.6+k*0.06)), q=ease(seg(t,5.0+k*0.06,5.7+k*0.06));
+    const w=Math.max(4,ncs[k][1]*4.5*p);el.querySelector('.b').style.width=w+'px';
+    const bv=el.querySelector('.bv');bv.style.left=(312+w+6)+'px';bv.style.opacity=p;
+    const yw=Math.min(250,Math.abs(ncs[k][2])*3.375)*q, yb=el.querySelector('.y'), yv=el.querySelector('.yv');
+    if(ncs[k][2]<0){yb.style.left=(1173-yw)+'px';yv.style.left=(1173-yw-34)+'px';}else{yb.style.left='1173px';yv.style.left=(1173+yw+6)+'px';}
+    yb.style.width=yw+'px';yv.style.opacity=q;
+    el.style.opacity=k===pick?1:1-0.6*sel;el.querySelector('.sel').style.opacity=k===pick?sel:0;});
+
+  // cursor → "Excessive Overtime" bar
+  const tgt=[312+38*4.5*0.6,1836+121+55*pick+14];
+  const k1=ease(seg(t,5.6,6.3));
+  const sx=lerp(1500,x+tgt[0]*s,k1), sy=lerp(1000,y+tgt[1]*s,k1);
+  cur.style.transform=`translate(${sx-5}px,${sy-3}px) scale(${t>6.35&&t<6.47?0.82:1})`;
+  cur.style.opacity=Math.min(seg(t,5.55,5.8),1-seg(t,7.6,8.0));
+
+  // factories filter down to the ones behind that clause
+  const f=out(seg(t,6.55,6.9));$('#fchip').style.opacity=f;$('#fchip').style.transform=`scale(${0.9+0.1*f})`;
+  fAEls.forEach((el,k)=>{const p=ease(seg(t,6.6+k*0.04,7.0+k*0.04));el.style.opacity=1-p;el.style.transform=`translateY(${-p*8}px)`;});
+  fBEls.forEach((el,k)=>{const p=ease(seg(t,6.8+k*0.06,7.25+k*0.06));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*8}px)`;});
+
+  const c1=out(seg(t,0.4,0.8))*(1-seg(t,5.9,6.2));$('#cap1').style.opacity=c1;$('#cap1').style.transform=`translateX(-50%) translateY(${(1-c1)*14}px)`;
+  const c2=out(seg(t,6.6,7.0));$('#cap2').style.opacity=c2;$('#cap2').style.transform=`translateX(-50%) translateY(${(1-c2)*14}px)`;
+});
+</script>
+</body>
+</html>

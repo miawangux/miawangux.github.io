@@ -1,64 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Foresight — Mia Wang</title>
+<title>Supply-chain quality analytics · Foresight | Mia Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #e8e6e0; --ink: #15171a; --mute: #6d6f72; --accent: #1c7c54; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(120% 90% at 50% 0%, #f1efea 0%, var(--bg) 60%, #dddad3 100%) fixed;
-    color: var(--ink);
-    font-family: "Helvetica Neue", Helvetica, "PingFang SC", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
+  :root{
+    --ink:#1b1f1d; --ink-2:#4a524e; --ink-3:#7b8580; --line:#e3ebe7; --bg:#ffffff;
+    --tint:#eff6f3; --tint-2:#d6e8e0; --brand:#0e7c66; --brand-ink:#0a5a4a;
+    --r-lg:28px; --r-md:20px;
+    --font:"Outfit",system-ui,sans-serif;
   }
-  a { color: inherit; text-decoration: none; }
-  .top {
-    position: sticky; top: 0; z-index: 5; height: 64px; padding: 0 40px;
-    display: flex; align-items: center; justify-content: space-between; font-size: 14px;
-    background: rgba(236,234,229,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  .pill{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:13px;font-weight:500;line-height:1.4}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:#E4E8E6}
+  .top-in{max-width:1280px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .top .mark{font-size:18px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+  .top .mark i{font-style:normal;color:var(--brand)}
+  .top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .top nav a{color:var(--ink-2);text-decoration:none;transition:color .15s}
+  .top nav a:hover,.top nav a.on{color:var(--ink)}
+
+  /* hero */
+  .hero-bg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;background:linear-gradient(#F6F8F7,#fff 80%)}
+  .hero{padding:56px 0;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;border:1px solid #E4E8E6;font-size:14px;color:var(--ink-2)}
+  .badge b{padding:3px 10px;border-radius:999px;background:#EEF1F0;color:var(--ink);font-weight:500;font-size:13px}
+  .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:26px 0 22px}
+  .lede{font-size:19px;line-height:1.75;color:var(--ink-2);max-width:860px;margin:0 auto 30px}
+  .lede b{color:var(--ink);font-weight:500}
+  .cta{display:flex;justify-content:center;gap:12px;margin-bottom:56px}
+  .cta a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:500;text-decoration:none}
+  .cta .b1{background:var(--brand);color:#fff}
+  .cta .b2{background:#fff;color:var(--ink);border:1px solid #DDE2E0}
+  .hero-shot{max-width:1120px;margin:0 auto;padding:10px;border-radius:24px;background:#fff;border:1px solid #E4E8E6;box-shadow:0 30px 80px rgba(20,30,28,.10)}
+  .reel-box{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EEF1F5}
+  .reel-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#EEF1F5}
+  .reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+  .reel-play{all:unset;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding-bottom:4.5%;cursor:pointer;transition:opacity .3s}
+  .reel-play span{width:84px;height:84px;border-radius:50%;background:rgba(27,31,29,.88);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(20,30,28,.30);transition:transform .2s}
+  .reel-play span svg{margin-left:4px}
+  .reel-play:hover span{transform:scale(1.07)}
+  .reel-play em{font-style:normal;font-size:14px;font-weight:500;color:#fff;background:rgba(27,31,29,.78);padding:5px 14px;border-radius:999px}
+  .reel-play:focus-visible span{outline:3px solid var(--brand);outline-offset:3px}
+  .reel-box.playing .reel-poster,.reel-box.playing .reel-play{opacity:0;pointer-events:none}
+
+  /* project info */
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E4E8E6;border-bottom:1px solid #E4E8E6;padding:26px 0;margin:28px 0 88px}
+  .meta div{padding:0 26px;border-left:1px solid #E4E8E6}
+  .meta div:first-child{border-left:none;padding-left:0}
+  .meta dt{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .meta dd{font-size:16px;line-height:1.6}
+
+  /* problem */
+  .prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-bottom:110px}
+  h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 18px}
+  .prob dl{border-top:1px solid #E4E8E6;margin-top:26px}
+  .prob dl>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #E4E8E6}
+  .prob dt{font-size:16px;font-weight:500}
+  .prob dd{font-size:16px;line-height:1.7;color:var(--ink-2)}
+  .prob svg{display:block;width:100%;height:auto}
+
+  /* what I did */
+  .did{margin-bottom:110px}
+  .did h2{margin-bottom:30px;max-width:1040px}
+  .did-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:center}
+  .did-stage{border-radius:20px;overflow:hidden;background:#EEF1F5;border:1px solid var(--line)}
+  .did-stage iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  .did ol{list-style:none;border-top:1px solid #E4E8E6}
+  .did li{border-bottom:1px solid #E4E8E6}
+  .did li button{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:44px 1fr;width:100%;padding:18px 4px 18px 22px;cursor:pointer}
+  .did li button::before{content:"";position:absolute;left:2px;top:28px;width:7px;height:7px;border-right:1.8px solid #A9B1AD;border-bottom:1.8px solid #A9B1AD;transform:rotate(-45deg);transition:transform .25s ease,border-color .2s}
+  .did li button:hover::before{border-color:var(--ink-2)}
+  .did li.on button::before{transform:rotate(45deg) translate(-2px,-2px);border-color:var(--brand)}
+  .did li button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+  .did li .n{font-size:14px;color:var(--ink-3);letter-spacing:.06em;padding-top:4px}
+  .did li b{font-size:20px;font-weight:500;color:var(--ink-3);line-height:1.4;transition:color .2s}
+  .did li button:hover b{color:var(--ink-2)}
+  .did li .d{grid-column:2;color:var(--ink-2);font-size:16px;line-height:1.7;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
+  .did li.on b,.did li.on .n{color:var(--ink)}
+  .did li.on .d{max-height:200px;opacity:1;margin-top:8px}
+
+  /* impact */
+  .impact{margin-bottom:110px}
+  .impact h2{margin-bottom:34px;max-width:1040px}
+  .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .cell{background:#F6F8F7;border-radius:var(--r-md);padding:26px 28px 28px}
+  .cell small{display:block;font-size:15px;font-weight:500;margin-bottom:14px}
+  .cell .big{font-size:20px;font-weight:500;line-height:1.5}
+  .cell p{font-size:15px;line-height:1.75;color:var(--ink-2);margin-top:12px}
+
+  /* related */
+  .next{display:grid;grid-template-columns:1.1fr 1fr;background:#F6F8F7;border-radius:var(--r-lg);overflow:hidden;text-decoration:none;margin:0 0 90px}
+  .next .t{padding:44px}
+  .next .t h3{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:16px 0 12px}
+  .next .t p{color:var(--ink-2)}
+  .next .t .go{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
+  .next .pic{display:flex;align-items:center;justify-content:center;padding:36px 36px 36px 0}
+  .next .pic img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(20,40,32,.14)}
+
+  .contact{text-align:center;padding:80px 24px 100px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.03em;margin:0 0 14px}
+  .contact p{color:var(--ink-2);margin-bottom:26px}
+  .contact a.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
+  footer{padding:24px 40px 40px;font-size:13px;color:var(--ink-3);text-align:center}
+
+  @media (max-width:960px){
+    .wrap,.top-in{padding:0 20px}
+    .prob,.did-grid,.next,.cells{grid-template-columns:1fr}
+    .next .pic{padding:0 24px 28px}
+    .meta{grid-template-columns:repeat(2,1fr)}
+    .meta div:nth-child(3){border-left:none;padding-left:0}
+    .meta div{margin-bottom:16px}
   }
-  .mark { font-weight: 700; letter-spacing: -.02em; font-size: 17px; }
-  .mark i { font-style: normal; color: var(--accent); }
-  .back { font-weight: 500; }
-  .back:hover { color: var(--accent); }
-  main { width: min(1120px, 88vw); margin: 48px auto 96px; }
-  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-  .num { font-size: 15px; font-weight: 600; color: var(--accent); }
-  h1 { margin: 6px 0 0; font-size: 52px; line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
-  .head p { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.45; color: #3c3e41; }
-  video {
-    display: block; width: 100%; aspect-ratio: 16 / 9; background: #eef1f5;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 1.2em 3em rgba(0,0,0,.12);
-  }
-  .tag { margin-top: 18px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
-  .tag span:last-child { color: var(--mute); }
-  @media (max-width: 720px) {
-    .top { padding: 0 18px; }
-    .head { flex-direction: column; align-items: flex-start; }
-    h1 { font-size: 40px; }
-  }
+  @media (max-width:640px){.top nav{gap:16px;font-size:14px}}
 </style>
 </head>
 <body>
-<header class="top">
+
+<header class="top"><div class="top-in">
   <a class="mark" href="../">Mia Wang<i>.</i></a>
-  <a class="back" href="../">← All work</a>
-</header>
-<main>
-  <div class="head">
-    <div>
-      <span class="num">03</span>
-      <h1>Foresight</h1>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a class="on" href="../#book">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+<div class="hero-bg"></div>
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge"><b>Case study</b>Quality Connect · Foresight</span>
+    <h1>Supply-chain quality analytics</h1>
+    <p class="lede">Foresight turns <b>testing</b> and <b>audit</b> results into dashboards inside the platform. Retail quality and sourcing teams see where results are shifting, from a whole region down to one supplier and the clause it failed.</p>
+    <div class="cta"><a class="b1" href="#reel" id="reelCta">▶ Watch showreel</a><a class="b2" href="#problem">Read the case ↓</a></div>
+    <div class="hero-shot" id="reel">
+      <div class="reel-box">
+        <video id="reelV" src="showreel.mp4" preload="none" playsinline controls></video>
+        <img class="reel-poster" src="poster.jpg" alt="Foresight · Supply-chain quality analytics">
+        <button class="reel-play" id="reelB" type="button" aria-label="Play showreel"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><em>Showreel · 38s</em></button>
+      </div>
     </div>
-    <p>Where testing and audit results are shifting across a supply chain.</p>
-  </div>
-  <video src="showreel.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-  <div class="tag"><span>Supply chain · Web</span><span>Showreel · 38s</span></div>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Sole product designer<br>Research to launch</dd></div>
+    <div><dt>Scope</dt><dd>Testing analytics · Audit analytics<br>Supplier detail · Filters &amp; widgets</dd></div>
+    <div><dt>Users</dt><dd>Retail quality &amp; sourcing teams<br>Internal platform staff</dd></div>
+    <div><dt>Platform</dt><dd>Web · B2B<br>Live</dd></div>
+  </dl>
+
+  <section class="prob" id="problem">
+    <div>
+      <span class="pill">The Problem</span>
+      <h2>Quality data lived in a separate reporting tool that most clients found hard to use</h2>
+      <dl>
+        <div><dt>Retailers</dt><dd>Dashboards were built in Tableau, outside the platform. Most clients found them hard to read and could not explore the data on their own.</dd></div>
+        <div><dt>Platform team</dt><dd>Staff built and updated these reports for clients on request.</dd></div>
+        <div><dt>The business</dt><dd>Wanted analytics inside its own platform, next to the orders and reports the data comes from.</dd></div>
+      </dl>
+    </div>
+    <svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The platform and a separate reporting tool, linked only by exported files">
+      <rect width="560" height="420" rx="28" fill="#F6F8F7"/>
+      <g transform="translate(40 92)">
+        <rect width="200" height="236" rx="16" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/>
+        <path d="M0 16a16 16 0 0116-16h168a16 16 0 0116 16v18H0z" fill="#EEF1F0"/>
+        <circle cx="18" cy="17" r="4" fill="#D3D9D6"/><circle cx="32" cy="17" r="4" fill="#D3D9D6"/>
+        <text x="182" y="21.5" font-size="11" fill="#7B8580" text-anchor="end" font-family="Outfit,sans-serif">Platform</text>
+        <g font-family="Outfit,sans-serif" font-size="10.5" fill="#4a524e">
+          <rect x="16" y="50" width="168" height="34" rx="8" fill="#F6F8F7"/><text x="28" y="71">Order 2318 · Testing</text><rect x="140" y="60" width="34" height="14" rx="7" fill="#DDF3EE"/>
+          <rect x="16" y="92" width="168" height="34" rx="8" fill="#F6F8F7"/><text x="28" y="113">Order 2319 · Audit</text><rect x="140" y="102" width="34" height="14" rx="7" fill="#F8E3DF"/>
+          <rect x="16" y="134" width="168" height="34" rx="8" fill="#F6F8F7"/><text x="28" y="155">Order 2320 · Testing</text><rect x="140" y="144" width="34" height="14" rx="7" fill="#DDF3EE"/>
+          <rect x="16" y="176" width="168" height="34" rx="8" fill="#F6F8F7"/><text x="28" y="197">Order 2321 · Audit</text><rect x="140" y="186" width="34" height="14" rx="7" fill="#FBEFD6"/>
+        </g>
+      </g>
+      <g transform="translate(320 92)">
+        <rect width="200" height="236" rx="16" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/>
+        <path d="M0 16a16 16 0 0116-16h168a16 16 0 0116 16v18H0z" fill="#EEF1F0"/>
+        <circle cx="18" cy="17" r="4" fill="#D3D9D6"/><circle cx="32" cy="17" r="4" fill="#D3D9D6"/>
+        <text x="182" y="21.5" font-size="11" fill="#7B8580" text-anchor="end" font-family="Outfit,sans-serif">Reporting tool</text>
+        <rect x="16" y="50" width="80" height="62" rx="8" fill="#F6F8F7"/><rect x="104" y="50" width="80" height="62" rx="8" fill="#F6F8F7"/>
+        <rect x="28" y="82" width="10" height="20" fill="#C5CCC9"/><rect x="42" y="70" width="10" height="32" fill="#C5CCC9"/><rect x="56" y="88" width="10" height="14" fill="#C5CCC9"/><rect x="70" y="76" width="10" height="26" fill="#C5CCC9"/>
+        <circle cx="144" cy="81" r="20" fill="none" stroke="#C5CCC9" stroke-width="9"/>
+        <rect x="16" y="122" width="168" height="98" rx="8" fill="#F6F8F7"/>
+        <rect x="28" y="138" width="140" height="6" rx="3" fill="#DDE2E0"/><rect x="28" y="154" width="112" height="6" rx="3" fill="#DDE2E0"/><rect x="28" y="170" width="130" height="6" rx="3" fill="#DDE2E0"/><rect x="28" y="186" width="96" height="6" rx="3" fill="#DDE2E0"/>
+        <text x="100" y="212" font-size="11" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Hard to read</text>
+      </g>
+      <path d="M248 210 C 270 190, 292 190, 312 210" fill="none" stroke="#C5CCC9" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+      <g transform="translate(262 222)"><rect width="36" height="44" rx="6" fill="#fff" stroke="#DDE2E0" stroke-width="1.5"/><text x="18" y="27" font-size="9" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">.xlsx</text></g>
+      <text x="280" y="290" font-size="11" fill="#7B8580" text-anchor="middle" font-family="Outfit,sans-serif">Export, then rebuild</text>
+    </svg>
+  </section>
+
+  <section class="did" id="did">
+    <span class="pill">What I Did</span>
+    <h2>I designed Foresight as part of the platform, so every number can be clicked down to the supplier and the clause behind it</h2>
+    <div class="did-grid">
+      <div class="did-stage"><iframe src="anim/shot-02-testing.html" title="Foresight design animation" loading="lazy"></iframe></div>
+      <ol>
+        <li class="on"><button type="button" data-anim="anim/shot-02-testing.html" aria-expanded="true"><span class="n">01</span><b>Overview first</b><span class="d">Key numbers with their change from the last period at the top, then the charts. Switching the dimension, for example to division, re-lays out the whole board.</span></button></li>
+        <li><button type="button" data-anim="anim/shot-03-map.html" aria-expanded="false"><span class="n">02</span><b>Map and panels move together</b><span class="d">Click a country on the map and the result distribution and supplier table filter to it, with no separate report to open.</span></button></li>
+        <li><button type="button" data-anim="anim/shot-04-detail.html" aria-expanded="false"><span class="n">03</span><b>One supplier on one page</b><span class="d">Scores against the country and global average, results by section, open corrective actions, and the clauses that failed most often.</span></button></li>
+        <li><button type="button" data-anim="anim/shot-05-clause.html" aria-expanded="false"><span class="n">04</span><b>Down to the failing clause</b><span class="d">Clause failures by risk level and by non-conformance rating, with the formula shown next to the number so people can trust it.</span></button></li>
+        <li><button type="button" data-anim="anim/shot-06-montage.html" aria-expanded="false"><span class="n">05</span><b>Each team sets its own view</b><span class="d">Filters and widgets are managed by the user, so each team keeps only the data it cares about.</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="impact">
+    <span class="pill">Impact</span>
+    <h2>Foresight is live and replaced the Tableau dashboards</h2>
+    <div class="cells">
+      <div class="cell"><small>Retailers</small><div class="big">Explore the data on their own</div><p>Quality and sourcing teams read results and drill down inside the platform they already use for orders.</p></div>
+      <div class="cell"><small>Platform team</small><div class="big">No more building reports on request</div><p>Clients find the dashboards themselves, and internal staff use the same views.</p></div>
+      <div class="cell"><small>The business</small><div class="big">Analytics inside its own platform</div><p>Order, report and dashboard data now sit in one product.</p></div>
+    </div>
+  </section>
+
+  <a class="next" href="../service-line/">
+    <div class="t">
+      <span class="pill">Related case</span>
+      <h3>One platform for TIC quality services</h3>
+      <p>The booking, tracking and review platform whose data feeds Foresight.</p>
+      <span class="go">Read the case →</span>
+    </div>
+    <div class="pic"><img src="../service-line/assets/figs/fig-heroscreen.jpg" alt="Quality Connect · Track Service" loading="lazy"></div>
+  </a>
+
 </main>
+
+<section class="contact" id="contact">
+  <h2>Interested in working together?</h2>
+  <p>Feel free to reach out about a project or a role.</p>
+  <a class="btn" href="mailto:Miawang1111@outlook.com">Miawang1111@outlook.com</a>
+</section>
+<footer>© 2026 Mia Wang</footer>
+
+<script>
+  document.querySelectorAll('.did').forEach(sec=>{const f=sec.querySelector('.did-stage iframe');
+    sec.querySelectorAll('li button').forEach(b=>b.addEventListener('click',()=>{
+      sec.querySelectorAll('li').forEach(li=>{const bt=li.querySelector('button');const on=li.contains(b);li.classList.toggle('on',on);bt.setAttribute('aria-expanded',on);});
+      if(f.getAttribute('src')!==b.dataset.anim)f.setAttribute('src',b.dataset.anim);
+    }));});
+  (function(){const box=document.querySelector('.reel-box'),v=document.getElementById('reelV');
+    const play=()=>{box.classList.add('playing');v.play();};
+    document.getElementById('reelB').addEventListener('click',play);
+    document.getElementById('reelCta').addEventListener('click',e=>{e.preventDefault();box.scrollIntoView({behavior:'smooth',block:'center'});play();});
+    v.addEventListener('ended',()=>{box.classList.remove('playing');v.currentTime=0;});})();
+  (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
 </body>
 </html>
