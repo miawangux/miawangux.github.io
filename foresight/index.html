@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Foresight — Mia Wang</title>
+<style>
+  :root { --bg: #e8e6e0; --ink: #15171a; --mute: #6d6f72; --accent: #1c7c54; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(120% 90% at 50% 0%, #f1efea 0%, var(--bg) 60%, #dddad3 100%) fixed;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .top {
+    position: sticky; top: 0; z-index: 5; height: 64px; padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 14px;
+    background: rgba(236,234,229,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .mark { font-weight: 700; letter-spacing: -.02em; font-size: 17px; }
+  .mark i { font-style: normal; color: var(--accent); }
+  .back { font-weight: 500; }
+  .back:hover { color: var(--accent); }
+  main { width: min(1120px, 88vw); margin: 48px auto 96px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .num { font-size: 15px; font-weight: 600; color: var(--accent); }
+  h1 { margin: 6px 0 0; font-size: 52px; line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+  .head p { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.45; color: #3c3e41; }
+  video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; background: #eef1f5;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 1.2em 3em rgba(0,0,0,.12);
+  }
+  .tag { margin-top: 18px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .tag span:last-child { color: var(--mute); }
+  @media (max-width: 720px) {
+    .top { padding: 0 18px; }
+    .head { flex-direction: column; align-items: flex-start; }
+    h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <a class="back" href="../">← All work</a>
+</header>
+<main>
+  <div class="head">
+    <div>
+      <span class="num">03</span>
+      <h1>Foresight</h1>
+    </div>
+    <p>Where testing and audit results are shifting across a supply chain.</p>
+  </div>
+  <video src="showreel.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <div class="tag"><span>Supply chain · Web</span><span>Showreel · 38s</span></div>
+</main>
+</body>
+</html>
