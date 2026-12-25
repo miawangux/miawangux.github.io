@@ -87,6 +87,11 @@
   .tile.empty { display: grid; place-items: center; }
   .tile.empty::before { content: ""; position: absolute; inset: 7%; border: 1px dashed rgba(255,255,255,.28); border-radius: 10px; }
   .tile.empty span { position: relative; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .tile.soon span {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: #fff;
+    background: rgba(10,8,24,.28); text-shadow: 0 2px 18px rgba(0,0,0,.45);
+  }
   .tile.bleed img { left: 9%; top: 15%; width: 122%; }
   .tile.phone img { left: 50%; top: 11%; width: 34%; margin-left: -17%; border-radius: 22px; }
   .tile.whole img { left: 8%; top: 50%; width: 84%; translate: 0 -50%; }
@@ -195,7 +200,7 @@
     </div>
 
     <div class="card" data-cat="energy">
-      <div class="tile phone g-violet"><img src="home/alphaq.jpg" alt="Alpha Q agent home screen"></div>
+      <div class="tile phone soon g-violet"><img src="home/alphaq-soon.jpg" alt=""><span>Coming soon</span></div>
       <h2>Alpha Q</h2>
       <p>An AI agent that commissions a home battery together with the installer.</p>
       <div class="meta"><span>Energy Company</span><span>App</span></div>
