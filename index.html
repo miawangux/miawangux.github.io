@@ -38,7 +38,9 @@
   }
   .globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
   .globe.live canvas { opacity: 1; }
-  .globe.live img, .globe.live::after { display: none; }
+  /* the still image and its glow only appear if the 3D globe cannot start */
+  .globe img, .globe::after { display: none; }
+  .globe.fallback img, .globe.fallback::after { display: block; }
   .globe::after {   /* soft atmosphere breathing over the rim */
     content: ""; position: absolute; left: 50%; bottom: 22%; width: 70%; height: 60%;
     transform: translateX(-50%); border-radius: 50%;
@@ -52,7 +54,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero h1, .hero .role, .hero .intro { animation: rise .9s var(--ease) both; }
     .hero .role { animation-delay: .08s; } .hero .intro { animation-delay: .16s; }
-    .globe { animation: appear 1.6s ease-out both; }
+    .globe.live, .globe.fallback { animation: appear 1.6s ease-out both; }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
     @keyframes appear { from { opacity: 0; transform: translateY(24px) scale(1.02); } }
   }
@@ -154,7 +156,7 @@
 
 <header class="hero" id="top">
   <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="globe" id="globe"><img src="home/globe.jpg" alt="The Earth seen from above its horizon, with city lights across Asia"><canvas id="earth" aria-hidden="true"></canvas></div>
+  <div class="globe" id="globe"><img data-src="home/globe.jpg" alt="The Earth seen from above its horizon, with city lights across Asia"><canvas id="earth" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <h1>Mia Wang</h1>
     <p class="role">AI product designer</p>
@@ -346,7 +348,10 @@
     new IntersectionObserver(e => { seen = e[0].isIntersecting; kick(); }).observe(box);
     document.addEventListener('visibilitychange', kick);
     size(); renderer.render(scene, cam); box.classList.add('live'); kick();
-  } catch (err) { console.warn('Globe fell back to the still image:', err); }
+  } catch (err) {
+    console.warn('Globe fell back to the still image:', err);
+    const img = box.querySelector('img'); img.src = img.dataset.src; box.classList.add('fallback');
+  }
 </script>
 </body>
 </html>
