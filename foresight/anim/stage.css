@@ -46,3 +46,6 @@ body.rec #ui{display:none}
 .topbar .sep{width:1px;height:16px;background:#DADDE4}
 .topbar .cl{width:38px;height:38px;border-radius:50%;background:#F1F2F7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
 .topbar .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#E9B48A,#B7795A)}
+
+/* 12-25: left menu blurred on request, logo stays */
+.nav .grp,.nav .list{filter:blur(6px)}
