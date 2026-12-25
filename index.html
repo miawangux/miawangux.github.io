@@ -95,6 +95,7 @@
   .tile.bleed img { left: 9%; top: 15%; width: 122%; }
   .tile.phone img { left: 50%; top: 11%; width: 34%; margin-left: -17%; border-radius: 22px; }
   .tile.whole img { left: 8%; top: 50%; width: 84%; translate: 0 -50%; }
+  .tile.layered img { inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
   a.card:hover .tile img { transform: translate(-1.5%, -2%); }
   a.card:hover .tile.whole img { transform: scale(1.03); }
 
@@ -184,13 +185,12 @@
       <p>With all the service data in one place, customers get it back as visual analytics.</p>
       <div class="meta"><span>TIC Service Company</span><span>Web</span></div>
     </a>
-    <!-- PLACEHOLDER document-management: swap the empty tile for a cover image, then turn this <div class="card"> into <a class="card" href="…"> -->
-    <div class="card" data-cat="tic" data-project="document-management">
-      <div class="tile empty g-teal"><span>Cover placeholder</span></div>
-      <h2>Document management</h2>
+    <a class="card" data-cat="tic" data-project="document-management" href="document-management/">
+      <div class="tile layered g-teal"><img src="home/document-management.png" alt="Manage Document screen with an upload dialog and a permission card layered on top"></div>
+      <h2>Document management <span class="go" aria-hidden="true">→</span></h2>
       <p>Retailers share documents with their supply chain, with access set by role.</p>
       <div class="meta"><span>TIC Service Company</span><span>Web</span></div>
-    </div>
+    </a>
     <!-- PLACEHOLDER carbon-emission: swap the empty tile for a cover image, then turn this <div class="card"> into <a class="card" href="…"> -->
     <div class="card" data-cat="tic" data-project="carbon-emission">
       <div class="tile empty g-field"><span>Cover placeholder</span></div>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Management · Quality Connect | Mia Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1f1d; --ink-2:#4a524e; --ink-3:#7b8580;
+    --line:#E4E8E6; --soft:#F6F8F7; --soft-2:#EEF1F0;
+    --brand:#0e7c66; --brand-ink:#0a5a4a; --tint:#eff6f3;
+    --r-lg:28px; --r-md:20px;
+    --font:"Outfit","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--font);color:var(--ink);background:#fff;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* top bar (same as other case pages) */
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .top .mark{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .top .mark i{font-style:normal;color:var(--brand)}
+  .top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .top nav a{color:var(--ink-2);text-decoration:none}
+  .top nav a:hover,.top nav a.on{color:var(--ink)}
+  .top nav a.lang{font-size:13px;color:var(--ink-3);border:1px solid #E4E8E6;border-radius:999px;padding:4px 12px}
+  @media (max-width:640px){.top nav a.lang{display:none}}
+
+  /* hero */
+  .hero-bg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;background:linear-gradient(#F6F8F7,#fff 80%)}
+  .hero{padding:56px 0 56px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .badge b{padding:3px 10px;border-radius:999px;background:var(--soft-2);color:var(--ink);font-weight:500;font-size:13px}
+  .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:26px 0 22px}
+  .hero .lede{font-size:19px;color:var(--ink-2);max-width:860px;margin:0 auto 48px}
+  .shot-frame{max-width:1120px;margin:0 auto;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,30,28,.10)}
+  .shot-frame img{border-radius:16px;border:1px solid var(--line)}
+  .shot-frame.bare{max-width:1180px;padding:0;border:0;background:none;border-radius:32px;box-shadow:0 0 0 1px var(--line)}
+  .shot-frame.bare img{border:0;border-radius:32px;display:block;width:100%}
+
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:28px 0 100px}
+  .meta div{padding:0 26px;border-left:1px solid var(--line)}
+  .meta div:first-child{border-left:none;padding-left:0}
+  .meta dt{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .meta dd{font-size:16px;line-height:1.6}
+
+  /* sections */
+  .sec{margin-bottom:120px}
+  .pill{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--soft-2);color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.4}
+  .sec h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 20px}
+  .sec h3{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin:0 0 12px}
+  .sec p{color:var(--ink-2);margin-bottom:14px}
+  .sec p b{color:var(--ink);font-weight:500}
+  ul.dots{list-style:none;margin:4px 0 16px}
+  ul.dots li{position:relative;padding-left:20px;color:var(--ink-2);margin-bottom:6px}
+  ul.dots li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center}
+  figure{margin:0}
+  figcaption{font-size:14px;color:var(--ink-3);margin-top:12px}
+  .img{border-radius:14px;border:1px solid var(--line);background:#F4F5F8}
+  .stage{background:var(--soft);border-radius:var(--r-lg);padding:32px}
+  .stage .img{box-shadow:0 14px 40px rgba(20,40,32,.10)}
+
+  /* 02 mind map */
+  .map{display:grid;grid-template-columns:minmax(0,.8fr) 40px minmax(0,3fr);gap:16px;align-items:stretch;margin:28px 0 44px}
+  .map .col-h{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:10px}
+  .map .old{display:flex;flex-direction:column}
+  .map .old .box{background:#fff;border:1px dashed #C9D0CD;border-radius:16px;padding:16px 18px;margin-bottom:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+  .map .old .box b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+  .map .arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:24px}
+  .map .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .map .role{background:#fff;border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .map .role h4{font-size:17px;font-weight:500;margin-bottom:10px}
+  .map .role ul{list-style:none;flex:1}
+  .map .role li{font-size:14.5px;line-height:1.5;color:var(--ink-2);padding:5px 0;border-top:1px solid #EEF1F0}
+  .map .role .to{margin-top:12px;font-size:13px;font-weight:500;color:var(--brand-ink);background:var(--tint);border-radius:8px;padding:6px 10px}
+  .refs{display:grid;grid-template-columns:1.6fr 1fr .62fr;gap:16px;align-items:start}
+  .refs .img{width:100%;height:240px;object-fit:cover;object-position:left top;background:#fff}
+
+  /* 03 flow */
+  .flow{position:relative;padding:72px 0 76px}
+  .flow::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#F3F5F4;z-index:-1}
+  .flow .pill{background:#fff}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+  .steps>li{position:relative;background:#fff;border-radius:var(--r-md);padding:12px 12px 18px;display:flex;flex-direction:column}
+  .steps .art{position:relative;background:#F6F8F7;border-radius:14px;margin-bottom:16px}
+  .steps>li:not(:last-child) .art::after{content:"";position:absolute;right:-24px;top:50%;margin-top:-5px;width:8px;height:8px;border-top:2px solid #AEB6B2;border-right:2px solid #AEB6B2;transform:rotate(45deg);z-index:2}
+  .steps .art svg{display:block;width:100%;height:auto}
+  .steps .txt{padding:0 10px;display:flex;flex-direction:column;flex:1}
+  .steps .n{font-size:13px;color:var(--ink-3);letter-spacing:.06em}
+  .steps h4{font-size:18px;font-weight:500;line-height:1.3;margin-top:2px}
+  .steps .where{display:inline-block;align-self:flex-start;font-size:12px;font-weight:500;color:var(--brand-ink);background:var(--tint);border-radius:6px;padding:2px 8px;margin:8px 0 12px}
+  .steps ul{list-style:none;border-top:1px solid #EEF1F0}
+  .steps ul li{all:unset;display:block;font-size:14.5px;line-height:1.5;color:var(--ink-2);padding:7px 0;border-bottom:1px solid #EEF1F0}
+  .gate{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:var(--ink-3)}
+  .gate span{flex:1;height:1px;background:repeating-linear-gradient(90deg,#B9C1BD 0 6px,transparent 6px 12px)}
+
+  /* 04 design points */
+  .pt{margin-top:64px}
+  .pt:first-of-type{margin-top:8px}
+  .pt .k{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:6px;display:block}
+  .tiers{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+  .tiers span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+  .tiers span b{color:var(--ink);font-weight:500;margin-right:6px}
+  .pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:26px}
+  .pair .sub{display:grid;gap:14px}
+  .seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;align-items:start}
+  .seq figcaption b{color:var(--ink);font-weight:500;margin-right:6px}
+
+  .fx-hint{font-size:14px;color:var(--ink-3);margin:22px 0 14px}
+  .fx-stage{background:var(--soft);border-radius:var(--r-lg);padding:24px}
+  .fx-stage iframe{display:block;width:100%;aspect-ratio:1200/640;border:0}
+
+  /* 05 now / later */
+  .nl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .nl .card{border-radius:var(--r-md);padding:26px 28px}
+  .nl .now{background:var(--soft)}
+  .nl .later{border:1px dashed #C9D0CD}
+  .nl h4{font-size:15px;font-weight:500;color:var(--ink-3);letter-spacing:.04em;margin-bottom:12px}
+  .nl li{list-style:none;font-size:16px;line-height:1.6;padding:9px 0;border-top:1px solid var(--line)}
+  .nl .later li{color:var(--ink-2)}
+
+  /* next / contact */
+  .next{display:grid;grid-template-columns:1.1fr 1fr;background:var(--soft);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;margin:24px 0 90px}
+  .next .t{padding:44px}
+  .next h3{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:16px 0 12px}
+  .next p{color:var(--ink-2)}
+  .next .go{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
+  .next .nimg{background:#ECEFEE;display:flex;align-items:center;justify-content:center;padding:28px}
+  .next .nimg img{border-radius:12px;box-shadow:0 14px 40px rgba(20,40,32,.14)}
+  .contact{text-align:center;padding:80px 24px 100px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+  .contact p{color:var(--ink-2);margin-bottom:26px}
+  .contact a{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
+  footer{padding:24px 40px 40px;font-size:13px;color:var(--ink-3);text-align:center}
+
+  @media (max-width:1100px){
+    .map{grid-template-columns:1fr}.map .arrow{transform:rotate(90deg)}
+    .map .roles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps .art::after{display:none}
+  }
+  @media (max-width:860px){
+    .wrap,.top-in{padding:0 20px}
+    .two,.pair,.seq,.nl,.next,.refs{grid-template-columns:1fr}
+    .meta{grid-template-columns:repeat(2,1fr)} .meta div:nth-child(3){border-left:none;padding-left:0} .meta div{margin-bottom:14px}
+    .map .roles,.steps{grid-template-columns:1fr}
+  }
+  /* 02 analysis */
+  .stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+  .story{background:var(--soft);border-radius:var(--r-md);padding:22px 22px 24px}
+  .story .av{width:56px;height:56px;border-radius:50%;overflow:hidden;display:block;margin-bottom:14px}
+  .story .av svg{display:block;width:100%;height:100%}
+  .story h4{font-size:17px;font-weight:500;margin-bottom:8px}
+  .sec .story p{font-size:15px;line-height:1.7;margin:0}
+  .extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+  .xc{background:#fff;border-radius:var(--r-md);padding:24px 26px;display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:center}
+  .xc svg{display:block;width:100%;height:auto}
+  .xc h4{font-size:17px;font-weight:500;margin-bottom:8px}
+  .sec .xc p{font-size:15px;line-height:1.7;margin:0}
+  .defs{list-style:none}
+  .defs li{font-size:15px;line-height:1.6;color:var(--ink-2);padding:5px 0;border-top:1px solid #EEF1F0}
+  .defs li b{color:var(--ink);font-weight:500;margin-right:8px}
+  .orig{margin:8px 0 40px}
+  .og{display:grid;grid-template-columns:.94fr 2.28fr;gap:16px;align-items:start;margin-top:4px}
+  .og .img{background:#2C2B2D}
+  @media (max-width:1100px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.extra{grid-template-columns:1fr}}
+  @media (max-width:860px){.stories,.og{grid-template-columns:1fr}.xc{grid-template-columns:96px minmax(0,1fr);gap:16px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a class="on" href="../#work">Work</a>
+    <a href="#" data-todo="resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="zh.html">中文</a>
+  </nav>
+</div></header>
+<div class="hero-bg"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge"><b>Case study</b>Quality Connect · Document Management</span>
+    <h1>Document Management</h1>
+    <p class="lede">Using the supply chains retailers have already built on the platform to offer document management as a value-added service</p>
+    <div class="shot-frame bare"><img src="img/cover-layered.png" alt="The document list with the upload dialog, the add-supplier dialog and a permission-level card layered on top"></div>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Lead designer</dd></div>
+    <div><dt>Timeline</dt><dd>2025</dd></div>
+    <div><dt>Platform</dt><dd>Web · B2B</dd></div>
+    <div><dt>Status</dt><dd>Launched</dd></div>
+  </dl>
+
+  <!-- 01 -->
+  <section class="sec" id="background">
+    <div class="two">
+      <div>
+        <span class="pill">01 · Background</span>
+        <h2>Retailers need every party in their supply chain to follow the same requirements</h2>
+        <p>Retailers require their suppliers, factories and third-party service providers to follow one set of standards: testing specifications, protocols, request forms and training materials. These files have to go from the retailer to every party in the supply chain, and only to the people who should see them.</p>
+        <p>Retailers have already built these suppliers, factories and third parties into their own supply chain on the platform. The document feature sits on top of that supply chain as a value-added service.</p>
+        <p>The old system did have document features, but they were split across two places and two different tools. The interface was more than ten years old: a single table with category, description and whether suppliers could see the file (Y / N). Permissions were coarse, and retailers had no way to control who on their own team could upload or delete.</p>
+        <p>This project rebuilt the feature on the new platform. The product goals were:</p>
+        <ul class="dots">
+          <li>Let retailers share documents with their supply chain</li>
+          <li>Make sure every party in the supply chain follows the same requirements</li>
+        </ul>
+        <p>It is a paid feature, and suppliers and third parties sign in to use it too.</p>
+      </div>
+      <figure>
+        <img class="img" src="img/old-documents-blur.jpg" alt="The Documents page in the old system (blurred): one table listing category, description and whether suppliers can see the file">
+        <figcaption>The Documents page in the old system</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="mapping">
+    <span class="pill">02 · Analysis</span>
+    <h2>Stakeholder needs analysis</h2>
+
+    <div class="pt">
+      <span class="k">2.1</span>
+      <h3>Goals and roles first</h3>
+      <p>Four roles are involved. I wrote down the product goals first, then one user story for each role. The flow and the screens all grew from these.</p>
+      <div class="stories"><div class="story"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="st0"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#st0)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><h4>Platform Admin</h4><p><b>As</b> a platform admin, <b>I want to</b> enable Document for a retailer and set its storage and document types, <b>so that</b> the retailer can hand the feature to its own document staff.</p></div><div class="story"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="st1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#st1)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M87 104 C82 64,154 64,149 104 L152 140 C140 146,135 132,135 120 L101 120 C101 132,96 146,84 140 Z" fill="#3B2F2A"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#1F2A37"/><path d="M105 152 L118 180 L131 152 Z" fill="#fff"/><path d="M105 152 L114 190 M131 152 L122 190" stroke="#3A4656" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M91 100 C94 70,144 68,145 100 C132 86,114 84,91 100 Z" fill="#3B2F2A"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><h4>Retailer Admin</h4><p><b>As</b> a retailer admin, <b>I want to</b> control who in my company can use Document, <b>so that</b> only the people I choose can access these files.</p></div><div class="story"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="st2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#st2)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><circle cx="118" cy="70" r="12" fill="#4A3428"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#D98C6A"/><path d="M104 153 L118 186 L132 153 Z" fill="#F6F1EA"/><path d="M104 153 L116 210 M132 153 L120 210" stroke="#C07554" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#EDBE9C"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#EDBE9C"/><path d="M91 104 C88 72,148 70,145 104 C142 90,132 82,118 82 C104 82,94 90,91 104 Z" fill="#4A3428"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(-10 150 186)"><path d="M132 172 h12 l3 4 h20 v26 h-35 Z" fill="#E9B44C"/><rect x="132" y="178" width="35" height="24" rx="2" fill="#F2C35B"/></g></g></g></svg></i><h4>Retailer Document Staff</h4><p><b>As</b> document staff, <b>I want to</b> manage my company&rsquo;s documents and who can access them, <b>so that</b> I can upload and delete files and assign them to suppliers, factories and third parties.</p></div><div class="story"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="st3"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#st3)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><h4>Supplier / Factory / Third party</h4><p><b>As</b> a supplier, <b>I want to</b> download the files the retailer shares with me, <b>so that</b> I know what the retailer requires.</p></div></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">2.2</span>
+      <h3>Breaking down the old features by role</h3>
+    <p>Next, I put the two old document features and what the new platform needed into one map and split them by role: who enables it, who grants permissions, who uploads, who views. After the split, every piece had an existing home on the platform: enabling went into the platform admin&rsquo;s Admin Setting, permissions into the Authority Management customers already used, and uploading and viewing into a new Document page.</p>
+
+    <div class="map" role="img" aria-label="Two old document features split across four roles on the new platform">
+      <div class="old">
+        <div class="col-h">Old system</div>
+        <div class="box"><b>Document feature A</b>A standalone folder tool that stored files by directory</div>
+        <div class="box"><b>Document feature B</b>A document table inside the requirements module</div>
+      </div>
+      <div class="arrow">→</div>
+      <div>
+        <div class="col-h">New platform · split by role</div>
+        <div class="roles">
+          <div class="role"><h4>Platform Admin</h4><ul><li>Enable Document for a retailer</li><li>Set the storage limit</li><li>Maintain document types</li></ul><div class="to">Admin Setting</div></div>
+          <div class="role"><h4>Retailer Admin</h4><ul><li>View</li><li>Upload / edit</li><li>Delete</li></ul><div class="to">Authority Management</div></div>
+          <div class="role"><h4>Retailer Document Staff</h4><ul><li>Upload several files at once</li><li>Type and description</li><li>Choose which suppliers can see it</li><li>Delete, sort, search</li><li>Check remaining storage</li></ul><div class="to">Document page</div></div>
+          <div class="role"><h4>Supplier / Factory / Third party</h4><ul><li>View files by retailer</li><li>Search, download</li></ul><div class="to">Document page</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="orig">
+      <span class="k">Original analysis boards</span>
+      <div class="og">
+        <figure><img class="img" src="img/board-background.jpg" alt="Original board: Business Background, with the goals and user stories for the four roles"><figcaption>Business Background: goals and user stories for the four roles</figcaption></figure>
+        <figure><img class="img" src="img/board-workflow.jpg" alt="Original board: Workflow, with the four-step flow and each role&rsquo;s actions"><figcaption>Workflow: the four-step flow and each role&rsquo;s actions</figcaption></figure>
+      </div>
+    </div>
+    <p>I also looked at upload and document library pages in several kinds of products, focusing on two questions: how to set each file separately when uploading many at once, and how to find files once there are a lot of them.</p>
+    <div class="refs">
+      <figure><img class="img" src="img/ref-wire.jpg" alt="Early wireframe: document list and add-document dialog"><figcaption>Early wireframe: list → drag-and-drop upload → fill in row by row</figcaption></figure>
+      <figure><img class="img" src="img/ref-upload.jpg" alt="Reference: one row per file on the upload page, each with its own type"><figcaption>Reference: one row per file on upload, each with its own type</figcaption></figure>
+      <figure><img class="img" src="img/ref-tree.jpg" alt="Reference: a structure tree with hierarchy and permission tags"><figcaption>Reference: hierarchy and permission tags</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
+  <!-- 02.3 -->
+  <section class="sec flow" id="flow">
+    <span class="k">2.3</span>
+    <h3>Mapping the flow: each layer unlocks the next</h3>
+    <p>Until a layer is switched on, the layer below it has no way in.</p>
+    <ol class="steps">
+      <li><div class="art"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Platform admin: enables Document and sets storage"><g transform="translate(-22 0)"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><g transform="rotate(-3 243 110)"><rect x="178" y="46" width="130" height="128" rx="12" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><text x="190" y="70" font-size="11.5" font-weight="600" fill="#1b1f1d" text-anchor="start" font-family="Outfit,sans-serif">Document</text><rect x="272" y="60" width="24" height="13" rx="6.5" fill="#0e7c66"/><circle cx="289.5" cy="66.5" r="4.5" fill="#fff"/><text x="190" y="96" font-size="9.5" font-weight="400" fill="#7B8580" text-anchor="start" font-family="Outfit,sans-serif">Storage</text><rect x="190" y="102" width="106" height="6" rx="3" fill="#E7EBE9"/><rect x="190" y="102" width="22" height="6" rx="3" fill="#0e7c66"/><text x="190" y="121" font-size="9.5" font-weight="500" fill="#1b1f1d" text-anchor="start" font-family="Outfit,sans-serif">1 GB / 5 GB</text><rect x="190" y="136" width="48" height="18" rx="9" fill="#EEF1F0"/><text x="214" y="148.5" font-size="9" font-weight="400" fill="#4a524e" text-anchor="middle" font-family="Outfit,sans-serif">Training</text><rect x="242" y="136" width="54" height="18" rx="9" fill="#EEF1F0"/><text x="269" y="148.5" font-size="9" font-weight="400" fill="#4a524e" text-anchor="middle" font-family="Outfit,sans-serif">Protocol</text></g></svg></div><div class="txt"><span class="n">01</span><h4>Platform Admin</h4><span class="where">Admin Setting</span>
+        <ul><li>Enable Document for a retailer</li><li>Set storage: 1 GB by default, up to 5 GB</li><li>Manage document types</li></ul></div></li>
+      <li><div class="art"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retailer admin: grants staff one of three levels"><g transform="translate(-22 0)"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M87 104 C82 64,154 64,149 104 L152 140 C140 146,135 132,135 120 L101 120 C101 132,96 146,84 140 Z" fill="#3B2F2A"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#1F2A37"/><path d="M105 152 L118 180 L131 152 Z" fill="#fff"/><path d="M105 152 L114 190 M131 152 L122 190" stroke="#3A4656" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#F2C9A8"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#F2C9A8"/><path d="M91 100 C94 70,144 68,145 100 C132 86,114 84,91 100 Z" fill="#3B2F2A"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><g transform="rotate(3 243 110)"><rect x="178" y="46" width="130" height="128" rx="12" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><text x="190" y="68" font-size="11.5" font-weight="600" fill="#1b1f1d" text-anchor="start" font-family="Outfit,sans-serif">Authority</text><circle cx="197" cy="90" r="7" fill="#C9D3EE"/><rect x="210" y="87" width="32" height="6" rx="3" fill="#E7EBE9"/><rect x="248" y="82" width="50" height="16" rx="8" fill="#EEF1F0"/><text x="273" y="93.5" font-size="9" font-weight="500" fill="#4a524e" text-anchor="middle" font-family="Outfit,sans-serif">Viewer</text><circle cx="197" cy="116" r="7" fill="#F3D2B8"/><rect x="210" y="113" width="32" height="6" rx="3" fill="#E7EBE9"/><rect x="248" y="108" width="50" height="16" rx="8" fill="#DDF3EE"/><text x="273" y="119.5" font-size="9" font-weight="500" fill="#0e7c66" text-anchor="middle" font-family="Outfit,sans-serif">Editor</text><circle cx="197" cy="142" r="7" fill="#CFE3C9"/><rect x="210" y="139" width="32" height="6" rx="3" fill="#E7EBE9"/><rect x="248" y="134" width="50" height="16" rx="8" fill="#0e7c66"/><text x="273" y="145.5" font-size="9" font-weight="500" fill="#fff" text-anchor="middle" font-family="Outfit,sans-serif">Manager</text></g></svg></div><div class="txt"><span class="n">02</span><h4>Retailer Admin</h4><span class="where">Authority Management</span>
+        <ul><li>Choose who can use Document</li><li>Grant Viewer / Editor / Manager</li></ul></div></li>
+      <li><div class="art"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Document staff: uploads files and sets supplier access"><g transform="translate(-22 0)"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><circle cx="118" cy="70" r="12" fill="#4A3428"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#D98C6A"/><path d="M104 153 L118 186 L132 153 Z" fill="#F6F1EA"/><path d="M104 153 L116 210 M132 153 L120 210" stroke="#C07554" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#EDBE9C"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#EDBE9C"/><path d="M91 104 C88 72,148 70,145 104 C142 90,132 82,118 82 C104 82,94 90,91 104 Z" fill="#4A3428"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(-10 150 186)"><path d="M132 172 h12 l3 4 h20 v26 h-35 Z" fill="#E9B44C"/><rect x="132" y="178" width="35" height="24" rx="2" fill="#F2C35B"/></g></g><g transform="rotate(-3 243 110)"><rect x="178" y="46" width="130" height="128" rx="12" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><rect x="190" y="58" width="106" height="40" rx="8" fill="#F6F8F7" stroke="#B9C1BD" stroke-dasharray="4 3"/><path d="M243 88 v-18 M236 76 l7 -7 l7 7" stroke="#0e7c66" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="190" y="110" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="114" width="52" height="6" rx="3" fill="#E7EBE9"/><rect x="272" y="110" width="24" height="13" rx="6.5" fill="#0e7c66"/><circle cx="289.5" cy="116.5" r="4.5" fill="#fff"/><rect x="190" y="132" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="136" width="52" height="6" rx="3" fill="#E7EBE9"/><rect x="272" y="132" width="24" height="13" rx="6.5" fill="#D3D9D6"/><circle cx="278.5" cy="138.5" r="4.5" fill="#fff"/><rect x="190" y="154" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="158" width="52" height="6" rx="3" fill="#E7EBE9"/><rect x="272" y="154" width="24" height="13" rx="6.5" fill="#0e7c66"/><circle cx="289.5" cy="160.5" r="4.5" fill="#fff"/></g></svg></div><div class="txt"><span class="n">03</span><h4>Document Staff</h4><span class="where">Manage Document</span>
+        <ul><li>Upload files, set type and description</li><li>Choose which suppliers can see each file</li><li>Edit, delete, check storage</li></ul></div></li>
+      <li><div class="art"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Supplier: views and downloads files by retailer"><g transform="translate(-22 0)"><ellipse cx="118" cy="214" rx="74" ry="10" fill="#E9EDEB"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><g transform="rotate(3 243 110)"><rect x="178" y="46" width="130" height="128" rx="12" fill="#fff" stroke="#DDE2E0" stroke-width="1.2" filter="drop-shadow(0 8px 14px rgba(20,40,32,.10))"/><rect x="190" y="58" width="56" height="18" rx="9" fill="#EEF1F0"/><text x="218" y="70.5" font-size="9" font-weight="500" fill="#4a524e" text-anchor="middle" font-family="Outfit,sans-serif">Client A</text><rect x="190" y="90" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="94" width="60" height="6" rx="3" fill="#E7EBE9"/><path d="M290 91 v8 M286 95 l4 4 l4 -4 M285 103 h10" stroke="#0e7c66" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="190" y="116" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="120" width="60" height="6" rx="3" fill="#E7EBE9"/><path d="M290 117 v8 M286 121 l4 4 l4 -4 M285 129 h10" stroke="#0e7c66" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="190" y="142" width="11" height="14" rx="2" fill="#DDF3EE" stroke="#0e7c66" stroke-width="1"/><rect x="207" y="146" width="60" height="6" rx="3" fill="#E7EBE9"/><path d="M290 143 v8 M286 147 l4 4 l4 -4 M285 155 h10" stroke="#0e7c66" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="txt"><span class="n">04</span><h4>Supplier / Factory</h4><span class="where">Manage Document</span>
+        <ul><li>See only files shared with them</li><li>Filter by retailer, type and date</li><li>Search and download</li></ul></div></li>
+    </ol>
+    <div class="gate"><span></span>Each step unlocks the next<span></span></div>
+    <div class="extra">
+      <div class="xc"><div class="xa"><svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three nested levels: Manager contains Editor, Editor contains Viewer"><circle cx="80" cy="80" r="76" fill="#DDEFEA"/><circle cx="80" cy="92" r="54" fill="#B5DDD2"/><circle cx="80" cy="104" r="32" fill="#0e7c66"/><text x="80" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="Outfit,sans-serif">Viewer</text><text x="80" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="#0a5a4a" font-family="Outfit,sans-serif">Editor</text><text x="80" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#0a5a4a" font-family="Outfit,sans-serif">Manager</text></svg></div><div><h4>Three levels, each containing the one below</h4><ul class="defs"><li><b>Viewer</b>Can only view; cannot add, edit or delete</li><li><b>Editor</b>Can upload new documents and edit existing ones, but cannot delete</li><li><b>Manager</b>Everything an Editor can do, plus delete: owns a document&rsquo;s whole lifecycle</li></ul></div></div>
+      <div class="xc"><div class="xa"><svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The retailer&rsquo;s supply chain: document staff tick suppliers from the existing list"><g stroke="#C9D3CF" stroke-width="1.5"><path d="M80 44 L28 112"/><path d="M80 44 L62 124"/><path d="M80 44 L100 124"/><path d="M80 44 L134 112"/></g><path d="M80 44 L62 124 M80 44 L134 112" stroke="#0e7c66" stroke-width="2"/><circle cx="80" cy="36" r="20" fill="#1F2A37"/><text x="80" y="40" text-anchor="middle" font-size="10" font-weight="600" fill="#fff" font-family="Outfit,sans-serif">CA</text><circle cx="28" cy="116" r="13" fill="#fff" stroke="#C9D3CF" stroke-width="1.5"/><circle cx="62" cy="128" r="13" fill="#0e7c66"/><circle cx="100" cy="128" r="13" fill="#fff" stroke="#C9D3CF" stroke-width="1.5"/><circle cx="134" cy="116" r="13" fill="#0e7c66"/><path d="M56.5 128 l4 4 l7 -8 M128.5 116 l4 4 l7 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>The supplier list comes from the existing supply chain</h4><p>A retailer&rsquo;s suppliers, factories and third parties are already set up in its supply chain on the platform. When document staff upload a file, they tick which suppliers can see it straight from this list, with nothing to re-enter.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="design">
+    <span class="pill">03 · Design</span>
+    <h2>Four key design decisions</h2>
+
+    <div class="pt">
+      <span class="k">3.1</span>
+      <h3>Platform admins enable it per company, with storage and types set together</h3>
+      <p>Document is a value-added service, so not every retailer has it. In Admin Setting → Module Activation, platform admins see every client company and which modules each one has. They open a company and switch Document on; only then do the storage and document type settings appear below.</p>
+      <p>Storage defaults to 1 GB and can be raised to match the contract. Document types are picked from a platform-wide type library, and retailers can only choose from those when they upload. The library itself lives on the Document Type page: add, rename, deactivate, with an inline warning for duplicate names. Turning Document off asks for confirmation.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a0-enable-en.html" title="Platform admin: find the company, switch Document on, set storage and types, maintain the type library" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.2</span>
+      <h3>Three permission levels, added to the existing Authority Management</h3>
+      <p>Permissions inside the retailer come in three levels, each containing the one below.</p>
+      <p>Customers already assign module permissions to their staff in My Company → Authority Management, so the three Document levels became three new columns in that table instead of a separate setup. On the same document list, a Viewer only sees Download, an Editor also gets Upload and Edit, and a Manager adds Delete.</p>
+      <p class="fx-hint">Click a level in the animation to see how the page on the right changes.</p>
+      <div class="fx-stage"><iframe src="anim/a1-authority-en.html" title="Three Document levels: tick on the left, the page on the right follows" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.3</span>
+      <h3>Set everything at upload</h3>
+      <p>Users can drag in several files at once. Each file gets its own row in one dialog, where they pick a type, write a description and switch Supplier Access on or off, then submit once. After upload, the type, description and supplier access can still be changed file by file.</p>
+      <p>Remaining storage is shown on the page, with a warning when it is nearly full. The document types are the ones the platform admin picked when enabling the feature; retailers choose from a dropdown, so files stay consistently categorised within each retailer.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a2-upload-en.html" title="Upload dialog: drag in files, set each row, submit once" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.4</span>
+      <h3>Choosing which suppliers can see a file</h3>
+      <p>With Supplier Access on, document staff add suppliers in Supplier Visibility: search by company name or select all, see the chosen suppliers listed on the right, and get an empty state when nothing matches.</p>
+      <p>On the supplier side, the document list only shows files shared with them. A supplier may serve several retailers, so the list has a Retailer column and can be filtered by retailer, document type and modified date.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a3-supplier-en.html" title="Supplier access: document staff pick suppliers, and suppliers filter by retailer" loading="lazy"></iframe></div>
+    </div>
+  </section>
+
+  <a class="next" href="../service-line/">
+    <div class="t">
+      <span class="pill">Next · Case study</span>
+      <h3>One platform for TIC quality services</h3>
+      <p>Order tracking, review and corrective actions on one platform, with several service lines sharing one framework.</p>
+      <span class="go">Read case study →</span>
+    </div>
+    <div class="nimg"><img src="img/fig-heroscreen.jpg" alt="Quality Connect · Track Service"></div>
+  </a>
+
+</main>
+
+<section class="contact" id="contact">
+  <h2>Interested in working together?</h2>
+  <p>Feel free to reach out about a project or a role.</p>
+  <a href="mailto:Miawang1111@outlook.com">Miawang1111@outlook.com</a>
+</section>
+<footer>© 2026 Mia Wang</footer>
+
+<script>
+  (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>

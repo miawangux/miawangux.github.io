@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Admin Setting · enable Document for a client company</title>
+<!-- Animated widget for the Document Management case study. Redrawn from the Admin Setting designs; names are fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0}
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  #lv{position:absolute;left:0;top:0;width:1200px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .lvb{height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s}
+  .lvb em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .lvb:hover{border-color:var(--ink3)}
+  .lvb.done{border-color:var(--teal);color:var(--ink)} .lvb.done em{background:var(--teal);color:#fff}
+  .lvb.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.05)} .lvb.on em{background:#5FE0DA;color:var(--ink)}
+  .sep{width:28px;height:2px;border-radius:1px;background:#D3D9D6;transition:background .25s} .sep.done{background:var(--teal)}
+
+  .card{position:absolute;left:0;top:84px;width:1200px;height:556px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05);padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px} .ph b{font-size:17px;font-weight:600}
+  .win{position:relative;height:466px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:52px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:30px;height:7px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 6px #575C72}
+  .nv u.lg{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:52px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)} .usr .av{width:20px;height:20px}
+  .pg{position:absolute;left:66px;right:14px;top:46px;bottom:14px;background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .pg h4{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bar{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:12px}
+  .btn{height:26px;padding:0 12px;border-radius:5px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+  .btn.pri{background:var(--teal);color:#fff} .btn.out{border:1px solid #D7DCE0;color:var(--ink)}
+  .btn.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sto{margin-left:auto;font-size:9.5px;color:var(--ink3);text-align:right}
+  .sto i{display:block;width:130px;height:4px;border-radius:2px;background:#E7EBE9;margin-top:4px;overflow:hidden}
+  .sto i b{display:block;height:100%;background:var(--teal);width:16%;transition:width .8s ease}
+  .lr{display:grid;grid-template-columns:1.4fr 1fr 1.4fr 110px 110px;align-items:center;height:34px;border-bottom:1px solid #F0F2F4;padding:0 8px;white-space:nowrap}
+  .lr.hd{height:28px;background:#F7F8FA;border-bottom:0;color:var(--ink3);font-size:9.5px;border-radius:4px}
+  .lr .n{display:flex;align-items:center;gap:7px;font-weight:500}
+  .lr:not(.hd) .n:before{content:"";width:9px;height:11px;border-radius:2px;border:1.2px solid var(--teal);background:#EAF7F6;flex:none}
+  .lr span{color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+  .lr.new{animation:hl 2.6s ease}
+  @keyframes hl{0%{background:#fff}15%,60%{background:var(--tealBg)}100%{background:#fff}}
+  .tg{display:inline-block;width:20px;height:11px;border-radius:6px;background:#D3D9D6;position:relative;vertical-align:middle;transition:background .2s}
+  .tg:after{content:"";position:absolute;left:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#fff;transition:left .2s}
+  .tg.on{background:var(--teal)} .tg.on:after{left:11px}
+
+
+  #view{transition:opacity .28s}
+  #view.fade{opacity:0}
+  .hc{display:flex;align-items:center;background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  .hc h4{font-size:14px;font-weight:600;margin:0}
+  .tabs2{margin-left:auto;display:flex;gap:18px;font-size:10.5px;color:var(--ink2)}
+  .tabs2 .on{color:var(--tealDk);font-weight:500;box-shadow:0 7px 0 -5px var(--teal)}
+  .bd{background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .bd h5{font-size:12.5px;font-weight:600;margin-bottom:10px}
+  .tb{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .srch{margin-left:auto;width:180px;height:24px;border:1px solid #DDE2E5;border-radius:5px;display:flex;align-items:center;padding:0 8px;color:#B4BBB8;font-size:9.5px}
+  .mr2{display:grid;grid-template-columns:1.2fr .9fr 1fr 1.1fr 1fr .8fr;align-items:center;height:33px;border-bottom:1px solid #F0F2F4;padding:0 8px;border-radius:5px;transition:background .25s}
+  .mr2.hd{height:28px;background:#F7F8FA;border-bottom:0;color:var(--ink3);font-size:9.5px}
+  .mr2 .co{color:var(--tealDk);font-weight:500}
+  .mr2 .ck{color:#6F7A75} .mr2 .no{color:#C3CAC7}
+  .mr2.hov{background:var(--tealBg)}
+  .mr2 .doc{font-weight:600}
+  .mr2.hd .doc{color:var(--ink)}
+  /* detail */
+  .cmp{display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:12px 18px;margin-bottom:10px}
+  .lg2{width:34px;height:34px;border-radius:50%;background:#1F2A37;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .cmp b{font-size:13.5px;font-weight:600;display:block} .cmp small{font-size:9.5px;color:var(--ink3)}
+  .mod{background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .mtop{display:flex;align-items:flex-start;border-bottom:1px solid #EEF0F3;padding-bottom:10px}
+  .mtop b{font-size:12.5px;font-weight:600;border-left:2.5px solid var(--teal);padding-left:8px;line-height:1.1;display:block}
+  .mtop small{display:block;font-size:9.5px;color:var(--ink3);margin-top:5px;padding-left:10px}
+  .en{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--ink2);white-space:nowrap}
+  .sw{width:34px;height:18px;border-radius:9px;background:#C9CFD3;position:relative;transition:background .25s}
+  .sw:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .25s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .sw.on{background:var(--teal)} .sw.on:after{left:18px}
+  .sw.ring{box-shadow:0 0 0 5px rgba(17,163,154,.22)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s,margin .45s}
+  .cards.show{max-height:160px;opacity:1;margin-top:12px}
+  .cd{border:1px solid #E6EAEC;border-radius:8px;padding:12px 14px;min-height:74px;transition:box-shadow .3s}
+  .cd .t{display:flex;font-weight:600;font-size:11px;margin-bottom:10px} .cd .t a{margin-left:auto;color:var(--tealDk);font-weight:500;border-radius:4px;padding:0 4px;transition:background .2s}
+  .cd .t a.press{background:var(--tealBg)}
+  .stg{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:9.5px}
+  .stg i{flex:1;height:4px;border-radius:2px;background:#E7EBE9;position:relative;overflow:hidden}
+  .stg i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:2%;background:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{height:20px;padding:0 8px;border-radius:4px;background:#EEF1F0;font-size:9.5px;display:inline-flex;align-items:center;animation:rin .3s ease both}
+  .muted{color:var(--ink3);font-size:9.5px}
+  .cd.flash{box-shadow:0 0 0 3px rgba(17,163,154,.25)}
+  .foot{position:absolute;left:66px;right:14px;bottom:14px;height:44px;background:#fff;border-radius:10px;display:flex;align-items:center;padding:0 18px;justify-content:space-between}
+  @keyframes rin{from{opacity:0;transform:translateY(5px)}}
+  /* types library */
+  .tr{display:grid;grid-template-columns:1.3fr 1.3fr 1fr .9fr .6fr;align-items:center;height:32px;border-bottom:1px solid #F0F2F4;padding:0 8px}
+  .tr.hd{height:28px;background:#F7F8FA;border-bottom:0;color:var(--ink3);font-size:9.5px}
+  .tr span{color:var(--ink2)} .tr span:first-child{color:var(--ink);font-weight:500}
+  .st{display:inline-flex;align-items:center;gap:6px} .st:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .st.off:before{background:#A9B1AE}
+  .tr .ed{color:var(--tealDk)!important;font-weight:500}
+  .tr.new{animation:hl 2.6s ease}
+  @keyframes hl{0%{background:#fff}15%,60%{background:var(--tealBg)}100%{background:#fff}}
+  /* modals */
+  #ov{position:absolute;inset:0;background:rgba(30,36,48,.38);transition:opacity .3s}
+  .md{position:absolute;left:50%;top:50%;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,30,40,.25);padding:16px 20px 14px;transition:opacity .3s,transform .3s;font-size:10.5px}
+  .md.off,#ov.off{opacity:0;pointer-events:none} .md.off{transform:translateY(10px) scale(.98)}
+  .mh{display:flex;align-items:center;font-size:13px;font-weight:600;margin-bottom:12px} .mh i{margin-left:auto;font-style:normal;color:var(--ink3);font-weight:400}
+  .fl{font-size:9.5px;color:var(--ink2);margin-bottom:5px;font-weight:500}
+  .ip{height:28px;border:1px solid #DDE2E5;border-radius:5px;display:flex;align-items:center;padding:0 0 0 9px;transition:border-color .2s,box-shadow .2s,background .2s}
+  .ip .v{flex:1;color:var(--ink)} .ip .u{height:100%;padding:0 10px;display:flex;align-items:center;background:#F4F6F8;border-left:1px solid #DDE2E5;color:var(--ink2);border-radius:0 5px 5px 0}
+  .ip .c{padding-right:9px;color:#B4BBB8;font-size:9px}
+  .ip.foc{border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,154,.15)}
+  .ip.err{border-color:#D9534F;background:#FDF1F1;box-shadow:none}
+  .ip.foc .v:after{content:"";display:inline-block;width:1px;height:11px;background:var(--ink);margin-left:1px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .em{color:#C9302C;font-size:9.5px;margin-top:6px;max-height:0;overflow:hidden;transition:max-height .25s}
+  .em.show{max-height:20px}
+  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;align-items:center}
+  .mf .cnt{margin-right:auto;color:var(--ink3);font-size:9.5px}
+  .tl{display:grid;grid-template-columns:1fr 14px;gap:8px;margin-top:10px}
+  .ti{display:flex;align-items:center;gap:8px;height:26px}
+  .cb{width:13px;height:13px;border-radius:3px;border:1.4px solid #C3CAC7;flex:none;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .cb.on{background:var(--teal);border-color:var(--teal)} .cb.on:after{content:"";width:6px;height:3px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .cb.pop{animation:pop .4s ease} @keyframes pop{40%{transform:scale(1.35)}}
+  .az{display:flex;flex-direction:column;align-items:center;font-size:8px;color:var(--ink3);line-height:12.4px}
+  .az b{font-weight:600;background:var(--teal);color:#fff;border-radius:3px;width:12px;text-align:center}
+  .sb2{height:28px;padding:0 12px;border-radius:5px;border:1px solid var(--teal);color:var(--tealDk);display:flex;align-items:center;font-size:10px;font-weight:500}
+  #toast{position:absolute;left:50%;top:12px;transform:translate(-50%,-8px);background:#1b1f1d;color:#fff;font-size:10.5px;height:28px;padding:0 14px;border-radius:14px;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .25s,transform .25s;z-index:30}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast:before{content:"";width:6px;height:10px;border-right:2px solid #5FE0DA;border-bottom:2px solid #5FE0DA;transform:rotate(45deg) translateY(-2px);margin-right:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lv">
+    <button class="lvb" data-p="0"><em>1</em>找到公司</button><i class="sep"></i>
+    <button class="lvb" data-p="1"><em>2</em>打开开关</button><i class="sep"></i>
+    <button class="lvb" data-p="2"><em>3</em>设空间和类型</button><i class="sep"></i>
+    <button class="lvb" data-p="3"><em>4</em>维护类型库</button>
+  </div>
+  <div class="card">
+    <div class="ph"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="a1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#a1)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><b>平台管理员给一家零售商开通文档功能</b></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u><u></u><u></u><u></u><u></u><u></u><u class="on"></u></div>
+      <div class="tp"><span id="bc"></span><span class="usr"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="a2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#a2)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i>Quality Connect · Platform Admin</span></div>
+      <div class="pg" style="background:transparent;padding:0" id="view"></div>
+      <div id="toast">Change saved</div>
+      <div id="ov" class="off"></div>
+      <div class="md off" id="mS" style="width:300px;margin:-80px 0 0 -124px">
+        <div class="mh">Manage Storage<i>✕</i></div>
+        <div class="fl">Storage Enabled</div>
+        <div class="ip" id="sIp"><span class="v" id="sV">1</span><span class="u">GB</span></div>
+        <div class="mf"><span class="btn out">Cancel</span><span class="btn pri" id="sSave">Save</span></div>
+      </div>
+      <div class="md off" id="mT" style="width:420px;margin:-170px 0 0 -184px">
+        <div class="mh">Manage Document Type<i>✕</i></div>
+        <div style="display:flex;gap:8px"><div class="ip" style="flex:1;color:#B4BBB8">Search</div><span class="sb2">Search</span></div>
+        <div class="tl"><div id="tList"></div><div class="az" id="az"></div></div>
+        <div class="mf"><span class="cnt" id="tCnt">0 Selected</span><span class="btn out">Cancel</span><span class="btn pri" id="tSave">Save</span></div>
+      </div>
+      <div class="md off" id="mA" style="width:400px;margin:-80px 0 0 -174px">
+        <div class="mh">Add Document Type<i>✕</i></div>
+        <div class="fl">Document Type Name</div>
+        <div class="ip" id="aIp"><span class="v" id="aV"></span><span class="c" id="aC">0/50</span></div>
+        <div class="em" id="aE">⊗ This document type name exists, please try another one.</div>
+        <div class="mf"><span class="btn out">Cancel</span><span class="btn pri" id="aSave">Save</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const CO=[['Client A','1232132187',1,1,1,0],['Client B','5329702010',1,1,1,1],['Client C','7621763921',0,0,0,0],['Client D','1245367172',1,0,1,1],['Client E','4361753711',1,1,1,1],['Client F','3271798031',0,0,0,0],['Client G','8958472782',1,1,0,1]];
+const LIB=['Policy Document','Product Spec Sheet','Program Form','Program Manual','PS&C Alerts','Test Request Forms','Training'];
+const PICK=['Policy Document','Program Manual','Training'];
+const TYPES=[['Training','Active'],['Program Manual','Active'],['Non-TPO Protocols','Active'],['Policy Document','Active'],['Guidance Document','Deactivated'],['Program Form','Deactivated'],['PS&C Alerts','Active']];
+const ck=v=>v?'<span class="ck">✓</span>':'<span class="no">–</span>';
+function vList(){
+  $('#bc').innerHTML='Admin Setting / <b>Module Activation</b>';
+  $('#view').innerHTML=`<div class="hc"><h4>Admin Setting</h4><div class="tabs2"><span class="on">Module Activation</span><span>Document Type</span></div></div>
+  <div class="bd" style="height:338px"><h5>Module Activation</h5><div class="tb"><span class="btn out">Export</span><span class="srch">Search company name / ID</span></div>
+  <div class="mr2 hd"><span>Company Name</span><span>Company ID</span><span>Program Requirement</span><span>TPI · Multiple Upload</span><span>TPI · Self Assessment</span><span class="doc">Document</span></div>
+  ${CO.map(([n,id,a,b,c,d],i)=>`<div class="mr2" ${i===0?'id="rA"':''}><span class="co">${n}</span><span>${id}</span>${ck(a)}${ck(b)}${ck(c)}<span class="doc" ${i===0?'id="dA"':''}>${ck(d)}</span></div>`).join('')}</div>`;
+}
+function vDetail(){
+  $('#bc').innerHTML='Admin Setting / Module Activation / <b>Company Permission Detail</b>';
+  $('#view').innerHTML=`<div class="cmp"><span class="lg2">CA</span><div><b>Client A</b><small>2118 Harbour Rd, Springfield</small></div></div>
+  <div class="mod"><div class="mtop"><div><b>Document</b><small>Allow customers to share documents with their supply chain, so every party follows the same requirements.</small></div><span class="en">Enable This Function:<i class="sw" id="sw"></i></span></div>
+  <div class="cards" id="cards"><div class="cd" id="cS"><div class="t">Storage<a id="sM">Manage</a></div><div class="stg">Storage remaining: <b style="font-weight:500;color:var(--ink)" id="sR">0 GB / 1 GB</b><i></i></div></div>
+  <div class="cd" id="cT"><div class="t">Document Type<a id="tM">Manage</a></div><div id="tBody"><span class="muted">Manage type for client's documents.</span></div></div></div></div>
+  <div class="foot"><span class="btn out">Exit</span><span class="btn pri" id="pSave">Save</span></div>`;
+}
+function vTypes(){
+  $('#bc').innerHTML='Admin Setting / <b>Document Type</b>';
+  $('#view').innerHTML=`<div class="hc"><h4>Admin Setting</h4><div class="tabs2"><span>Module Activation</span><span class="on">Document Type</span></div></div>
+  <div class="bd" style="height:338px"><h5>Document Type</h5><div class="tb"><span class="btn pri" id="addB">Add Document Type</span><span class="srch">Search type name</span></div>
+  <div class="tr hd"><span>Document Type Name</span><span>Last Modified By</span><span>Last Modified</span><span>Status</span><span>Action</span></div><div id="tRows">
+  ${TYPES.map(([n,s])=>`<div class="tr"><span>${n}</span><span>admin@quality-connect.co</span><span>2025-03-18</span><span class="st${s==='Active'?'':' off'}">${s}</span><span class="ed">Edit ···</span></div>`).join('')}</div></div>`;
+}
+function swap(fn,fast){if(fast){fn();return;}$('#view').classList.add('fade');setTimeout(()=>{fn();$('#view').classList.remove('fade');},280);}
+function press(el,fast){if(fast||!el)return;el.classList.add('press');setTimeout(()=>el.classList.remove('press'),260);}
+function modal(id,on){$('#ov').classList.toggle('off',!on);['#mS','#mT','#mA'].forEach(m=>$(m).classList.add('off'));if(on)$(id).classList.remove('off');}
+function toast(fast){if(fast)return;const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1300);}
+function flash(el,fast){if(fast)return;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),900);}
+function typeInto(vId,txt,fast,cId){const v=$(vId);if(fast){v.textContent=txt;if(cId)$(cId).textContent=txt.length+'/50';return;}let k=0;const t=setInterval(()=>{k++;v.textContent=txt.slice(0,k);if(cId)$(cId).textContent=k+'/50';if(k>=txt.length)clearInterval(t);},55);}
+function renderLib(){ $('#tList').innerHTML=LIB.map(n=>`<div class="ti"><i class="cb" data-n="${n}"></i>${n}</div>`).join('');
+  $('#az').innerHTML='GHIJKLMNOPQRST'.split('').map(c=>c==='P'?`<b>${c}</b>`:c).join('<br>');$('#tCnt').textContent='0 Selected';}
+function reset(){modal(null,false);$('#toast').classList.remove('show');$('#sV').textContent='1';$('#sIp').className='ip';$('#aV').textContent='';$('#aC').textContent='0/50';$('#aIp').className='ip';$('#aE').classList.remove('show');renderLib();vList();}
+let sel=0;
+const S=[
+ [900,f=>{$('#rA').classList.add('hov');},0],
+ [800,f=>swap(vDetail,f),0],
+ [1300,f=>{const s=$('#sw');s.classList.add('on');if(!f){s.classList.add('ring');setTimeout(()=>s.classList.remove('ring'),600);}},1],
+ [350,f=>$('#cards').classList.add('show'),1],
+ [1500,f=>{press($('#sM'),f);modal('#mS',true);},2],
+ [700,f=>{$('#sIp').classList.add('foc');$('#sV').textContent='';},2],
+ [350,f=>typeInto('#sV','3',f),2],
+ [800,f=>{$('#sIp').classList.remove('foc');press($('#sSave'),f);},2],
+ [250,f=>{modal(null,false);$('#sR').textContent='0 GB / 3 GB';flash($('#cS'),f);toast(f);},2],
+ [1500,f=>{press($('#tM'),f);modal('#mT',true);},2],
+ ...PICK.map((n,i)=>[i?380:800,f=>{const c=$(`#tList .cb[data-n="${n}"]`);c.classList.add('on');if(!f)c.classList.add('pop');$('#tCnt').textContent=(i+1)+' Selected';},2]),
+ [800,f=>press($('#tSave'),f),2],
+ [250,f=>{modal(null,false);$('#tBody').innerHTML='<div class="chips">'+PICK.map(n=>`<span>${n}</span>`).join('')+'</div>';flash($('#cT'),f);},2],
+ [1200,f=>{press($('#pSave'),f);toast(f);},2],
+ [1600,f=>swap(vTypes,f),3],
+ [1000,f=>{press($('#addB'),f);modal('#mA',true);},3],
+ [500,f=>{$('#aIp').classList.add('foc');typeInto('#aV','Training',f,'#aC');},3],
+ [900,f=>{$('#aIp').className='ip err';$('#aE').classList.add('show');},3],
+ [1500,f=>{$('#aIp').className='ip foc';$('#aE').classList.remove('show');$('#aV').textContent='';$('#aC').textContent='0/50';},3],
+ [300,f=>typeInto('#aV','Packaging Guidelines',f,'#aC'),3],
+ [1500,f=>{$('#aIp').classList.remove('foc');press($('#aSave'),f);},3],
+ [250,f=>{modal(null,false);$('#tRows').insertAdjacentHTML('afterbegin',`<div class="tr${f?'':' new'}"><span>Packaging Guidelines</span><span>admin@quality-connect.co</span><span>2025-04-09</span><span class="st">Active</span><span class="ed">Edit ···</span></div>`);const r=$('#tRows').children;if(r.length>7)r[r.length-1].remove();toast(f);},3],
+ [3600,f=>{},3],
+];
+const START=[0,1,2,3].map(p=>S.findIndex(s=>s[2]===p));
+let idx=0,tm=null;
+function mark(p){document.querySelectorAll('.lvb').forEach((b,i)=>b.className='lvb'+(i===p?' on':(i<p?' done':'')));document.querySelectorAll('.sep').forEach((s,i)=>s.className='sep'+(i<p?' done':''));}
+function next(){if(idx>=S.length){reset();idx=0;}const [d,fn,p]=S[idx];tm=setTimeout(()=>{mark(p);fn(false);idx++;next();},d);}
+function jump(p){clearTimeout(tm);reset();for(let i=0;i<START[p];i++)S[i][1](true);idx=START[p];mark(p);next();}
+document.querySelectorAll('.lvb').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.p)));
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+reset();mark(0);next();
+window.goPhase=jump;
+</script>
+</body>
+</html>

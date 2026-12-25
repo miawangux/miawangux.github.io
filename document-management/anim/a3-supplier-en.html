@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supplier visibility · pick suppliers, then see it as one</title>
+<!-- Animated widget for the Document Management case study. Redrawn from the Add Supplier and supplier-side list designs; names are fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0}
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  #lv{position:absolute;left:0;top:0;width:1200px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .lvb{height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s}
+  .lvb em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .lvb:hover{border-color:var(--ink3)}
+  .lvb.done{border-color:var(--teal);color:var(--ink)} .lvb.done em{background:var(--teal);color:#fff}
+  .lvb.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.05)} .lvb.on em{background:#5FE0DA;color:var(--ink)}
+  .sep{width:28px;height:2px;border-radius:1px;background:#D3D9D6;transition:background .25s} .sep.done{background:var(--teal)}
+
+  .card{position:absolute;left:0;top:84px;width:1200px;height:556px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05);padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px} .ph b{font-size:17px;font-weight:600}
+  .win{position:relative;height:466px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:52px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:30px;height:7px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 6px #575C72}
+  .nv u.lg{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:52px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)} .usr .av{width:20px;height:20px}
+  .pg{position:absolute;left:66px;right:14px;top:46px;bottom:14px;background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .pg h4{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bar{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:12px}
+  .btn{height:26px;padding:0 12px;border-radius:5px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+  .btn.pri{background:var(--teal);color:#fff} .btn.out{border:1px solid #D7DCE0;color:var(--ink)}
+  .btn.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sto{margin-left:auto;font-size:9.5px;color:var(--ink3);text-align:right}
+  .sto i{display:block;width:130px;height:4px;border-radius:2px;background:#E7EBE9;margin-top:4px;overflow:hidden}
+  .sto i b{display:block;height:100%;background:var(--teal);width:16%;transition:width .8s ease}
+  .lr{display:grid;grid-template-columns:1.4fr 1fr 1.4fr 110px 110px;align-items:center;height:34px;border-bottom:1px solid #F0F2F4;padding:0 8px;white-space:nowrap}
+  .lr.hd{height:28px;background:#F7F8FA;border-bottom:0;color:var(--ink3);font-size:9.5px;border-radius:4px}
+  .lr .n{display:flex;align-items:center;gap:7px;font-weight:500}
+  .lr:not(.hd) .n:before{content:"";width:9px;height:11px;border-radius:2px;border:1.2px solid var(--teal);background:#EAF7F6;flex:none}
+  .lr span{color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+  .lr.new{animation:hl 2.6s ease}
+  @keyframes hl{0%{background:#fff}15%,60%{background:var(--tealBg)}100%{background:#fff}}
+  .tg{display:inline-block;width:20px;height:11px;border-radius:6px;background:#D3D9D6;position:relative;vertical-align:middle;transition:background .2s}
+  .tg:after{content:"";position:absolute;left:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#fff;transition:left .2s}
+  .tg.on{background:var(--teal)} .tg.on:after{left:11px}
+
+
+  .lr{grid-template-columns:1.5fr 1fr 1.2fr 100px 100px;transition:height .4s ease,opacity .3s}
+  .lr.gone{height:0;opacity:0;border-bottom-width:0}
+  .chip2{display:inline-flex;align-items:center;margin-left:6px;height:16px;padding:0 6px;border-radius:8px;background:var(--tealBg);color:var(--tealDk);font-size:9px;font-weight:500;vertical-align:middle}
+  .who-sw{transition:opacity .3s}
+  .fade{opacity:0}
+  #ov{position:absolute;inset:0;background:rgba(30,36,48,.38);transition:opacity .35s}
+  #md{position:absolute;left:50%;top:30px;width:780px;margin-left:-364px;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,30,40,.25);padding:16px 20px 14px;transition:opacity .35s,transform .35s;font-size:10.5px}
+  .off{opacity:0;pointer-events:none} #md.off{transform:translateY(12px) scale(.98)}
+  .mh{display:flex;align-items:center;font-size:13px;font-weight:600;margin-bottom:12px} .mh i{margin-left:auto;font-style:normal;color:var(--ink3);font-weight:400}
+  .cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid #E6EAEC;border-radius:8px;height:330px;overflow:hidden}
+  .col{padding:12px 14px;overflow:hidden} .col+.col{border-left:1px solid #E6EAEC;background:#FBFCFC}
+  .ch{display:flex;align-items:center;font-weight:600;font-size:11px;margin-bottom:8px} .ch a{margin-left:auto;color:var(--tealDk);font-weight:500;font-size:10px}
+  .lab{font-size:9.5px;color:var(--ink2);margin:6px 0 4px}
+  .srow{display:flex;gap:8px}
+  .inp{flex:1;position:relative;height:26px;border:1px solid #DDE2E5;border-radius:5px;display:flex;align-items:center;padding:0 8px;color:#B4BBB8;transition:border-color .2s,box-shadow .2s}
+  .inp.foc{border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,154,.15)}
+  .inp .tx{color:var(--ink)} .inp.foc .tx:after{content:"";display:inline-block;width:1px;height:11px;background:var(--ink);margin-left:1px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .sbtn{height:26px;padding:0 12px;border-radius:5px;border:1px solid var(--teal);color:var(--tealDk);display:flex;align-items:center;font-size:10px;font-weight:500;transition:transform .15s,box-shadow .2s}
+  .press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sl{margin-top:10px}
+  .si{display:flex;align-items:flex-start;gap:9px;padding:9px 8px;border-radius:6px;background:#F7F8FA;margin-bottom:6px;transition:background .25s}
+  .si b{display:block;font-weight:600;font-size:10.5px} .si small{display:block;color:var(--ink3);font-size:9px;margin-top:1px}
+  .si.in{animation:rin .3s ease both}
+  @keyframes rin{from{opacity:0;transform:translateY(6px)}}
+  .cb{width:14px;height:14px;border-radius:3px;border:1.4px solid #C3CAC7;background:#fff;flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .cb.on{background:var(--teal);border-color:var(--teal)} .cb.on:after{content:"";width:7px;height:3.5px;border-left:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .cb.pop{animation:pop .4s ease} @keyframes pop{40%{transform:scale(1.35)}}
+  .si.picked{background:var(--tealBg)}
+  .pk{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px #E6EAEC;margin-bottom:6px;animation:rin .35s ease both}
+  .pk b{display:block;font-weight:600;font-size:10.5px} .pk small{display:block;color:var(--ink3);font-size:9px;margin-top:1px} .pk i{margin-left:auto;color:var(--ink3);font-style:normal}
+  .empty{color:var(--ink3);text-align:center;padding-top:110px;font-size:10px}
+  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+  /* supplier side */
+  #fp{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end;background:#F7F8FA;border-radius:8px;padding:0 14px;max-height:0;overflow:hidden;margin-bottom:0;transition:max-height .4s ease,padding .4s,margin .4s}
+  #fp.open{max-height:90px;padding:12px 14px;margin-bottom:12px;overflow:visible}
+  .fl{font-size:9.5px;color:var(--ink2);margin-bottom:4px}
+  .sel{position:relative;height:26px;border:1px solid #DDE2E5;border-radius:5px;background:#fff;display:flex;align-items:center;padding:0 8px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .sel.ph{color:#B4BBB8}
+  .sel:after{content:"";position:absolute;right:9px;top:9px;width:5px;height:5px;border-right:1.3px solid #9AA3A0;border-bottom:1.3px solid #9AA3A0;transform:rotate(45deg)}
+  .sel.foc{border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,154,.15)}
+  .menu{position:absolute;left:-1px;right:-1px;top:29px;background:#fff;border-radius:6px;box-shadow:0 10px 28px rgba(20,30,40,.16),0 0 0 1px rgba(20,30,40,.06);padding:4px;z-index:9}
+  .menu div{height:24px;display:flex;align-items:center;padding:0 8px;border-radius:4px;color:var(--ink)}
+  .menu div.hi{background:var(--tealBg);color:var(--tealDk);font-weight:500}
+  .fb{display:flex;gap:8px}
+  .flt{margin-left:auto;font-size:10px;color:var(--ink2);height:26px;padding:0 10px;border-radius:5px;display:flex;align-items:center;gap:4px;transition:background .2s,color .2s}
+  .flt.on{background:var(--tealBg);color:var(--tealDk)}
+  .rt{display:inline-flex;align-items:center;gap:6px;color:var(--ink)!important} .rt:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);color:#fff;font-size:7.5px;display:inline-flex}
+  .cnt{margin-top:10px;font-size:9.5px;color:var(--ink3);text-align:right}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lv">
+    <button class="lvb" data-p="0"><em>1</em>Staff pick suppliers</button><i class="sep"></i>
+    <button class="lvb" data-p="1"><em>2</em>What the supplier sees</button>
+  </div>
+  <div class="card">
+    <div class="ph who-sw" id="ph"></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u><u></u><u></u><u></u><u></u><u class="on"></u><u></u></div>
+      <div class="tp who-sw" id="tp"></div>
+      <div class="pg who-sw" id="pg"></div>
+      <div id="ov"></div>
+      <div id="md">
+        <div class="mh">Add Supplier<i>✕</i></div>
+        <div class="cols">
+          <div class="col">
+            <div class="ch">Supplier<a>Select All</a></div>
+            <div class="lab">Company Name</div>
+            <div class="srow"><span class="inp" id="q"><span class="tx"></span></span><span class="sbtn" id="qs">Search</span></div>
+            <div class="sl" id="sl"></div>
+          </div>
+          <div class="col">
+            <div class="ch">Selected Supplier (<span id="nsel">0</span>)<a>Remove All</a></div>
+            <div id="pk"><div class="empty">No supplier selected</div></div>
+          </div>
+        </div>
+        <div class="mf"><span class="btn out">Cancel</span><span class="btn pri" id="sv">Save</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const AV={staff:`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="s1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#s1)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><circle cx="118" cy="70" r="12" fill="#4A3428"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#D98C6A"/><path d="M104 153 L118 186 L132 153 Z" fill="#F6F1EA"/><path d="M104 153 L116 210 M132 153 L120 210" stroke="#C07554" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#EDBE9C"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#EDBE9C"/><path d="M91 104 C88 72,148 70,145 104 C142 90,132 82,118 82 C104 82,94 90,91 104 Z" fill="#4A3428"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(-10 150 186)"><path d="M132 172 h12 l3 4 h20 v26 h-35 Z" fill="#E9B44C"/><rect x="132" y="178" width="35" height="24" rx="2" fill="#F2C35B"/></g></g></g></svg>`,staff2:`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="s2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#s2)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><circle cx="118" cy="70" r="12" fill="#4A3428"/><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#D98C6A"/><path d="M104 153 L118 186 L132 153 Z" fill="#F6F1EA"/><path d="M104 153 L116 210 M132 153 L120 210" stroke="#C07554" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#EDBE9C"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#EDBE9C"/><path d="M91 104 C88 72,148 70,145 104 C142 90,132 82,118 82 C104 82,94 90,91 104 Z" fill="#4A3428"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/><g transform="rotate(-10 150 186)"><path d="M132 172 h12 l3 4 h20 v26 h-35 Z" fill="#E9B44C"/><rect x="132" y="178" width="35" height="24" rx="2" fill="#F2C35B"/></g></g></g></svg>`,sup:`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="p1"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#p1)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg>`,sup2:`<svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="p2"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#p2)"><rect x="-52" y="54" width="104" height="104" fill="#E9EDEB"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg>`};
+const SUPS=[['Factory A','12 Harbour Rd, Shenzhen'],['Factory B','88 Riverside Ave, Ningbo'],['Supplier C','5 Kings Way, Ho Chi Minh City'],['Supplier D','201 Lake St, Dhaka'],['Supplier E','17 Station Rd, Izmir'],['Supplier F','9 Market Sq, Penang']];
+const DOCS=[['Supplier Onboarding Training','Training','For all new suppliers','2025-04-09',1],['Quality Program Manual','Program Manual','—','2025-04-09',1],['Test Request Form','Test Request Forms','—','2025-04-09',0],['Cooler Performance Protocol','Non-TPO Protocols','—','2025-04-09',1],['Restricted Substances Policy','Policy Document','—','2025-04-09',1]];
+const VDOCS=[['Supplier Onboarding Training','Training','Client A'],['Product Safety Alert 2025-03','PS&C Alerts','Client B'],['Quality Program Manual','Program Manual','Client A'],['Packaging Guidelines','Guidance Document','Client C'],['Cooler Performance Protocol','Non-TPO Protocols','Client A'],['Restricted Substances Policy','Policy Document','Client B']];
+const RC={'Client A':'#E9B48A','Client B':'#9DB8E8','Client C':'#B9D7A8'};
+let picked=[];
+function staffView(){
+  $('#ph').innerHTML=`<i class="av">${AV.staff}</i><b>Document staff choose suppliers for a file</b>`;
+  $('#tp').innerHTML=`Document / <b>Manage Document</b><span class="usr"><i class="av">${AV.staff2}</i>Client A · Jordan Lee</span>`;
+  $('#pg').innerHTML=`<h4>Manage Document</h4><div class="bar"><span class="btn pri">Upload Document</span><span class="btn out">Download</span></div>
+   <div class="lr hd"><span class="n">Document Name</span><span>Document Type</span><span>Description</span><span>Last Modified</span><span>Supplier Access</span></div>`+
+   DOCS.map(([n,t,d,dt,s],i)=>`<div class="lr" ${i===0?'id="r0"':''}><span class="n">${n}</span><span>${t}</span><span>${d}</span><span>${dt}</span><span><i class="tg${s?' on':''}"></i>${i===0?'<span class="chip2" id="c0" style="display:none">2 suppliers</span>':''}</span></div>`).join('');
+}
+function supView(){
+  $('#ph').innerHTML=`<i class="av">${AV.sup}</i><b>What supplier Factory B sees on the Document page</b>`;
+  $('#tp').innerHTML=`Document / <b>Manage Document</b><span class="usr"><i class="av">${AV.sup2}</i>Factory B · Sam Lee</span>`;
+  $('#pg').innerHTML=`<h4>Manage Document</h4><div class="bar"><span class="btn out">Download</span><span class="flt" id="fb"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1.5h8L6 5.2V9L4 8V5.2Z" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linejoin="round"/></svg> Filter</span></div>
+   <div id="fp"><div><div class="fl">Document Type</div><div class="sel ph">All</div></div><div><div class="fl">Retailer</div><div class="sel ph" id="rs">All</div></div><div><div class="fl">Last Modified Date</div><div class="sel ph">Start date → End date</div></div><div class="fb"><span class="btn out">Reset</span><span class="btn pri" id="fs">Search</span></div></div>
+   <div class="lr hd"><span class="n">Document Name</span><span>Document Type</span><span>Retailer</span><span>Last Modified</span><span>Action</span></div>`+
+   VDOCS.map(([n,t,r])=>`<div class="lr" data-r="${r}"><span class="n">${n}</span><span>${t}</span><span class="rt" style="--c:${RC[r]}">${r}</span><span>2025-04-09</span><span style="color:var(--tealDk)">⤓ Download</span></div>`).join('')+
+   `<div class="cnt" id="cn">1-6 of 6</div>`;
+}
+function renderList(q,fast){
+  const L=SUPS.filter(([n])=>!q||n.toLowerCase().includes(q.toLowerCase()));
+  $('#sl').innerHTML=L.map(([n,a])=>`<div class="si${fast?'':' in'}${picked.includes(n)?' picked':''}" data-n="${n}"><i class="cb${picked.includes(n)?' on':''}"></i><div><b>${n}</b><small>${a}</small></div></div>`).join('');
+}
+function renderPicked(){
+  $('#nsel').textContent=picked.length;
+  $('#pk').innerHTML=picked.length?picked.map(n=>`<div class="pk"><div><b>${n}</b><small>${SUPS.find(s=>s[0]===n)[1]}</small></div><i><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1.5 3h8M4 3V1.8h3V3M2.6 3l.6 7.4h4.6L8.4 3" stroke="#98a19c" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>`).join(''):'<div class="empty">No supplier selected</div>';
+}
+function pick(n,fast){picked.push(n);const r=$(`.si[data-n="${n}"]`);if(r){r.classList.add('picked');const c=r.querySelector('.cb');c.classList.add('on');if(!fast)c.classList.add('pop');}renderPicked();}
+function reset(){
+  picked=[];['#ph','#tp','#pg'].forEach(s=>$(s).classList.remove('fade'));
+  staffView();$('#ov').classList.remove('off');$('#md').classList.remove('off');
+  $('#q').className='inp';$('#q').querySelector('.tx').textContent='';$('#qs').classList.remove('press');$('#sv').classList.remove('press');
+  renderList('',true);renderPicked();
+}
+function typeQ(txt,fast,done){const q=$('#q'),tx=q.querySelector('.tx');if(fast){tx.textContent=txt;return;}q.classList.add('foc');let k=0;const t=setInterval(()=>{k++;tx.textContent=txt.slice(0,k);if(k>=txt.length){clearInterval(t);}},70);}
+function press(sel,fast){if(fast)return;const b=$(sel);b.classList.add('press');setTimeout(()=>b.classList.remove('press'),260);}
+const S=[
+ [1200,f=>pick('Factory B',f),0],
+ [1000,f=>typeQ('Supplier',f),0],
+ [900,f=>{$('#q').classList.remove('foc');press('#qs',f);},0],
+ [300,f=>renderList('Supplier',f),0],
+ [1000,f=>pick('Supplier D',f),0],
+ [1300,f=>press('#sv',f),0],
+ [300,f=>{$('#ov').classList.add('off');$('#md').classList.add('off');$('#c0').style.display='';if(!f){const r=$('#r0');r.classList.add('new');}},0],
+ [2200,f=>{if(f){supView();return;}['#ph','#tp','#pg'].forEach(s=>$(s).classList.add('fade'));},1],
+ [320,f=>{if(f)return;supView();['#ph','#tp','#pg'].forEach(s=>$(s).classList.remove('fade'));},1],
+ [1300,f=>{$('#fb').classList.add('on');$('#fp').classList.add('open');},1],
+ [900,f=>{if(f)return;const s=$('#rs');s.classList.add('foc');s.insertAdjacentHTML('beforeend','<div class="menu">'+['All','Client A','Client B','Client C'].map(x=>`<div>${x}</div>`).join('')+'</div>');},1],
+ [700,f=>{if(!f)$('#rs .menu div:nth-child(2)').classList.add('hi');},1],
+ [450,f=>{const s=$('#rs');s.className='sel';s.textContent='Client A';},1],
+ [700,f=>press('#fs',f),1],
+ [250,f=>{document.querySelectorAll('.lr[data-r]').forEach(r=>r.classList.toggle('gone',r.dataset.r!=='Client A'));$('#cn').textContent='1-3 of 3';},1],
+ [3800,f=>{},1],
+];
+const START=[0,S.findIndex(s=>s[2]===1)];
+let idx=0,tm=null;
+function mark(p){document.querySelectorAll('.lvb').forEach((b,i)=>b.className='lvb'+(i===p?' on':(i<p?' done':'')));document.querySelectorAll('.sep').forEach((s,i)=>s.className='sep'+(i<p?' done':''));}
+function next(){if(idx>=S.length){reset();idx=0;}const [d,fn,p]=S[idx];tm=setTimeout(()=>{mark(p);fn(false);idx++;next();},d);}
+function jump(p){clearTimeout(tm);reset();for(let i=0;i<START[p];i++)S[i][1](true);idx=START[p];mark(p);next();}
+document.querySelectorAll('.lvb').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.p)));
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+reset();mark(0);next();
+window.goPhase=jump;
+</script>
+</body>
+</html>
