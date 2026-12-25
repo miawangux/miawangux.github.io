@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anatomy animation | Mia Wang</title>
+<style>
+  :root { --bg: #05070d; --ink: #f1f0ec; --mute: #9aa0ab; --accent: #f0c873; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 40px; font-size: 14px; }
+  .mark { font-weight: 700; letter-spacing: -.02em; font-size: 17px; }
+  .mark i { font-style: normal; color: var(--accent); }
+  .back { font-weight: 500; color: var(--mute); }
+  .back:hover { color: var(--ink); }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 40px 80px; }
+  .num { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: .35em 0 .3em; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+  .lede { margin: 0 0 36px; max-width: 40em; font-size: 19px; line-height: 1.55; color: var(--mute); }
+  .reel { border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 100px rgba(0,0,0,.6); }
+  .reel video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  .tags { display: flex; gap: 28px; margin-top: 22px; font-size: 14px; font-weight: 600; }
+  .tags span:last-child { color: var(--mute); }
+  @media (max-width: 720px) { .top { padding: 0 18px; } main { padding: 20px 18px 60px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <a class="back" href="../">← All work</a>
+</header>
+<main>
+  <span class="num">Anatomy animation</span>
+  <h1>Every fix, shown step by step.</h1>
+  <p class="lede">Animated setup and fault-check guides for home batteries.</p>
+  <div class="reel">
+    <video aria-label="Anatomy animation showreel, no sound" src="video.mp4" poster="poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+  </div>
+  <div class="tags"><span>Energy Company</span><span>Motion</span></div>
+</main>
+</body>
+</html>
