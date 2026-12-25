@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Emission Inventory and Verification · Quality Connect | Mia Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1f1d; --ink-2:#4a524e; --ink-3:#7b8580;
+    --line:#E4E8E6; --soft:#F6F8F7; --soft-2:#EEF1F0;
+    --brand:#0e7c66; --brand-ink:#0a5a4a; --tint:#eff6f3;
+    --r-lg:28px; --r-md:20px;
+    --font:"Outfit","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--font);color:var(--ink);background:#fff;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* top bar (same as other case pages) */
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .top .mark{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .top .mark i{font-style:normal;color:var(--brand)}
+  .top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .top nav a{color:var(--ink-2);text-decoration:none}
+  .top nav a:hover,.top nav a.on{color:var(--ink)}
+  .top nav a.lang{font-size:13px;color:var(--ink-3);border:1px solid #E4E8E6;border-radius:999px;padding:4px 12px}
+  @media (max-width:640px){.top nav a.lang{display:none}}
+
+  /* hero */
+  .hero-bg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;background:linear-gradient(#F6F8F7,#fff 80%)}
+  .hero{padding:56px 0 56px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .badge b{padding:3px 10px;border-radius:999px;background:var(--soft-2);color:var(--ink);font-weight:500;font-size:13px}
+  .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:26px 0 22px}
+  .hero .lede{font-size:19px;color:var(--ink-2);max-width:860px;margin:0 auto 48px}
+  .shot-frame{max-width:1120px;margin:0 auto;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,30,28,.10)}
+  .shot-frame img{border-radius:16px;border:1px solid var(--line)}
+  .shot-frame.bare{max-width:1180px;padding:0;border:0;background:none;border-radius:32px;box-shadow:0 0 0 1px var(--line)}
+  .shot-frame.bare img{border:0;border-radius:32px;display:block;width:100%}
+
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:28px 0 100px}
+  .meta div{padding:0 26px;border-left:1px solid var(--line)}
+  .meta div:first-child{border-left:none;padding-left:0}
+  .meta dt{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .meta dd{font-size:16px;line-height:1.6}
+
+  /* sections */
+  .sec{margin-bottom:120px}
+  .pill{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--soft-2);color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.4}
+  .sec h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 20px}
+  .sec h3{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin:0 0 12px}
+  .sec p{color:var(--ink-2);margin-bottom:14px}
+  .sec p b{color:var(--ink);font-weight:500}
+  ul.dots{list-style:none;margin:4px 0 16px}
+  ul.dots li{position:relative;padding-left:20px;color:var(--ink-2);margin-bottom:6px}
+  ul.dots li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+  figure{margin:0}
+  figcaption{font-size:14px;color:var(--ink-3);margin-top:12px}
+  .img{border-radius:14px;border:1px solid var(--line);background:#F4F5F8}
+  .stage{background:var(--soft);border-radius:var(--r-lg);padding:32px}
+  .stage .img{width:100%;box-shadow:0 14px 40px rgba(20,40,32,.10)}
+
+  /* 04 design points */
+  .pt{margin-top:64px}
+  .pt:first-of-type{margin-top:8px}
+  .pt .k{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:6px;display:block}
+  .fx-hint{font-size:14px;color:var(--ink-3);margin:22px 0 14px}
+  .fx-stage{background:var(--soft);border-radius:var(--r-lg);padding:24px}
+  .fx-stage iframe{display:block;width:100%;aspect-ratio:1200/640;border:0}
+
+  /* next / contact */
+  .next{display:grid;grid-template-columns:1.1fr 1fr;background:var(--soft);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;margin:24px 0 90px}
+  .next .t{padding:44px}
+  .next h3{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:16px 0 12px}
+  .next p{color:var(--ink-2)}
+  .next .go{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
+  .next .nimg{background:#ECEFEE;display:flex;align-items:center;justify-content:center;padding:28px}
+  .next .nimg img{border-radius:12px;box-shadow:0 14px 40px rgba(20,40,32,.14)}
+  .contact{text-align:center;padding:80px 24px 100px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+  .contact p{color:var(--ink-2);margin-bottom:26px}
+  .contact a{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
+  footer{padding:24px 40px 40px;font-size:13px;color:var(--ink-3);text-align:center}
+
+  @media (max-width:860px){
+    .wrap,.top-in{padding:0 20px}
+    .next{grid-template-columns:1fr}
+    .meta{grid-template-columns:repeat(2,1fr)} .meta div:nth-child(3){border-left:none;padding-left:0} .meta div{margin-bottom:14px}
+  }
+
+  /* case-specific figures */
+  .fig{margin-top:28px}
+  .stage+.stage,.fx-stage+.stage,.stage+.fx-stage{margin-top:16px}
+  .sx{overflow-x:auto} .sx svg{display:block;width:100%;min-width:900px;height:auto}
+  .lt{font-size:17px;font-weight:500;margin-bottom:14px} .sx+.lt{margin-top:36px}
+  .cmp{width:100%;border-collapse:collapse;margin:8px 0 56px}
+  .cmp+.stage{margin-bottom:64px}
+  .cmp th{text-align:left;font-size:14px;font-weight:500;color:var(--ink-3);padding:0 24px 12px 0}
+  .cmp td{width:50%;padding:20px 24px 20px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.55;color:var(--ink-3)}
+  .cmp td:last-child{color:var(--ink);font-weight:500}
+  .ref{border-top:1px solid var(--line);padding:22px 0 12px} .ref h4{font-size:18px;font-weight:500;margin-bottom:4px} .sec .ref p{margin:0}
+  @media (max-width:860px){.stage,.fx-stage{padding:14px;border-radius:20px}.sec{margin-bottom:84px}.hero h1{font-size:32px}.hero .lede{font-size:17px;text-wrap:balance}.next .t{padding:28px}}
+  .hero h1{font-size:clamp(34px,5.2vw,72px);text-wrap:balance}
+  .hero .lede{text-wrap:balance}
+  @media (max-width:860px){.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#8E9994" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#0e7c66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#C8743C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+
+<header class="top"><div class="top-in">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a class="on" href="../#work">Work</a>
+    <a href="#" data-todo="resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="zh.html">中文</a>
+  </nav>
+</div></header>
+<div class="hero-bg"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge"><b>Case study</b>Quality Connect · Carbon Emission</span>
+    <h1>Carbon Emission Inventory and Verification</h1>
+    <p class="lede">Turning Excel-based carbon reporting into a service that factories can fill in themselves and reviewers can complete online</p>
+    <div class="shot-frame bare"><img src="img/cover-layered.png" alt="The review page with the source selection dialog and the Edit EF dialog layered on top"></div>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Lead designer</dd></div>
+    <div><dt>Timeline</dt><dd>2026</dd></div>
+    <div><dt>Platform</dt><dd>Web · B2B</dd></div>
+    <div><dt>Status</dt><dd>Launched</dd></div>
+  </dl>
+
+  <!-- 01 -->
+  <section class="sec" id="background">
+    <span class="pill">01 · Background</span>
+    <h2>Before launch, reporting meant sending Excel files back and forth</h2>
+    <p>Quality Connect is a quality inspection platform, and carbon emission is a new service on it. Before launch, factories filled in Excel files, and the review team checked them and issued the report. There were three main problems:</p>
+    <ul class="dots">
+      <li><b>Files going back and forth</b>: filling in, revising and confirming all meant sending Excel files</li>
+      <li><b>Teaching clients how to fill them in</b>: the forms were technical, so each client needed guidance</li>
+      <li><b>Rebuilding the files every year</b>: each rule update meant adjusting parameters by hand across many sheets</li>
+    </ul>
+    <figure class="fig">
+      <img class="img" src="img/excel.jpg" alt="The original Excel template: a stationary combustion sheet with monthly consumption">
+      <figcaption>The original Excel template</figcaption>
+    </figure>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="business">
+    <span class="pill">02 · Business</span>
+    <h2>Understanding the business first</h2>
+    <p>This was my first time working with carbon accounting. Before designing anything, I mapped out the two services and the people involved:</p>
+    <ul class="dots">
+      <li><b>Inventory</b>: the factory reports its data, and an inventory report is issued after review</li>
+      <li><b>Verification</b>: a further independent audit on top of the inventory, which ends in a verification statement</li>
+    </ul>
+    <p>Factories care about <b>what to fill in</b>. Reviewers care about <b>how the result is calculated</b>. The rest of the design builds on that difference.</p>
+    <div class="stage fig">
+      <div class="lt">Inventory</div><div class="sx"><svg viewBox="0 0 1200 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inventory flow: the applicant submits data, the Inspector reviews it, the Technical Reviewer does a technical review, the applicant confirms the report, and the inventory report is issued" font-family="Outfit,Noto Sans SC,sans-serif"><rect x="0" y="3" width="1200" height="68" rx="12" fill="#E3F1EC"/><text x="22" y="42.0" font-size="15" font-weight="500" fill="#0a5a4a">Applicant</text><rect x="0" y="77" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="116.0" font-size="15" font-weight="500" fill="#4a524e">Inspector</text><rect x="0" y="151" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="190.0" font-size="15" font-weight="500" fill="#4a524e">Technical Reviewer</text><path d="M362.6 37.0 H477.79999999999995 Q485.79999999999995 37.0 485.79999999999995 45.0 V84.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M559.8 111.0 H675.0 Q683.0 111.0 683.0 119.0 V158.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M757.0 185.0 H872.1999999999999 Q880.1999999999999 185.0 880.1999999999999 177.0 V64.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M954.1999999999999 37.0 H996.4000000000001" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><rect x="214.6" y="17.0" width="148.0" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="288.6" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">Submit data</text><rect x="411.8" y="91.0" width="148.0" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="485.8" y="116.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Review</text><rect x="609.0" y="165.0" width="148.0" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="683.0" y="190.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Tech review</text><rect x="806.2" y="17.0" width="148.0" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="880.2" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">Confirm</text><rect x="1003.4" y="17.0" width="148.0" height="40" rx="20" fill="#0e7c66" stroke="#0e7c66" stroke-width="1.4"/><text x="1077.4" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">Issued</text></svg></div>
+      <div class="lt">Verification</div><div class="sx"><svg viewBox="0 0 1200 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verification flow: the applicant submits data, the Inspector reviews it, the Auditor audits it independently, the Technical Reviewer does a technical review, the Decision Maker decides, the applicant confirms the report, and the verification statement is issued" font-family="Outfit,Noto Sans SC,sans-serif"><rect x="0" y="3" width="1200" height="68" rx="12" fill="#E3F1EC"/><text x="22" y="42.0" font-size="15" font-weight="500" fill="#0a5a4a">Applicant</text><rect x="0" y="77" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="116.0" font-size="15" font-weight="500" fill="#4a524e">Inspector</text><rect x="0" y="151" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="190.0" font-size="15" font-weight="500" fill="#4a524e">Auditor</text><rect x="0" y="225" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="264.0" font-size="15" font-weight="500" fill="#4a524e">Technical Reviewer</text><rect x="0" y="299" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="338.0" font-size="15" font-weight="500" fill="#4a524e">Decision Maker</text><path d="M315.8571428571429 37.0 H393.2857142857143 Q401.2857142857143 37.0 401.2857142857143 45.0 V84.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M456.7142857142857 111.0 H534.1428571428571 Q542.1428571428571 111.0 542.1428571428571 119.0 V158.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M597.5714285714286 185.0 H675.0 Q683.0 185.0 683.0 193.0 V232.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M738.4285714285714 259.0 H815.8571428571429 Q823.8571428571429 259.0 823.8571428571429 267.0 V306.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M879.2857142857143 333.0 H956.7142857142858 Q964.7142857142858 333.0 964.7142857142858 325.0 V64.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M1020.1428571428572 37.0 H1043.142857142857" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><rect x="205.0" y="17.0" width="110.9" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="260.4" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">Submit data</text><rect x="345.9" y="91.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="401.3" y="116.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Review</text><rect x="486.7" y="165.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="542.1" y="190.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Audit</text><rect x="627.6" y="239.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="683.0" y="264.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Tech review</text><rect x="768.4" y="313.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="823.9" y="338.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">Decision</text><rect x="909.3" y="17.0" width="110.9" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="964.7" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">Confirm</text><rect x="1050.1" y="17.0" width="110.9" height="40" rx="20" fill="#0e7c66" stroke="#0e7c66" stroke-width="1.4"/><text x="1105.6" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">Issued</text></svg></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="design">
+    <span class="pill">03 · Design</span>
+    <h2>Four key design decisions</h2>
+
+    <div class="pt">
+      <span class="k">3.1</span>
+      <h3>Choose the sources first, then fill in the form</h3>
+      <p>The first version listed every emission source by scope, so factories faced many forms that had nothing to do with them. Now they tick the specific sources when creating a request, and the form shows only what they picked.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a1-select-en.html" title="New request: tick the sources, set the period, get the form" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.2</span>
+      <h3>One structure for every emission source</h3>
+      <p>Each source used to have its own Excel sheet, with different columns, units and calculations. I organised them all into the same three blocks: general data, uncertainty assessment and supporting documents. Once you can fill in the first source, you can fill in the rest.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a4-structure-en.html" title="Switching between three emission sources while the three blocks stay the same" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.3</span>
+      <h3>Factories enter consumption, parameters live in one place</h3>
+      <p>Factories never need to deal with emission factors. The defaults all sit in Base Data, so a yearly rule update is made in that one place. For special cases, reviewers can adjust a single request and restore the defaults at any time.</p>
+      <p class="fx-hint">Click a step in the animation to jump to it.</p>
+      <div class="fx-stage"><iframe src="anim/a2-edit-ef-en.html" title="A reviewer edits an emission factor, the emissions update, then the default is restored" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.4</span>
+      <h3>When a request is returned, say who handles it</h3>
+      <p>A request goes through up to four levels of review, and any level can return it, so the status name says who acts next. In a design review we also found that when an applicant rejected the report, the request went to the last reviewer first and then back one level at a time. Now it goes straight to whoever issued the report.</p>
+      <div class="stage fig"><div class="lt">Before (verification)</div><div class="sx"><svg viewBox="0 0 1200 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before: a rejection by the applicant went to the Decision Maker first, then back level by level to the Auditor" font-family="Outfit,Noto Sans SC,sans-serif"><path d="M200 44 H258" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M445 44 H503" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M690 44 H748" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M935 44 H993" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><rect x="22" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="110" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Inspector</text><rect x="267" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="355" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Auditor</text><rect x="512" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="600" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Technical Reviewer</text><rect x="757" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="845" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Decision Maker</text><rect x="1002" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="1090" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Applicant</text><path d="M1090 70 V114 Q1090 128 1076 128 H877 Q863 128 863 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="932.9" y="113" width="87.2" height="30" rx="15" fill="#C8743C"/><text x="976.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Returned</text><path d="M827 70 V114 Q827 128 813 128 H632 Q618 128 618 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="656.7" y="113" width="131.6" height="30" rx="15" fill="#C8743C"/><text x="722.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Returned again</text><path d="M582 70 V114 Q582 128 568 128 H387 Q373 128 373 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="411.7" y="113" width="131.6" height="30" rx="15" fill="#C8743C"/><text x="477.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Returned again</text></svg></div><div class="lt">After (verification)</div><div class="sx"><svg viewBox="0 0 1200 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="After: a rejection by the applicant goes straight to the Auditor" font-family="Outfit,Noto Sans SC,sans-serif"><path d="M200 44 H258" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M445 44 H503" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M690 44 H748" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M935 44 H993" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><rect x="22" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="110" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Inspector</text><rect x="267" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#0e7c66" stroke-width="1.8"/><text x="355" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Auditor</text><rect x="512" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="600" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Technical Reviewer</text><rect x="757" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="845" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Decision Maker</text><rect x="1002" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#0e7c66" stroke-width="1.8"/><text x="1090" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Applicant</text><path d="M1090 70 V114 Q1090 128 1076 128 H369 Q355 128 355 114 V78" fill="none" stroke="#0e7c66" stroke-width="2.2" marker-end="url(#an)"/><rect x="607.0" y="113" width="230.99999999999997" height="30" rx="15" fill="#0e7c66"/><text x="722.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Auditor Revision Required</text></svg></div></div>
+      <div class="fx-stage"><iframe src="anim/a3-return-en.html" title="The applicant rejects the report and the request goes straight back to the Auditor" loading="lazy"></iframe></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="result">
+    <span class="pill">04 · Outcome</span>
+    <h2>Outcome and reflection</h2>
+    <table class="cmp">
+      <tr><th>Before</th><th>Now</th></tr>
+      <tr><td>Excel files sent back and forth</td><td>Filling in, review and returns all happen in one request</td></tr>
+      <tr><td>Guiding clients one by one</td><td>Only relevant forms are shown, all filled in the same way</td></tr>
+      <tr><td>Files rebuilt every year</td><td>Default parameters updated in one place</td></tr>
+    </table>
+    <div class="stage fig"><img class="img" src="img/issued.jpg" alt="The detail page of an issued inventory: reviewers, remarks, the official report and the reported data on one page, ready to go on to verification" loading="lazy"></div>
+    <h3>Reflection</h3>
+    <div class="ref"><h4>Find the shared structure first, then handle the differences</h4><p>If every source had its own page design, users would have to learn again each time.</p></div>
+    <div class="ref"><h4>Go through flowcharts with the business team</h4><p>Questions like who a return goes to are hard to spot from the screens alone.</p></div>
+  </section>
+
+  <a class="next" href="../document-management/">
+    <div class="t">
+      <span class="pill">Next · Case study</span>
+      <h3>Document Management</h3>
+      <p>Using the supply chains retailers have already built on the platform to offer document management as a value-added service</p>
+      <span class="go">Read case study →</span>
+    </div>
+    <div class="nimg"><img src="img/next-document-management.jpg" alt="Quality Connect · Document Management"></div>
+  </a>
+
+</main>
+
+<section class="contact" id="contact">
+  <h2>Interested in working together?</h2>
+  <p>Feel free to reach out about a project or a role.</p>
+  <a href="mailto:Miawang1111@outlook.com">Miawang1111@outlook.com</a>
+</section>
+<footer>© 2026 Mia Wang</footer>
+
+<script>
+  (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>

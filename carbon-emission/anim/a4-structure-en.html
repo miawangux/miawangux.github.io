@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One structure for every emission source</title>
+<!-- Animated widget for the carbon emission case study, built by src/gen_a4.py. Sample data is fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0}
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  #lv{position:absolute;left:0;top:0;width:1200px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .lvb{height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s}
+  .lvb em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .lvb:hover{border-color:var(--ink3)}
+  .lvb.done{border-color:var(--teal);color:var(--ink)} .lvb.done em{background:var(--teal);color:#fff}
+  .lvb.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.05)} .lvb.on em{background:#5FE0DA;color:var(--ink)}
+  .sep{width:28px;height:2px;border-radius:1px;background:#D3D9D6;transition:background .25s} .sep.done{background:var(--teal)}
+
+  .card{position:absolute;left:0;top:84px;width:1200px;height:556px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05);padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px} .ph b{font-size:17px;font-weight:600}
+  .win{position:relative;height:466px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:52px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:30px;height:7px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 6px #575C72}
+  .nv u.lg{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:52px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)} .usr .av{width:20px;height:20px}
+  .pg{position:absolute;left:66px;right:14px;top:46px;bottom:14px;background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .pg h4{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bar{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:12px}
+  .btn{height:26px;padding:0 12px;border-radius:5px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+  .btn.pri{background:var(--teal);color:#fff} .btn.out{border:1px solid #D7DCE0;color:var(--ink)}
+  .btn.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sto{margin-left:auto;font-size:9.5px;color:var(--ink3);text-align:right}
+  .sto i{display:block;width:130px;height:4px;border-radius:2px;background:#E7EBE9;margin-top:4px;overflow:hidden}
+  .sto i b{display:block;height:100%;background:var(--teal);width:16%;transition:width .8s ease}
+
+  .pg{font-size:12px;overflow:hidden}
+  .btn{height:28px;font-size:11.5px} .tp{font-size:11px} .usr{font-size:11.5px}
+  .off{opacity:0;pointer-events:none}
+  #ov{position:absolute;inset:0;background:rgba(30,36,48,.38);transition:opacity .35s}
+  #md{position:absolute;left:50%;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,30,40,.25);transition:opacity .35s,transform .35s;font-size:12px}
+  #md.off{transform:translateY(12px) scale(.98)}
+  .mh{display:flex;align-items:center;font-size:15px;font-weight:600;margin-bottom:10px} .mh i{margin-left:auto;font-style:normal;color:var(--ink3);font-weight:400}
+  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+  .bk{font-size:12px;font-weight:600;margin:0 0 6px}
+  .g{display:grid;align-items:center;height:32px;border-bottom:1px solid #E9ECEF;padding:0 10px;white-space:nowrap;column-gap:8px}
+  .g.hd{height:28px;background:#F4F5FA;border-bottom:0;font-size:10.5px;font-weight:600;border-radius:4px 4px 0 0}
+  .r{text-align:right}
+
+
+  .pg{padding:12px 16px;transition:opacity .4s,transform .6s cubic-bezier(.4,0,.2,1);transform-origin:0 0}
+  .pg.away{opacity:0;transform:scale(.62)}
+  .st1{font-size:15px;font-weight:600;padding-left:8px;border-left:3px solid var(--teal);line-height:20px;height:20px;margin-bottom:10px}
+  .b1{--c:#8CCBBB;--b:#F0F8F5;--t:#0a5a4a}.b2{--c:#A9BFE8;--b:#F3F6FD;--t:#2C4F96}.b3{--c:#E6C583;--b:#FDF8EC;--t:#7E5A0E}
+  .blk{border-radius:10px;padding:7px 10px 9px;border:1.5px solid #E1E5E8;background:#FAFBFC;margin-bottom:9px;transition:background .4s,border-color .4s,box-shadow .4s}
+  .blk.b1,.blk.b2{height:127px} .blk.b3{height:71px;margin:0}
+  .blk.lit{border-color:var(--c);background:var(--b)} .blk.now{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+  .bl{display:flex;align-items:center;height:22px;margin-bottom:4px;font-size:12.5px;font-weight:600;color:var(--ink3);transition:color .4s} .lit .bl{color:var(--t)}
+  .mth{margin-left:28px;display:flex;gap:18px;font-weight:400;font-size:11.5px;color:var(--ink)} .mth i{font-style:normal;display:flex;align-items:center;gap:6px;border-radius:4px;padding:2px 5px;transition:box-shadow .2s} .mth i:before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid #B9BECB;background:#fff;transition:border .2s} .mth .sel:before{border:4px solid var(--teal)} .mth .press{box-shadow:0 0 0 3px rgba(17,163,154,.25)}
+  .tb{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(25,35,50,.05)}
+  .g{height:29px;padding:0 12px} .g:last-child{border-bottom:0} .g.hd{height:25px;border-radius:0}
+  .g>span{min-width:0} .c{position:relative;display:block;height:20px;line-height:20px}
+  .c:before{content:"";position:absolute;inset:0;border-radius:4px;background:#F1F3F5;transition:opacity .3s;transition-delay:calc(var(--d)*1ms)} .c b{position:relative;font-weight:400;opacity:0;transition:opacity .3s;transition-delay:calc(var(--d)*1ms)}
+  .fill .c:before{opacity:0} .fill .c b{opacity:1} .fast .c:before,.fast .c b{transition-delay:0ms}
+  .doc{height:28px;display:flex;align-items:center;position:relative} .doc span{position:absolute;left:0;transition:opacity .2s,transform .35s;border-radius:6px;background:#fff;height:28px;line-height:26px;padding:0 12px;font-size:11.5px;border:1px solid #D7DCE0} .doc .f{opacity:0;transform:translateY(-8px);border-color:var(--c)} .fill .doc .f{opacity:1;transform:none;transition-delay:.18s} .fill .doc .u{opacity:0}
+  .in2{animation:sw .42s ease both} @keyframes sw{from{opacity:0;transform:translateX(16px)}}
+  #tri{position:absolute;inset:-2px;background:#F4F5F8;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px;transition:opacity .25s}
+  .nv{transition:opacity .25s} .win:has(#tri:not(.off)) .nv{opacity:0}
+  .cl{background:#fff;border-radius:10px;padding:12px;font-size:11.5px;transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(220ms + var(--i)*140ms)} #tri.off .cl{opacity:0;transform:scale(1.12);transition-delay:0ms}
+  .cl .st1{font-size:14px;margin-bottom:12px} .cl .blk{margin-bottom:11px} .cl .b1{height:172px} .cl .b2{height:107px} .cl .b3{height:72px;margin:0}
+  .cl .g{padding:0 9px;column-gap:6px;height:34px} .cl .g.hd{font-size:10px;height:28px} .cl .mth{margin:0 0 5px;gap:8px;font-size:11px;height:22px;align-items:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lv"><button class="lvb" data-p="0"><em>1</em>Stationary combustion</button><i class="sep"></i><button class="lvb" data-p="1"><em>2</em>Refrigerants</button><i class="sep"></i><button class="lvb" data-p="2"><em>3</em>Anaerobic treatment</button><i class="sep"></i><button class="lvb" data-p="3"><em>4</em>Side by side</button></div>
+  <div class="card">
+    <div class="ph"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ca"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#ca)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><b>The factory fills in each source</b></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u><u></u><u></u><u></u><u class="on"></u><u></u><u></u></div>
+      <div class="tp">Decarbonization / <b>Organization</b><span class="usr"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="cb"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cb)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i>Supplier A · Sam Lee</span></div>
+      <div class="pg"><div class="st1" id="ti"></div><div class="blk b1" id="b0"><div class="bl">General Data<span id="x0"></span></div><div class="bd"></div></div><div class="blk b2" id="b1"><div class="bl">Uncertainty Assessment<span id="x1"></span></div><div class="bd"></div></div><div class="blk b3" id="b2"><div class="bl">Supporting Document<span id="x2"></span></div><div class="bd"></div></div></div>
+      <div id="tri" class="off"></div>
+    </div>
+  </div>
+</div>
+<script>
+const NAMES=['Stationary combustion', 'Refrigerants', 'Anaerobic treatment'],BL=['General Data', 'Uncertainty Assessment', 'Supporting Document'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MO=['2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02'];
+const m7=MO.map(()=>'10');
+// title, columns (r: = right aligned), grid, rows, uncertainty rows, file, short columns/rows for the side-by-side view
+const D=[
+ {t:'Stationary Source',h:['Facilities Related','Type Of Fuel','Unit',...MO.map(m=>'r:'+m),'r:Total Consumption'],g:'1.3fr 1.1fr .5fr repeat(7,.75fr) 1.2fr',r:[['Generator','Diesel','kg',...m7,'70.00'],['Boiler','Natural Gas','m³',...m7,'70.00']],
+  u:[['Generator','Metered monthly','Regional default','Every year'],['Boiler','Metered monthly','Regional default','Every year']],k:'Facilities Related',f:'Fuel invoices.pdf',
+  s:[['Facilities','Fuel','Unit','r:Total'],'1.1fr 1.1fr .6fr .8fr',[['Generator','Diesel','kg','70.00'],['Boiler','Natural Gas','m³','70.00']]]},
+ {t:'Fugitive Emission - Refrigerants',m:1,h:['Equipment','Refrigerant','r:Nameplate (kg)','r:Quantity'],g:'1.4fr 1.4fr 1fr 1fr',r:[['Freezers','PFC-116','2.5','1'],['Refrigerators','HFC-236fa','2.5','1']],
+  u:[['Freezers','Nameplate','National default','Every year'],['Refrigerators','Nameplate','National default','Every year']],k:'Equipment',f:'Equipment list.xlsx',
+  s:[['Equipment','Refrigerant','r:Nameplate (kg)','r:Qty'],'1.05fr 1fr 1.15fr .4fr',[['Freezers','PFC-116','2.5','1'],['Refrigerators','HFC-236fa','2.5','1']]]},
+ {t:'CH₄ Fugitive - Anaerobic Treatment',h:['Facilities Related','r:Before Treatment','r:After Treatment','r:Unit'],g:'1.4fr 1.2fr 1.2fr 1fr',r:[['Anaerobic Tank','100.00','40.00','kgCOD']],
+  u:[['Anaerobic Tank','Lab test','National default','Every year']],k:'Facilities Related',f:'Water test report.pdf',
+  s:[['Facilities','r:Before','r:After','r:Unit'],'1.4fr .8fr .8fr .8fr',[['Anaerobic Tank','100.00','40.00','kgCOD']]]}];
+const U=k=>[k,'Activity Data Category','Emission Factor Category','Correction Frequency'];
+function tb(h,g,rows){const R=h.map(x=>x.startsWith('r:'));return `<div class="tb"><div class="g hd" style="grid-template-columns:${g}">`+h.map((x,i)=>`<span${R[i]?' class="r"':''}>${x.replace('r:','')}</span>`).join('')+'</div>'+rows.map((r,j)=>`<div class="g" style="grid-template-columns:${g}">`+r.map((v,i)=>`<span class="c${R[i]?' r':''}" style="--d:${i*55+j*140}"><b>${v}</b></span>`).join('')+'</div>').join('')+'</div>';}
+const doc=f=>`<div class="doc"><span class="u">Click to Upload</span><span class="f">${f}</span></div>`;
+const MT=on=>`<span class="mth"><i id="${on?'':'m0'}">Actual Fill</i><i${on?' class="sel"':' id="m1"'}>Average Fugitive</i></span>`.replace(' id=""','');
+$('#tri').innerHTML=D.map((d,i)=>`<div class="cl" style="--i:${i}"><div class="st1" style="white-space:nowrap">${NAMES[i]}</div>`+[(d.m?MT(1):'')+tb(...d.s),tb(['Activity Data','Emission Factor','Correction'],'1.2fr 1.2fr .8fr',d.u.slice(0,1).map(r=>r.slice(1))),doc(d.f)].map((b,j)=>`<div class="blk b${j+1} lit fill fast"><div class="bl">${BL[j]}</div>${b}</div>`).join('')+'</div>').join('');
+function load(i,anim){const d=D[i];$('#ti').textContent=d.t;$('#x0').innerHTML=d.m?MT(0):'';
+ [tb(d.h,d.g,d.r),tb(U(d.k),'1.3fr 1.2fr 1.2fr 1fr',d.u),doc(d.f)].forEach((h,j)=>{const b=$('#b'+j);b.classList.remove('fill','now','fast');b.querySelector('.bd').innerHTML=`<div${anim?' class="in2"':''}>${h}</div>`;});}
+function fill(j,fast){[0,1,2].forEach(k=>$('#b'+k).classList.toggle('now',k===j&&!fast));const b=$('#b'+j);void b.offsetWidth;b.classList.toggle('fast',!!fast);b.classList.add('lit','fill');}
+function reset(){$('#tri').classList.add('off');$('.pg').classList.remove('away');load(0);[0,1,2].forEach(j=>$('#b'+j).classList.remove('lit'));}
+const S=[
+ [800,f=>fill(0,f),0],[1300,f=>fill(1,f),0],[1100,f=>fill(2,f),0],
+ [1300,f=>load(1,!f),1],[800,f=>{if(!f)$('#m1').classList.add('press');},1],[260,f=>{$('#m1').classList.remove('press');$('#m1').classList.add('sel');},1],[350,f=>fill(0,f),1],[800,f=>fill(1,f),1],[750,f=>fill(2,f),1],
+ [1200,f=>load(2,!f),2],[650,f=>fill(0,f),2],[450,f=>fill(1,f),2],[450,f=>fill(2,f),2],
+ [1200,f=>{$$('.blk.now').forEach(b=>b.classList.remove('now'));$('.pg').classList.add('away');$('#tri').classList.remove('off');},3],[3600,f=>{},3]];
+const START=[0,1,2,3].map(p=>S.findIndex(s=>s[2]===p));
+let idx=0,tm=null;
+function mark(p){$$('.lvb').forEach((b,i)=>b.className='lvb'+(i===p?' on':(i<p?' done':'')));$$('.sep').forEach((s,i)=>s.className='sep'+(i<p?' done':''));}
+function next(){if(idx>=S.length){reset();idx=0;}const [d,fn,p]=S[idx];tm=setTimeout(()=>{mark(p);fn(false);idx++;next();},d);}
+function jump(p){clearTimeout(tm);reset();for(let i=0;i<START[p];i++)S[i][1](true);idx=START[p];mark(p);if(p)S[idx++][1](false);next();}
+$$('.lvb').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.p)));
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+reset();mark(0);next();
+window.goPhase=jump;
+</script>
+</body>
+</html>

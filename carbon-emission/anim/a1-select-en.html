@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Select emission sources · generate the form</title>
+<!-- Animated widget for the carbon emission case study. Redrawn from the Request Calculating designs; sample data is fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0}
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  #lv{position:absolute;left:0;top:0;width:1200px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .lvb{height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s}
+  .lvb em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .lvb:hover{border-color:var(--ink3)}
+  .lvb.done{border-color:var(--teal);color:var(--ink)} .lvb.done em{background:var(--teal);color:#fff}
+  .lvb.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.05)} .lvb.on em{background:#5FE0DA;color:var(--ink)}
+  .sep{width:28px;height:2px;border-radius:1px;background:#D3D9D6;transition:background .25s} .sep.done{background:var(--teal)}
+
+  .card{position:absolute;left:0;top:84px;width:1200px;height:556px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05);padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px} .ph b{font-size:17px;font-weight:600}
+  .win{position:relative;height:466px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:52px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:30px;height:7px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 6px #575C72}
+  .nv u.lg{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:52px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)} .usr .av{width:20px;height:20px}
+  .pg{position:absolute;left:66px;right:14px;top:46px;bottom:14px;background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .pg h4{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bar{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:12px}
+  .btn{height:26px;padding:0 12px;border-radius:5px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+  .btn.pri{background:var(--teal);color:#fff} .btn.out{border:1px solid #D7DCE0;color:var(--ink)}
+  .btn.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sto{margin-left:auto;font-size:9.5px;color:var(--ink3);text-align:right}
+  .sto i{display:block;width:130px;height:4px;border-radius:2px;background:#E7EBE9;margin-top:4px;overflow:hidden}
+  .sto i b{display:block;height:100%;background:var(--teal);width:16%;transition:width .8s ease}
+
+  .pg{font-size:12px;overflow:hidden}
+  .btn{height:28px;font-size:11.5px} .tp{font-size:11px} .usr{font-size:11.5px}
+  .off{opacity:0;pointer-events:none}
+  #ov{position:absolute;inset:0;background:rgba(30,36,48,.38);transition:opacity .35s}
+  #md{position:absolute;left:50%;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,30,40,.25);transition:opacity .35s,transform .35s;font-size:12px}
+  #md.off{transform:translateY(12px) scale(.98)}
+  .mh{display:flex;align-items:center;font-size:15px;font-weight:600;margin-bottom:10px} .mh i{margin-left:auto;font-style:normal;color:var(--ink3);font-weight:400}
+  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+  .bk{font-size:12px;font-weight:600;margin:0 0 6px}
+  .g{display:grid;align-items:center;height:32px;border-bottom:1px solid #E9ECEF;padding:0 10px;white-space:nowrap;column-gap:8px}
+  .g.hd{height:28px;background:#F4F5FA;border-bottom:0;font-size:10.5px;font-weight:600;border-radius:4px 4px 0 0}
+  .r{text-align:right}
+
+  #md{top:14px;width:760px;margin-left:-354px;padding:14px 22px 14px}
+  .lst{grid-template-columns:1.1fr 1.3fr 1fr 1fr 1.2fr}
+  .lst span:first-child{color:var(--tealDk)} .lst.hd span:first-child{color:inherit}
+  .dot:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
+  .tag{font-size:10.5px;padding:3px 8px;border-radius:4px;background:#FFF3CC;color:#9A6B00;justify-self:start} .tag.v{background:#DDEBFF;color:#2F6FC4}
+  .per{height:32px;border:1px solid #C5CBD0;border-radius:5px;display:flex;align-items:center;gap:14px;padding:0 12px;color:#B4BBB8;transition:border-color .2s,box-shadow .2s}
+  .per.foc{border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,154,.15)} .per .v{color:var(--ink)}
+  .sc{font-size:13px;font-weight:600;margin:10px 0 2px;padding-left:8px;border-left:3px solid var(--teal);line-height:1.2}
+  .op{display:grid;grid-template-columns:1fr 1fr;padding-left:8px}
+  .op.in{padding-left:34px;grid-template-columns:calc(50% - 13px) 1fr}
+  .ck{display:flex;align-items:center;gap:9px;height:27px;border-radius:5px;font-weight:500} .in .ck{font-weight:400}
+  .ck i{width:16px;height:16px;border-radius:4px;border:1.6px solid #B9BECB;position:relative;flex:none;transition:all .2s}
+  .ck.on i{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 4px rgba(17,163,154,.16)}
+  .ck.on i:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+  .ck.on{color:var(--tealDk)} .ck.dis{color:var(--ink)} .ck.dis i{background:#F2F3F8;border-color:#DFE2EA}
+  #form{position:absolute;inset:0;background:#F4F5F8;transition:opacity .35s}
+  .fh{position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;gap:20px;background:#F4F5F8;z-index:2;padding:0 2px} .fh h5{font-size:16px;font-weight:600;margin-right:auto}
+  .fh span b{font-weight:600}
+  #scr{position:absolute;left:0;right:0;top:46px;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+  .fc{background:#fff;border-radius:10px;padding:14px 18px 16px;margin-bottom:12px;transition:opacity .4s,transform .4s}
+  .fc.pre{opacity:0;transform:translateY(16px)}
+  .fc h6{font-size:14px;font-weight:600;padding-left:8px;border-left:3px solid var(--teal);line-height:1.2;margin-bottom:12px}
+  .gen{grid-template-columns:120px 110px 44px repeat(12,1fr) 78px;column-gap:5px} .gen i{font-style:normal;background:#F4F5F6;border-radius:4px;height:22px;line-height:22px;padding-right:6px;text-align:right}
+  .gen.hd span{font-size:10px}
+  .low{display:grid;grid-template-columns:1fr 220px;gap:24px;margin-top:12px}
+  .unc{grid-template-columns:repeat(4,1fr)}
+  .up{display:inline-flex;height:28px;align-items:center;padding:0 12px;border:1px solid #C5CBD0;border-radius:5px;font-weight:500}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lv"><button class="lvb" data-p="0"><em>1</em>Tick sources</button><i class="sep"></i><button class="lvb" data-p="1"><em>2</em>Set period</button><i class="sep"></i><button class="lvb" data-p="2"><em>3</em>Get the form</button></div>
+  <div class="card">
+    <div class="ph"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ca"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#ca)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><b>The factory creates a request</b></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u><u></u><u></u><u></u><u class="on"></u><u></u><u></u></div>
+      <div class="tp">Decarbonization / <b>Organization</b><span class="usr"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="cb"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cb)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#5E7A70"/><path d="M88 160 L96 222 M148 160 L140 222" stroke="#F0C96A" stroke-width="9" fill="none"/><path d="M105 152 L118 172 L131 152 Z" fill="#EEF1F0"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#C98F68"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#C98F68"/><path d="M88 92 C88 58,148 58,148 92 Z" fill="#E9B44C"/><rect x="81" y="89" width="74" height="8" rx="4" fill="#D39A2E"/><path d="M118 62 v28" stroke="#D39A2E" stroke-width="3"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i>Supplier A · Sam Lee</span></div>
+      <div class="pg"><h4>Organization</h4><div class="bar"><span class="btn pri" id="new">Request Calculating</span></div><div id="list"></div></div>
+      <div class="pg off" id="fpg" style="background:none;padding:0;border-radius:0"><div id="form"><div class="fh"><h5>Request Calculating</h5><span><b>Selected Scope:</b> 3</span><span><b>Period:</b> 2025-01 - 2025-12</span></div><div id="scr"></div></div></div>
+      <div id="ov" class="off"></div>
+      <div id="md" class="off"><div class="mh">Request Calculating<i>✕</i></div>
+        <div class="bk">Select Period</div><div class="per" id="per"><span id="p1">MM/YYYY</span><span>→</span><span id="p2">MM/YYYY</span></div>
+        <div class="sc">Scope 1</div>
+        <div class="op"><span class="ck" id="k1"><i></i>Stationary Combustion</span><span class="ck"><i></i>Mobile Combustion</span></div>
+        <div class="op"><span class="ck dis"><i></i>Fugitive Emission</span></div>
+        <div class="op in"><span class="ck" id="k2"><i></i>Refrigerants</span><span class="ck"><i></i>Fire Extinguishers</span><span class="ck"><i></i>CH₄ Fugitive - Anaerobic Treatment</span><span class="ck"><i></i>CH₄ Fugitive - Septic Tank</span><span class="ck"><i></i>CO₂ Fugitive</span><span class="ck"><i></i>High-voltage switchgear</span></div>
+        <div class="op"><span class="ck"><i></i>Industrial Process Emission</span><span class="ck"><i></i>Bioenergy</span></div>
+        <div class="sc">Scope 2</div>
+        <div class="op"><span class="ck" id="k3"><i></i>Imported Electricity</span><span class="ck"><i></i>Imported Energy</span></div>
+        <div class="mf"><span class="btn out">Cancel</span><span class="btn pri" id="nx">Next</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(s,f)=>{if(!f)$(s).classList.add('press');};
+
+const L=[['202601290017','Issued','#11A39A','Inventory','2026-01-29'],['202601270008','Technical Review','#EBB000','Verification','2026-01-27'],['202601220025','Inspect Review','#EBB000','Inventory','2026-01-22'],['202601190011','Submitted','#3B82F6','Verification','2026-01-19'],['202601150006','Issued','#11A39A','Inventory','2026-01-15'],['202601120030','Issued','#11A39A','Inventory','2026-01-12']];
+$('#list').innerHTML='<div class="g lst hd"><span>Request Number</span><span>Status</span><span>Applicant Type</span><span>Submission Date</span><span>Period</span></div>'+L.map(r=>`<div class="g lst"><span>${r[0]}</span><span class="dot" style="--c:${r[2]}">${r[1]}</span><span class="tag${r[3][0]==='V'?' v':''}">${r[3]}</span><span>${r[4]}</span><span>2024-01 ~ 2024-12</span></div>`).join('');
+const M=[...Array(12)].map((_,i)=>String(i+1).padStart(2,'0'));
+const F=[['Stationary Source','Facilities Related','Type Of Fuel'],['Fugitive Emission - Refrigerants','Equipment','Refrigerant'],['Imported Electricity','Facilities Related','Energy Type']];
+$('#scr').innerHTML=F.map(f=>`<div class="fc pre"><h6>${f[0]}</h6><div class="bk">General Data</div><div class="g gen hd"><span>${f[1]}</span><span>${f[2]}</span><span>Unit</span>${M.map(m=>`<span class="r">2025-${m}</span>`).join('')}<span class="r">Total</span></div><div class="g gen"><span>Select</span><span>Select</span><span>-</span>${M.map(()=>'<i>0</i>').join('')}<span class="r">0.00</span></div>
+ <div class="low"><div><div class="bk">Uncertainty Assessment</div><div class="g unc hd"><span>${f[1]}</span><span>Activity Data Category</span><span>Emission Factor Category</span><span>Correction Frequency</span></div></div><div><div class="bk">Supporting Document</div><span class="up">Click to Upload</span></div></div></div>`).join('');
+function reset(){$('#ov').classList.add('off');$('#md').classList.add('off');$('#fpg').classList.add('off');$$('.ck').forEach(e=>e.classList.remove('on'));$$('.press').forEach(e=>e.classList.remove('press'));$$('.fc').forEach(e=>e.classList.add('pre'));$('#scr').style.transform='';$('#per').classList.remove('foc');for(const p of ['#p1','#p2']){$(p).textContent='MM/YYYY';$(p).className='';}}
+const setP=(s,v)=>{$(s).textContent=v;$(s).className='v';};
+const S=[
+ [1100,f=>press('#new',f),0],
+ [350,f=>{$('#new').classList.remove('press');$('#ov').classList.remove('off');$('#md').classList.remove('off');},0],
+ [1000,f=>$('#k1').classList.add('on'),0],[700,f=>$('#k2').classList.add('on'),0],[700,f=>$('#k3').classList.add('on'),0],
+ [1100,f=>{if(!f)$('#per').classList.add('foc');},1],[500,f=>setP('#p1','01/2025'),1],[600,f=>setP('#p2','12/2025'),1],[700,f=>$('#per').classList.remove('foc'),1],
+ [700,f=>press('#nx',f),2],
+ [350,f=>{$('#ov').classList.add('off');$('#md').classList.add('off');$('#fpg').classList.remove('off');$$('.fc').forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),200+i*260));},2],
+ [2200,f=>{$('#scr').style.transform='translateY(-250px)';},2],
+ [3600,f=>{},2]];
+
+// timeline rows: [delay before, fn(fast), phase]
+const START=[0,1,2].map(p=>S.findIndex(s=>s[2]===p));
+let idx=0,tm=null;
+function mark(p){$$('.lvb').forEach((b,i)=>b.className='lvb'+(i===p?' on':(i<p?' done':'')));$$('.sep').forEach((s,i)=>s.className='sep'+(i<p?' done':''));}
+function next(){if(idx>=S.length){reset();idx=0;}const [d,fn,p]=S[idx];tm=setTimeout(()=>{mark(p);fn(false);idx++;next();},d);}
+function jump(p){clearTimeout(tm);reset();for(let i=0;i<START[p];i++)S[i][1](true);idx=START[p];mark(p);next();}
+$$('.lvb').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.p)));
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+reset();mark(0);next();
+window.goPhase=jump;
+</script>
+</body>
+</html>

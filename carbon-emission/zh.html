@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业碳排放盘查与核查 · Quality Connect | Mia Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1f1d; --ink-2:#4a524e; --ink-3:#7b8580;
+    --line:#E4E8E6; --soft:#F6F8F7; --soft-2:#EEF1F0;
+    --brand:#0e7c66; --brand-ink:#0a5a4a; --tint:#eff6f3;
+    --r-lg:28px; --r-md:20px;
+    --font:"Outfit","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--font);color:var(--ink);background:#fff;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* top bar (same as other case pages) */
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .top .mark{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .top .mark i{font-style:normal;color:var(--brand)}
+  .top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .top nav a{color:var(--ink-2);text-decoration:none}
+  .top nav a:hover,.top nav a.on{color:var(--ink)}
+  .top nav a.lang{font-size:13px;color:var(--ink-3);border:1px solid #E4E8E6;border-radius:999px;padding:4px 12px}
+  @media (max-width:640px){.top nav a.lang{display:none}}
+
+  /* hero */
+  .hero-bg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;background:linear-gradient(#F6F8F7,#fff 80%)}
+  .hero{padding:56px 0 56px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .badge b{padding:3px 10px;border-radius:999px;background:var(--soft-2);color:var(--ink);font-weight:500;font-size:13px}
+  .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:26px 0 22px}
+  .hero .lede{font-size:19px;color:var(--ink-2);max-width:860px;margin:0 auto 48px}
+  .shot-frame{max-width:1120px;margin:0 auto;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,30,28,.10)}
+  .shot-frame img{border-radius:16px;border:1px solid var(--line)}
+  .shot-frame.bare{max-width:1180px;padding:0;border:0;background:none;border-radius:32px;box-shadow:0 0 0 1px var(--line)}
+  .shot-frame.bare img{border:0;border-radius:32px;display:block;width:100%}
+
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:28px 0 100px}
+  .meta div{padding:0 26px;border-left:1px solid var(--line)}
+  .meta div:first-child{border-left:none;padding-left:0}
+  .meta dt{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .meta dd{font-size:16px;line-height:1.6}
+
+  /* sections */
+  .sec{margin-bottom:120px}
+  .pill{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--soft-2);color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.4}
+  .sec h2{font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin:16px 0 20px}
+  .sec h3{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin:0 0 12px}
+  .sec p{color:var(--ink-2);margin-bottom:14px}
+  .sec p b{color:var(--ink);font-weight:500}
+  ul.dots{list-style:none;margin:4px 0 16px}
+  ul.dots li{position:relative;padding-left:20px;color:var(--ink-2);margin-bottom:6px}
+  ul.dots li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+  figure{margin:0}
+  figcaption{font-size:14px;color:var(--ink-3);margin-top:12px}
+  .img{border-radius:14px;border:1px solid var(--line);background:#F4F5F8}
+  .stage{background:var(--soft);border-radius:var(--r-lg);padding:32px}
+  .stage .img{width:100%;box-shadow:0 14px 40px rgba(20,40,32,.10)}
+
+  /* 04 design points */
+  .pt{margin-top:64px}
+  .pt:first-of-type{margin-top:8px}
+  .pt .k{font-size:13px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:6px;display:block}
+  .fx-hint{font-size:14px;color:var(--ink-3);margin:22px 0 14px}
+  .fx-stage{background:var(--soft);border-radius:var(--r-lg);padding:24px}
+  .fx-stage iframe{display:block;width:100%;aspect-ratio:1200/640;border:0}
+
+  /* next / contact */
+  .next{display:grid;grid-template-columns:1.1fr 1fr;background:var(--soft);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;margin:24px 0 90px}
+  .next .t{padding:44px}
+  .next h3{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:16px 0 12px}
+  .next p{color:var(--ink-2)}
+  .next .go{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px}
+  .next .nimg{background:#ECEFEE;display:flex;align-items:center;justify-content:center;padding:28px}
+  .next .nimg img{border-radius:12px;box-shadow:0 14px 40px rgba(20,40,32,.14)}
+  .contact{text-align:center;padding:80px 24px 100px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+  .contact p{color:var(--ink-2);margin-bottom:26px}
+  .contact a{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:500}
+  footer{padding:24px 40px 40px;font-size:13px;color:var(--ink-3);text-align:center}
+
+  @media (max-width:860px){
+    .wrap,.top-in{padding:0 20px}
+    .next{grid-template-columns:1fr}
+    .meta{grid-template-columns:repeat(2,1fr)} .meta div:nth-child(3){border-left:none;padding-left:0} .meta div{margin-bottom:14px}
+  }
+
+  /* case-specific figures */
+  .fig{margin-top:28px}
+  .stage+.stage,.fx-stage+.stage,.stage+.fx-stage{margin-top:16px}
+  .sx{overflow-x:auto} .sx svg{display:block;width:100%;min-width:900px;height:auto}
+  .lt{font-size:17px;font-weight:500;margin-bottom:14px} .sx+.lt{margin-top:36px}
+  .cmp{width:100%;border-collapse:collapse;margin:8px 0 56px}
+  .cmp+.stage{margin-bottom:64px}
+  .cmp th{text-align:left;font-size:14px;font-weight:500;color:var(--ink-3);padding:0 24px 12px 0}
+  .cmp td{width:50%;padding:20px 24px 20px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.55;color:var(--ink-3)}
+  .cmp td:last-child{color:var(--ink);font-weight:500}
+  .ref{border-top:1px solid var(--line);padding:22px 0 12px} .ref h4{font-size:18px;font-weight:500;margin-bottom:4px} .sec .ref p{margin:0}
+  @media (max-width:860px){.stage,.fx-stage{padding:14px;border-radius:20px}.sec{margin-bottom:84px}.hero h1{font-size:32px}.hero .lede{font-size:17px;text-wrap:balance}.next .t{padding:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#8E9994" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#0e7c66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#C8743C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+
+<header class="top"><div class="top-in">
+  <a class="mark" href="../">Mia Wang<i>.</i></a>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a class="on" href="../#work">Work</a>
+    <a href="#" data-todo="resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="./">EN</a>
+  </nav>
+</div></header>
+<div class="hero-bg"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge"><b>Case study</b>Quality Connect · Carbon Emission</span>
+    <h1>企业碳排放盘查与核查</h1>
+    <p class="lede">把依赖 Excel 的碳排放申报，变成工厂能自己填、审核团队能在线完成的服务</p>
+    <div class="shot-frame bare"><img src="img/cover-layered.png" alt="审核详情页上叠着选择排放源和编辑排放因子两个弹窗"></div>
+  </header>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>主导设计</dd></div>
+    <div><dt>Timeline</dt><dd>2026</dd></div>
+    <div><dt>Platform</dt><dd>Web · B2B</dd></div>
+    <div><dt>Status</dt><dd>已上线</dd></div>
+  </dl>
+
+  <!-- 01 -->
+  <section class="sec" id="background">
+    <span class="pill">01 · 背景</span>
+    <h2>上线以前，申报靠来回传 Excel</h2>
+    <p>Quality Connect 是一个质检平台，碳排放是新增的一项服务。上线以前，工厂填 Excel，审核团队核对后出报告，主要有三个问题：</p>
+    <ul class="dots">
+      <li><b>来回发文件</b>：填写、修改和确认都靠传 Excel</li>
+      <li><b>要教客户怎么填</b>：表格专业，需要逐个指导</li>
+      <li><b>每年重做表格</b>：规则一更新，大量表格里的参数都要手动调整</li>
+    </ul>
+    <figure class="fig">
+      <img class="img" src="img/excel.jpg" alt="原来的 Excel 模板：固定燃烧表，按月填写用量">
+      <figcaption>原来的 Excel 模板</figcaption>
+    </figure>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="business">
+    <span class="pill">02 · 业务</span>
+    <h2>先弄懂业务</h2>
+    <p>这是我第一次接触碳核算。开始设计前，我先理清了两种服务和参与的人：</p>
+    <ul class="dots">
+      <li><b>盘查</b>：工厂申报数据，审核后出具盘查报告</li>
+      <li><b>核查</b>：在盘查的基础上再做一次独立审核，出具核查声明</li>
+    </ul>
+    <p>工厂关心的是<b>该填什么</b>，审核团队关心的是<b>结果怎么算出来</b>。后面的设计都围绕这个差别展开。</p>
+    <div class="stage fig">
+      <div class="lt">盘查</div><div class="sx"><svg viewBox="0 0 1200 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="盘查流程：申请方提交数据，Inspector 审核，Technical Reviewer 技术评审，申请方确认报告，出具盘查报告" font-family="Outfit,Noto Sans SC,sans-serif"><rect x="0" y="3" width="1200" height="68" rx="12" fill="#E3F1EC"/><text x="22" y="42.0" font-size="15" font-weight="500" fill="#0a5a4a">申请方</text><rect x="0" y="77" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="116.0" font-size="15" font-weight="500" fill="#4a524e">Inspector</text><rect x="0" y="151" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="190.0" font-size="15" font-weight="500" fill="#4a524e">Technical Reviewer</text><path d="M362.6 37.0 H477.79999999999995 Q485.79999999999995 37.0 485.79999999999995 45.0 V84.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M559.8 111.0 H675.0 Q683.0 111.0 683.0 119.0 V158.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M757.0 185.0 H872.1999999999999 Q880.1999999999999 185.0 880.1999999999999 177.0 V64.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M954.1999999999999 37.0 H996.4000000000001" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><rect x="214.6" y="17.0" width="148.0" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="288.6" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">提交数据</text><rect x="411.8" y="91.0" width="148.0" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="485.8" y="116.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">审核</text><rect x="609.0" y="165.0" width="148.0" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="683.0" y="190.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">技术评审</text><rect x="806.2" y="17.0" width="148.0" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="880.2" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">确认报告</text><rect x="1003.4" y="17.0" width="148.0" height="40" rx="20" fill="#0e7c66" stroke="#0e7c66" stroke-width="1.4"/><text x="1077.4" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">出具盘查报告</text></svg></div>
+      <div class="lt">核查</div><div class="sx"><svg viewBox="0 0 1200 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="核查流程：申请方提交数据，Inspector 审核，Auditor 独立审核，Technical Reviewer 技术评审，Decision Maker 最终决定，申请方确认报告，出具核查声明" font-family="Outfit,Noto Sans SC,sans-serif"><rect x="0" y="3" width="1200" height="68" rx="12" fill="#E3F1EC"/><text x="22" y="42.0" font-size="15" font-weight="500" fill="#0a5a4a">申请方</text><rect x="0" y="77" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="116.0" font-size="15" font-weight="500" fill="#4a524e">Inspector</text><rect x="0" y="151" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="190.0" font-size="15" font-weight="500" fill="#4a524e">Auditor</text><rect x="0" y="225" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="264.0" font-size="15" font-weight="500" fill="#4a524e">Technical Reviewer</text><rect x="0" y="299" width="1200" height="68" rx="12" fill="#fff"/><text x="22" y="338.0" font-size="15" font-weight="500" fill="#4a524e">Decision Maker</text><path d="M315.8571428571429 37.0 H393.2857142857143 Q401.2857142857143 37.0 401.2857142857143 45.0 V84.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M456.7142857142857 111.0 H534.1428571428571 Q542.1428571428571 111.0 542.1428571428571 119.0 V158.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M597.5714285714286 185.0 H675.0 Q683.0 185.0 683.0 193.0 V232.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M738.4285714285714 259.0 H815.8571428571429 Q823.8571428571429 259.0 823.8571428571429 267.0 V306.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M879.2857142857143 333.0 H956.7142857142858 Q964.7142857142858 333.0 964.7142857142858 325.0 V64.0" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><path d="M1020.1428571428572 37.0 H1043.142857142857" fill="none" stroke="#8E9994" stroke-width="1.6" marker-end="url(#ah)"/><rect x="205.0" y="17.0" width="110.9" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="260.4" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">提交数据</text><rect x="345.9" y="91.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="401.3" y="116.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">审核</text><rect x="486.7" y="165.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="542.1" y="190.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">独立审核</text><rect x="627.6" y="239.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="683.0" y="264.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">技术评审</text><rect x="768.4" y="313.0" width="110.9" height="40" rx="10" fill="#F6F8F7" stroke="#C9D0CD" stroke-width="1.4"/><text x="823.9" y="338.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#1b1f1d">最终决定</text><rect x="909.3" y="17.0" width="110.9" height="40" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.4"/><text x="964.7" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#0a5a4a">确认报告</text><rect x="1050.1" y="17.0" width="110.9" height="40" rx="20" fill="#0e7c66" stroke="#0e7c66" stroke-width="1.4"/><text x="1105.6" y="42.0" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">出具核查声明</text></svg></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="design">
+    <span class="pill">03 · 设计重点</span>
+    <h2>四个设计重点</h2>
+
+    <div class="pt">
+      <span class="k">3.1</span>
+      <h3>先选排放源，再填表</h3>
+      <p>第一版按范围列出所有排放源，工厂要面对很多和自己无关的表格。修改后，新建时先勾选具体的排放源，表单只出现选中的内容。</p>
+      <p class="fx-hint">点动画里的步骤可以跳着看。</p>
+      <div class="fx-stage"><iframe src="anim/a1-select.html" title="新建申报单：勾选排放源、选时间段、生成表单" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.2</span>
+      <h3>不同的排放源，用同一套结构</h3>
+      <p>原来每种排放源一张 Excel，列名、单位和算法都不同。我把它们归成固定的三块：用量、不确定性评估、证明文件。会填第一类，就会填后面的。</p>
+      <p class="fx-hint">点动画里的步骤可以跳着看。</p>
+      <div class="fx-stage"><iframe src="anim/a4-structure.html" title="三种排放源切换，用量、不确定性评估、证明文件三块结构不变" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.3</span>
+      <h3>工厂填用量，参数集中管理</h3>
+      <p>工厂不需要接触排放因子。默认值统一放在 Base Data 里，每年规则更新时，只改这一处。遇到特殊情况，审核人也可以单独调整某一单，并随时恢复默认值。</p>
+      <p class="fx-hint">点动画里的步骤可以跳着看。</p>
+      <div class="fx-stage"><iframe src="anim/a2-edit-ef.html" title="审核人修改排放因子，排放量随之更新，再恢复默认值" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="pt">
+      <span class="k">3.4</span>
+      <h3>退回时，写清楚由谁处理</h3>
+      <p>审核最多经过四级，每一级都可能退回。所以状态名里直接写出下一步由谁处理。评审时还发现，申请方不认可报告时，单子会先退到最后一级审核人，再一层层往前退；现在直接回到出报告的人。</p>
+      <div class="stage fig"><div class="lt">修改前（核查流程）</div><div class="sx"><svg viewBox="0 0 1200 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="修改前：申请方退回，先到 Decision Maker，再逐级往前退到 Auditor" font-family="Outfit,Noto Sans SC,sans-serif"><path d="M200 44 H258" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M445 44 H503" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M690 44 H748" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M935 44 H993" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><rect x="22" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="110" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Inspector</text><rect x="267" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="355" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Auditor</text><rect x="512" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="600" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Technical Reviewer</text><rect x="757" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="845" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Decision Maker</text><rect x="1002" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#C8743C" stroke-width="1.8"/><text x="1090" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">申请方</text><path d="M1090 70 V114 Q1090 128 1076 128 H877 Q863 128 863 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="948.5" y="113" width="56" height="30" rx="15" fill="#C8743C"/><text x="976.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">退回</text><path d="M827 70 V114 Q827 128 813 128 H632 Q618 128 618 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="694.5" y="113" width="56" height="30" rx="15" fill="#C8743C"/><text x="722.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">再退</text><path d="M582 70 V114 Q582 128 568 128 H387 Q373 128 373 114 V78" fill="none" stroke="#C8743C" stroke-width="2.2" marker-end="url(#ao)"/><rect x="449.5" y="113" width="56" height="30" rx="15" fill="#C8743C"/><text x="477.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">再退</text></svg></div><div class="lt">修改后（核查流程）</div><div class="sx"><svg viewBox="0 0 1200 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="修改后：申请方退回，直接到 Auditor" font-family="Outfit,Noto Sans SC,sans-serif"><path d="M200 44 H258" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M445 44 H503" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M690 44 H748" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><path d="M935 44 H993" stroke="#B9C1BD" stroke-width="1.6" marker-end="url(#ah)"/><rect x="22" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="110" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Inspector</text><rect x="267" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#0e7c66" stroke-width="1.8"/><text x="355" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">Auditor</text><rect x="512" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="600" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Technical Reviewer</text><rect x="757" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#D3D9D6" stroke-width="1.4"/><text x="845" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#7b8580">Decision Maker</text><rect x="1002" y="20" width="176" height="48" rx="12" fill="#fff" stroke="#0e7c66" stroke-width="1.8"/><text x="1090" y="49" text-anchor="middle" font-size="15.5" font-weight="500" fill="#1b1f1d">申请方</text><path d="M1090 70 V114 Q1090 128 1076 128 H369 Q355 128 355 114 V78" fill="none" stroke="#0e7c66" stroke-width="2.2" marker-end="url(#an)"/><rect x="607.0" y="113" width="230.99999999999997" height="30" rx="15" fill="#0e7c66"/><text x="722.5" y="133" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Auditor Revision Required</text></svg></div></div>
+      <div class="fx-stage"><iframe src="anim/a3-return.html" title="申请方退回报告，单子直接回到 Auditor" loading="lazy"></iframe></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="result">
+    <span class="pill">04 · 结果与反思</span>
+    <h2>结果与反思</h2>
+    <table class="cmp">
+      <tr><th>以前</th><th>现在</th></tr>
+      <tr><td>来回发 Excel</td><td>填写、审核、退回都在同一张单子里</td></tr>
+      <tr><td>逐个指导客户</td><td>只显示相关内容，每一类填法一致</td></tr>
+      <tr><td>每年重做表格</td><td>在一处修改默认参数</td></tr>
+    </table>
+    <div class="stage fig"><img class="img" src="img/issued.jpg" alt="盘查已出具的详情页：审核人、备注、正式报告和填报数据都在同一页，可以继续申请核查" loading="lazy"></div>
+    <h3>反思</h3>
+    <div class="ref"><h4>先找共同结构，再处理差异</h4><p>每种排放源各做一套页面，用户每填一类都要重新学。</p></div>
+    <div class="ref"><h4>流程图要和业务方一起看</h4><p>退回给谁这种问题，单看页面很难发现。</p></div>
+  </section>
+
+  <a class="next" href="../document-management/zh.html">
+    <div class="t">
+      <span class="pill">Next · Case study</span>
+      <h3>Document Management</h3>
+      <p>利用为零售商搭建好的供应链体系，拓展文档管理的增值服务</p>
+      <span class="go">Read case study →</span>
+    </div>
+    <div class="nimg"><img src="img/next-document-management.jpg" alt="Quality Connect · Document Management"></div>
+  </a>
+
+</main>
+
+<section class="contact" id="contact">
+  <h2>Interested in working together?</h2>
+  <p>Feel free to reach out about a project or a role.</p>
+  <a href="mailto:Miawang1111@outlook.com">Miawang1111@outlook.com</a>
+</section>
+<footer>© 2026 Mia Wang</footer>
+
+<script>
+  (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>

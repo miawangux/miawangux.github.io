@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit EF · recalculate and reset</title>
+<!-- Animated widget for the carbon emission case study. Redrawn from the Edit EF designs; quantities are fictional. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b1f1d;--ink2:#5c6661;--ink3:#98a19c;--line:#E4E8E6;--teal:#11A39A;--tealDk:#0C8C84;--tealBg:#E5F6F4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden}
+  body{font-family:"Outfit","Noto Sans SC","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0}
+  .av{display:block;border-radius:50%;overflow:hidden;flex:none}
+  .av svg{display:block;width:100%;height:100%}
+  #lv{position:absolute;left:0;top:0;width:1200px;height:64px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .lvb{height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #D3D9D6;background:#fff;display:flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .25s}
+  .lvb em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#EEF1F0;color:var(--ink3);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+  .lvb:hover{border-color:var(--ink3)}
+  .lvb.done{border-color:var(--teal);color:var(--ink)} .lvb.done em{background:var(--teal);color:#fff}
+  .lvb.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(20,40,32,.22);transform:scale(1.05)} .lvb.on em{background:#5FE0DA;color:var(--ink)}
+  .sep{width:28px;height:2px;border-radius:1px;background:#D3D9D6;transition:background .25s} .sep.done{background:var(--teal)}
+
+  .card{position:absolute;left:0;top:84px;width:1200px;height:556px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(20,40,32,.05);padding:18px 18px 0}
+  .ph{display:flex;align-items:center;gap:12px;padding:0 6px 14px}
+  .ph .av{width:42px;height:42px} .ph b{font-size:17px;font-weight:600}
+  .win{position:relative;height:466px;border-radius:12px;overflow:hidden;background:#F4F5F8;box-shadow:0 0 0 1px rgba(25,35,50,.08)}
+  .nv{position:absolute;left:0;top:0;bottom:0;width:52px;background:#43485F;padding-top:54px}
+  .nv u{display:block;width:30px;height:7px;border-radius:4px;background:#70758C;margin:0 auto 16px}
+  .nv u.on{background:#2FD3C9;box-shadow:0 0 0 6px #575C72}
+  .nv u.lg{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#19C9B9,#0A9E97);margin:0}
+  .tp{position:absolute;left:52px;right:0;top:0;height:34px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:10px;color:var(--ink3);white-space:nowrap}
+  .tp b{color:var(--tealDk);font-weight:400;margin-left:4px}
+  .usr{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)} .usr .av{width:20px;height:20px}
+  .pg{position:absolute;left:66px;right:14px;top:46px;bottom:14px;background:#fff;border-radius:10px;padding:14px 18px;font-size:10.5px}
+  .pg h4{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bar{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:12px}
+  .btn{height:26px;padding:0 12px;border-radius:5px;font-size:10px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+  .btn.pri{background:var(--teal);color:#fff} .btn.out{border:1px solid #D7DCE0;color:var(--ink)}
+  .btn.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(17,163,154,.25)}
+  .sto{margin-left:auto;font-size:9.5px;color:var(--ink3);text-align:right}
+  .sto i{display:block;width:130px;height:4px;border-radius:2px;background:#E7EBE9;margin-top:4px;overflow:hidden}
+  .sto i b{display:block;height:100%;background:var(--teal);width:16%;transition:width .8s ease}
+
+  .pg{font-size:12px;overflow:hidden}
+  .btn{height:28px;font-size:11.5px} .tp{font-size:11px} .usr{font-size:11.5px}
+  .off{opacity:0;pointer-events:none}
+  #ov{position:absolute;inset:0;background:rgba(30,36,48,.38);transition:opacity .35s}
+  #md{position:absolute;left:50%;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,30,40,.25);transition:opacity .35s,transform .35s;font-size:12px}
+  #md.off{transform:translateY(12px) scale(.98)}
+  .mh{display:flex;align-items:center;font-size:15px;font-weight:600;margin-bottom:10px} .mh i{margin-left:auto;font-style:normal;color:var(--ink3);font-weight:400}
+  .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+  .bk{font-size:12px;font-weight:600;margin:0 0 6px}
+  .g{display:grid;align-items:center;height:32px;border-bottom:1px solid #E9ECEF;padding:0 10px;white-space:nowrap;column-gap:8px}
+  .g.hd{height:28px;background:#F4F5FA;border-bottom:0;font-size:10.5px;font-weight:600;border-radius:4px 4px 0 0}
+  .r{text-align:right}
+
+  #md{top:22px;width:900px;margin-left:-424px;padding:16px 22px 14px}
+  .hdl{display:flex;align-items:center;gap:12px;margin-bottom:14px} .hdl b{font-size:17px;font-weight:600} .hdl .tag{font-size:11px;padding:3px 8px;border-radius:4px;background:#DDEBFF;color:#2F6FC4} .hdl .st{margin-left:auto;font-weight:500;font-size:13px} .hdl .st:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#F0913A;margin-right:8px}
+  .st1{font-size:14px;font-weight:600;padding-left:8px;border-left:3px solid var(--teal);line-height:1.2;margin-bottom:12px}
+  .hb{display:flex;align-items:center;margin-bottom:6px} .hb .bk{margin:0} .hb #eb{margin-left:auto;color:var(--tealDk);font-weight:600;padding:3px 8px;border-radius:5px;transition:box-shadow .2s} #eb.press{box-shadow:0 0 0 3px rgba(17,163,154,.25)}
+  .gen{grid-template-columns:120px 110px 44px repeat(7,1fr) 130px 120px}
+  .unc{grid-template-columns:repeat(5,1fr)} .gap{height:16px}
+  .sum{grid-template-columns:1fr 1fr 1fr 1fr} .ef{grid-template-columns:1fr 1fr 190px 30px 110px 60px 120px}
+  .in{height:24px;background:#F4F5F6;border:1px solid transparent;border-radius:4px;text-align:right;padding:0 8px;line-height:22px;transition:all .2s}
+  .in.foc{background:#fff;border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,163,154,.15)} .in.chg{color:var(--tealDk);font-weight:600;background:var(--tealBg)}
+  .rs{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#B9BFC4;transition:all .25s} .rs.can{color:var(--teal)} .rs.press{background:var(--tealBg);box-shadow:0 0 0 4px rgba(17,163,154,.25);transform:rotate(-180deg)}
+  .up{border-radius:4px;padding:2px 6px;margin-right:-6px;transition:background .5s,color .3s} .up.fl{background:var(--tealBg);color:var(--tealDk);font-weight:600}
+  .g .r>.up{display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lv"><button class="lvb" data-p="0"><em>1</em>Open Edit EF</button><i class="sep"></i><button class="lvb" data-p="1"><em>2</em>Change the factor</button><i class="sep"></i><button class="lvb" data-p="2"><em>3</em>Restore default</button></div>
+  <div class="card">
+    <div class="ph"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ca"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#ca)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i><b>The Auditor adjusts the emission factor for this request</b></div>
+    <div class="win">
+      <div class="nv"><u class="lg"></u><u></u><u></u><u></u><u class="on"></u><u></u><u></u></div>
+      <div class="tp">Decarbonization / <b>Organization</b><span class="usr"><i class="av"><svg viewBox="-52 54 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="cb"><circle cx="0" cy="106" r="52"/></clipPath></defs><g clip-path="url(#cb)"><rect x="-52" y="54" width="104" height="104" fill="#E3E8E6"/><g transform="translate(-118 0)"><path d="M56 222 C56 172,86 152,118 152 C150 152,180 172,180 222 Z" fill="#fff" stroke="#D3D9D6" stroke-width="1.5"/><path d="M104 153 L118 184 L132 153 Z" fill="#0e7c66"/><path d="M104 153 L115 200 M132 153 L121 200" stroke="#D3D9D6" stroke-width="1.5" fill="none"/><rect x="108" y="126" width="20" height="30" rx="8" fill="#E3AE86"/><ellipse cx="118" cy="104" rx="26" ry="29" fill="#E3AE86"/><path d="M91 98 C87 64,149 62,145 98 C140 82,102 78,91 98 Z" fill="#2B2F3A"/><circle cx="108" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="128" cy="106" r="7.5" fill="none" stroke="#2B2F3A" stroke-width="1.6"/><path d="M115.5 106 h5" stroke="#2B2F3A" stroke-width="1.6"/><circle cx="108" cy="106" r="2.2" fill="#2B2F3A"/><circle cx="128" cy="106" r="2.2" fill="#2B2F3A"/><path d="M111 118 Q118 124 125 118" stroke="#9A6048" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g></svg></i>Quality Connect · Auditor</span></div>
+      <div class="pg"><div class="hdl"><b>202601270008</b><span class="tag">Verification</span><span class="st">Audit Review</span></div>
+        <div class="st1">Stationary Source</div><div class="hb"><span class="bk">General Data</span><span id="eb">Edit EF</span></div><div id="gen"></div><div class="gap"></div><div class="bk">Uncertainty Assessment</div><div id="unc"></div></div>
+      <div id="ov" class="off"></div>
+      <div id="md" class="off"><div class="mh">Edit EF<i>✕</i></div><div class="bk">Total Summary</div><div id="sum"></div><div class="gap"></div><div class="bk">CO₂ Emission Factor</div><div id="ef"></div><div class="mf"><span class="btn out">Cancel</span><span class="btn pri">Save</span></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(s,f)=>{if(!f)$(s).classList.add('press');};
+
+const ICO=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3v3.6h3.6"/><path d="M2.8 6.4A5.6 5.6 0 1 1 3.6 11"/></svg>`;
+// name, fuel, unit, per month, CO2 EF, CO2e of CH4 + N2O per unit
+const D=[['Generator','Diesel','kg',1000,3.1644405,.000128115*27.9+.000025623*273],['Boiler','Natural Gas','m³',1200,1.99763685,.000050242*27.9+.000003561*273],['Welding','Acetylene','kg',100,3.38,0]];
+const MO=['2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02'],nf=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const co2=(r,e)=>r[3]*7*e,tot=(r,e)=>(co2(r,e)+r[3]*7*r[5])/1000;
+$('#gen').innerHTML='<div class="g gen hd"><span>Facilities Related</span><span>Type Of Fuel</span><span>Unit</span>'+MO.map(m=>`<span class="r">${m}</span>`).join('')+'<span class="r">Total Consumption</span><span class="r">Tonnes Of CO₂e</span></div>'+D.map(r=>`<div class="g gen"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>${MO.map(()=>`<span class="r">${nf(r[3],0)}</span>`).join('')}<span class="r">${nf(r[3]*7,2)}</span><span class="r">${nf(tot(r,r[4]),2)}</span></div>`).join('');
+$('#unc').innerHTML='<div class="g unc hd"><span>Facilities Related</span><span>Type Of Fuel</span><span>Activity Data Category</span><span>Emission Factor Category</span><span>Correction Frequency</span></div>'+D.map((r,i)=>`<div class="g unc"><span>${r[0]}</span><span>${r[1]}</span><span>${i<2?'Metered monthly':'Purchase invoice'}</span><span>${i?'National default':'Regional default'}</span><span>Every year</span></div>`).join('');
+$('#sum').innerHTML='<div class="g sum hd"><span>Facilities Related</span><span>Type Of Fuel</span><span class="r">Total Consumption</span><span class="r">Tonnes Of CO₂e</span></div>'+D.map((r,i)=>`<div class="g sum"><span>${r[0]}</span><span>${r[1]}</span><span class="r">${nf(r[3]*7,2)}</span><span class="r"><span class="up" id="t${i}">${nf(tot(r,r[4]),2)}</span></span></div>`).join('');
+$('#ef').innerHTML='<div class="g ef hd"><span>Facilities Related</span><span>Type Of Fuel</span><span class="r">EF</span><span></span><span>EF Unit</span><span class="r">GWP</span><span class="r">Total (kg)</span></div>'+D.map((r,i)=>`<div class="g ef"><span>${r[0]}</span><span>${r[1]}</span><span class="in" id="e${i}">${r[4]}</span><span class="rs" id="r${i}">${ICO}</span><span>kgCO₂/${r[2]}</span><span class="r">1</span><span class="r"><span class="up" id="c${i}">${nf(co2(r,r[4]),2)}</span></span></div>`).join('');
+const NEW='3.25';let ty=null;
+function show(e,fl){$('#t0').textContent=nf(tot(D[0],e),2);$('#c0').textContent=nf(co2(D[0],e),2);for(const s of ['#t0','#c0'])$(s).classList.toggle('fl',!!fl);}
+function reset(){clearInterval(ty);$('#ov').classList.add('off');$('#md').classList.add('off');$$('.press').forEach(e=>e.classList.remove('press'));$('#e0').className='in';$('#e0').textContent=D[0][4];$('#r0').className='rs';show(D[0][4]);}
+const S=[
+ [1400,f=>press('#eb',f),0],
+ [350,f=>{$('#eb').classList.remove('press');$('#ov').classList.remove('off');$('#md').classList.remove('off');},0],
+ [1500,f=>{if(!f)$('#e0').classList.add('foc');},1],
+ [500,f=>{if(f){$('#e0').textContent=NEW;return;}let k=0;$('#e0').textContent='';ty=setInterval(()=>{k++;$('#e0').textContent=NEW.slice(0,k);if(k>=NEW.length)clearInterval(ty);},170);},1],
+ [1100,f=>{$('#e0').className='in chg';$('#r0').classList.add('can');show(+NEW,true);},1],
+ [2400,f=>press('#r0',f),2],
+ [450,f=>{$('#r0').className='rs';$('#e0').className='in';$('#e0').textContent=D[0][4];show(D[0][4],true);},2],
+ [1500,f=>show(D[0][4]),2],[1800,f=>{},2]];
+
+// timeline rows: [delay before, fn(fast), phase]
+const START=[0,1,2].map(p=>S.findIndex(s=>s[2]===p));
+let idx=0,tm=null;
+function mark(p){$$('.lvb').forEach((b,i)=>b.className='lvb'+(i===p?' on':(i<p?' done':'')));$$('.sep').forEach((s,i)=>s.className='sep'+(i<p?' done':''));}
+function next(){if(idx>=S.length){reset();idx=0;}const [d,fn,p]=S[idx];tm=setTimeout(()=>{mark(p);fn(false);idx++;next();},d);}
+function jump(p){clearTimeout(tm);reset();for(let i=0;i<START[p];i++)S[i][1](true);idx=START[p];mark(p);next();}
+$$('.lvb').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.p)));
+const fit=()=>{$('#stage').style.transform=`scale(${innerWidth/1200})`;};addEventListener('resize',fit);fit();
+reset();mark(0);next();
+window.goPhase=jump;
+</script>
+</body>
+</html>
